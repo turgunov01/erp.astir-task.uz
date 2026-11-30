@@ -119,13 +119,19 @@ async function listedPermissions(subject: PermissionSubject): Promise<readonly P
 }
 
 /**
- * Every staff member marks a shift: the working day starts behind
- * «Начать смену» for everyone, so no role, built-in or the studio's own, can
- * leave that out. Only client accounts have no shift.
+ * What every staff member holds whatever their role says: the working day
+ * starts behind «Начать смену» for everyone, and everyone who marks a shift
+ * sees their own pay for it («Зарплата» — the payroll routes scope this right
+ * to the caller's own rows). Roles saved before a right existed, and the
+ * studio's own roles, would otherwise leave some employees without the page.
+ * Only client accounts have neither.
  */
+const STAFF_BASELINE: readonly Permission[] = [PERMISSION.ATTENDANCE_SELF, PERMISSION.PAYROLL_VIEW_OWN]
+
 function withShift(role: Role, permissions: readonly Permission[]): readonly Permission[] {
-  if (role === ROLE.CLIENT || permissions.includes(PERMISSION.ATTENDANCE_SELF)) return permissions
-  return [...permissions, PERMISSION.ATTENDANCE_SELF]
+  if (role === ROLE.CLIENT) return permissions
+  const missing = STAFF_BASELINE.filter(p => !permissions.includes(p))
+  return missing.length ? [...permissions, ...missing] : permissions
 }
 
 export async function hasPermission(subject: PermissionSubject, permission: Permission): Promise<boolean> {
