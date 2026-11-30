@@ -1,0 +1,5 @@
+# Files that run or are read on the Linux server keep LF on every checkout,
+# including Windows with core.autocrlf=true: bash rejects a CRLF script
+# ("set: pipefail: invalid option name") when it is copied up with scp.
+*.sh text eol=lf
+deploy/** text eol=lf
