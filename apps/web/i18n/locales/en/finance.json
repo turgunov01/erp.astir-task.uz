@@ -196,7 +196,8 @@
       "warnings": {
         "noSalary": "{n} employee has no salary set — their hours earn nothing. | {n} employees have no salary set — their hours earn nothing.",
         "latenessFree": "There are late arrivals this month, but the fine rates are zero, so lateness costs nothing.",
-        "setRates": "Set rates in the schedule"
+        "setRates": "Set rates in the schedule",
+        "toggle": "Show warnings"
       },
       "payout": {
         "pay": "Pay out",

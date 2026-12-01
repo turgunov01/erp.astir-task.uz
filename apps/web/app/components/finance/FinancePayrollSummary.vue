@@ -144,6 +144,10 @@ const latenessUnpriced = computed(() => Boolean(month.value &&
   rows.value.some(row => row.latenessCount > 0)))
 const canOpenSchedule = computed(() => auth.can(PERMISSION.SETTINGS_VIEW))
 
+/** The warnings sit folded behind a «⚠ N» button in the header until asked for. */
+const warningCount = computed(() => (withoutSalary.value > 0 ? 1 : 0) + (latenessUnpriced.value ? 1 : 0))
+const showWarnings = ref(false)
+
 /* ---- salaries for everyone at once ---- */
 
 const bulkSalaries = ref(false)
@@ -267,15 +271,23 @@ const TH = 'px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-muted-
 <template>
   <section class="rounded-xl border bg-card">
     <header class="flex flex-wrap items-baseline justify-between gap-2 border-b px-5 py-3.5">
-      <div>
-        <h2 class="text-sm font-medium">
-          {{ props.ownOnly ? t('finance.payroll.summary.ownTitle') : t('finance.payroll.summary.title') }}
-        </h2>
-        <p class="mt-1 text-xs text-muted-foreground">
-          {{ t('finance.payroll.summary.formula') }}
-        </p>
-      </div>
-      <div v-if="props.canManage && rows.length > 0" class="flex flex-wrap gap-2">
+      <h2 class="text-sm font-medium">
+        {{ props.ownOnly ? t('finance.payroll.summary.ownTitle') : t('finance.payroll.summary.title') }}
+      </h2>
+      <div class="flex flex-wrap gap-2">
+        <button
+          v-if="!props.ownOnly && warningCount > 0"
+          type="button"
+          class="inline-flex h-8 items-center gap-1 rounded-md border px-2.5 text-sm text-amber-700 hover:bg-secondary dark:text-amber-300"
+          :aria-expanded="showWarnings"
+          :title="t('finance.payroll.warnings.toggle')"
+          @click="showWarnings = !showWarnings"
+        >
+          <Icon name="lucide:triangle-alert" class="size-4" />
+          <span class="tabular-nums">{{ warningCount }}</span>
+        </button>
+        <PayrollExplainer v-if="month" :month="month" />
+        <template v-if="props.canManage && rows.length > 0">
         <template v-if="bulkSalaries">
           <button type="button" class="h-8 rounded-md border px-3 text-sm hover:bg-secondary" :disabled="bulkSaving" @click="bulkSalaries = false">
             {{ t('common.actions.cancel') }}
@@ -305,10 +317,11 @@ const TH = 'px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-muted-
             {{ t('finance.payroll.payout.payAll') }}
           </button>
         </template>
+        </template>
       </div>
     </header>
 
-    <div v-if="!props.ownOnly && (withoutSalary > 0 || latenessUnpriced)" class="space-y-2 border-b px-5 py-3">
+    <div v-if="showWarnings && !props.ownOnly && warningCount > 0" class="space-y-2 border-b px-5 py-3">
       <p v-if="withoutSalary > 0" class="flex flex-wrap items-center gap-2 text-sm text-amber-800 dark:text-amber-200">
         <Icon name="lucide:triangle-alert" class="size-4 shrink-0" />
         {{ t('finance.payroll.warnings.noSalary', withoutSalary) }}
@@ -337,8 +350,6 @@ const TH = 'px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-muted-
     <p v-if="bulkError" role="alert" class="border-b px-5 py-2.5 text-sm text-destructive">{{ bulkError }}</p>
     <p v-if="payError" role="alert" class="border-b px-5 py-2.5 text-sm text-destructive">{{ payError }}</p>
     <p v-if="payNotice" role="status" class="border-b px-5 py-2.5 text-sm text-emerald-700 dark:text-emerald-400">{{ payNotice }}</p>
-
-    <PayrollExplainer v-if="month" :month="month" />
 
     <div v-if="error" class="px-5 py-12 text-center">
       <p class="text-sm font-medium">{{ t('finance.payroll.summary.loadFailed') }}</p>

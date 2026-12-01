@@ -196,7 +196,8 @@
       "warnings": {
         "noSalary": "{n} ta xodimga maosh belgilanmagan — ularning soatlari hech narsa keltirmaydi.",
         "latenessFree": "Bu oyda kechikishlar bor, lekin jarima stavkalari nolga teng — kechikish hech narsaga tushmaydi.",
-        "setRates": "Ish jadvalida stavkalarni belgilash"
+        "setRates": "Ish jadvalida stavkalarni belgilash",
+        "toggle": "Ogohlantirishlarni ko‘rsatish"
       },
       "payout": {
         "pay": "Toʻlash",

@@ -196,7 +196,8 @@
       "warnings": {
         "noSalary": "{n} çalışanın maaşı belirlenmemiş — saatleri hiçbir şey kazandırmıyor.",
         "latenessFree": "Bu ay gecikmeler var ama ceza oranları sıfır — gecikmenin bir bedeli yok.",
-        "setRates": "Çalışma programında oranları belirle"
+        "setRates": "Çalışma programında oranları belirle",
+        "toggle": "Uyarıları göster"
       },
       "payout": {
         "pay": "Öde",
