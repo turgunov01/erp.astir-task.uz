@@ -58,8 +58,17 @@ export async function payOut(
 ) {
   assertPeriodStarted(period)
   const month = await summary(period, { ownEmployeeId: null }, employeeId)
-  const row = month.rows.find(item => item.employee.id === employeeId && item.currency === currency)
   const custom = requested !== undefined && requested !== null
+  const own = month.rows.filter(item => item.employee.id === employeeId)
+  /*
+   * A hand-entered sum in a currency the person has no row in (the form sent
+   * its fallback before the month loaded) belongs on the salary's row — paid
+   * in a currency of its own it would never meet what is owed.
+   */
+  const row = own.find(item => item.currency === currency) ?? (custom
+    ? own.find(item => item.salary !== null) ?? own.find(item => item.workedMinutes > 0) ?? own[0]
+    : undefined)
+  if (row) currency = row.currency
   if (!row && !custom) throw badRequest(t('finance.payroll.payout.nothingToPay'))
   if (!row) {
     const exists = await prisma.employee.findFirst({ where: { id: employeeId, deletedAt: null }, select: { id: true } })

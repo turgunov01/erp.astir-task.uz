@@ -75,7 +75,8 @@ const updateSettingsSchema = z.object({
   address: optionalText(400),
   logoUrl: optionalText(500),
 
-  currency: z.string().trim().length(3).toUpperCase().optional(),
+  // Three Latin letters (ISO 4217): «SÖM» once became the studio currency.
+  currency: z.string().trim().length(3).toUpperCase().regex(/^[A-Z]{3}$/).optional(),
   timezone: z.string().trim().max(60).optional(),
   invoicePrefix: z.string().trim().max(10).optional(),
   /** Language for everyone without their own choice, and for the sign-in page. */

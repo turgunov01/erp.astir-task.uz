@@ -75,6 +75,8 @@ function ask() {
     error.value = t('finance.payroll.payForm.noEmployee')
     return
   }
+  // The currency comes from the person's month; paying before it loads would guess one.
+  if (!row.value) return
   if (!(parsed.value > 0)) {
     error.value = t('finance.payroll.payForm.invalid')
     return
@@ -182,7 +184,7 @@ const LABEL = 'mb-1.5 block text-xs text-muted-foreground'
           <button
             type="submit"
             class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-emerald-600 px-4 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-60 sm:w-auto"
-            :disabled="saving"
+            :disabled="saving || (Boolean(employeeId) && !row)"
           >
             <Icon :name="saving ? 'lucide:loader-circle' : 'lucide:banknote'" class="size-4" :class="saving ? 'animate-spin' : ''" />
             {{ t('finance.payroll.payForm.submit') }}
