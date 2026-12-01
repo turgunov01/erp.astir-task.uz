@@ -196,7 +196,7 @@ const TD = 'px-4 py-2.5'
           </div>
           <div :class="TILE">
             <p :class="LABEL">{{ t('finance.payroll.person.fines') }}</p>
-            <p :class="VALUE" :class="main.penalties + main.lateness > 0 ? 'text-destructive' : ''">
+            <p :class="[VALUE, main.penalties + main.lateness > 0 ? 'text-destructive' : '']">
               {{ main.penalties + main.lateness > 0 ? '− ' + money(main.penalties + main.lateness) : '—' }}
             </p>
             <p v-if="main.latenessCount > 0" class="mt-0.5 text-xs text-muted-foreground">
@@ -205,7 +205,7 @@ const TD = 'px-4 py-2.5'
           </div>
           <div :class="TILE">
             <p :class="LABEL">{{ t('finance.payroll.person.deductions') }}</p>
-            <p :class="VALUE" :class="main.deductions > 0 ? 'text-destructive' : ''">
+            <p :class="[VALUE, main.deductions > 0 ? 'text-destructive' : '']">
               {{ main.deductions > 0 ? '− ' + money(main.deductions) : '—' }}
             </p>
           </div>
