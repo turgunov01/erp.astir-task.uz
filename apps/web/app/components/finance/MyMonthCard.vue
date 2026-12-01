@@ -27,6 +27,8 @@ interface OwnRow {
   deductions: number
   advances: number
   net: number
+  paid: number
+  remaining: number
 }
 
 type OwnMonth =
@@ -53,7 +55,9 @@ const main = computed(() => {
   const rows = own.value?.rows ?? []
   return rows.find(row => row.salary !== null) ?? rows.find(row => row.workedMinutes > 0) ?? rows[0] ?? null
 })
-const others = computed(() => (own.value?.rows ?? []).filter(row => row !== main.value))
+/** Other currencies, only when something is owed or was paid in them — an empty fines row is noise. */
+const others = computed(() => (own.value?.rows ?? [])
+  .filter(row => row !== main.value && (row.net !== 0 || row.paid !== 0)))
 
 const worked = computed(() => main.value?.workedMinutes ?? 0)
 const workedShare = computed(() => shareOf(worked.value, month.value?.normMinutes ?? 0))
@@ -148,8 +152,19 @@ const money = (value: number, currency: string) => formatMoney(value, currency, 
         <p v-if="otherWithheld(main) > 0" class="mt-1 text-xs text-muted-foreground">
           − {{ money(otherWithheld(main), main.currency) }} {{ t('finance.payroll.myMonth.otherWithheld') }}
         </p>
+        <!-- Handed out so far this month and what is still owed. -->
+        <dl v-if="main.paid !== 0" class="mt-3 space-y-1 border-t pt-2 text-xs">
+          <div class="flex justify-between gap-3">
+            <dt class="text-muted-foreground">{{ t('finance.payroll.person.paid') }}</dt>
+            <dd class="font-medium tabular-nums text-emerald-700 dark:text-emerald-400">{{ money(main.paid, main.currency) }}</dd>
+          </div>
+          <div class="flex justify-between gap-3">
+            <dt class="text-muted-foreground">{{ t('finance.payroll.person.remaining') }}</dt>
+            <dd class="font-semibold tabular-nums" :class="main.remaining < 0 ? 'text-destructive' : ''">{{ money(main.remaining, main.currency) }}</dd>
+          </div>
+        </dl>
         <p v-for="row in others" :key="row.currency" class="mt-1 text-xs text-muted-foreground">
-          {{ t('finance.payroll.myMonth.otherCurrency', { amount: money(row.net, row.currency) }) }}
+          {{ t('finance.payroll.person.otherCurrency', { net: money(row.net, row.currency), paid: money(row.paid, row.currency), remaining: money(row.remaining, row.currency) }) }}
         </p>
       </div>
     </div>

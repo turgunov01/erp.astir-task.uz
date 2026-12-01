@@ -95,6 +95,17 @@ const salaryCurrency = ref('')
 const salarySaving = ref(false)
 const salaryError = ref('')
 
+/*
+ * A fixed list, not free text: a hand-typed «SÖM» once split a salary from
+ * the UZS fines and payouts. A code outside the list (old data) stays
+ * selectable so opening the dialog does not silently change it.
+ */
+const SALARY_CURRENCIES = ['UZS', 'USD', 'EUR', 'RUB']
+const salaryCurrencies = computed(() =>
+  SALARY_CURRENCIES.includes(salaryCurrency.value) || !salaryCurrency.value
+    ? SALARY_CURRENCIES
+    : [...SALARY_CURRENCIES, salaryCurrency.value])
+
 function editSalary(row: SummaryRow) {
   salaryTarget.value = row
   salaryAmount.value = row.salary === null ? '' : String(row.salary)
@@ -555,11 +566,12 @@ const TH = 'px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-muted-
           </label>
           <label class="text-sm">
             <span class="mb-1.5 block text-xs text-muted-foreground">{{ t('finance.common.currency') }}</span>
-            <input
+            <select
               v-model="salaryCurrency"
-              maxlength="3"
-              class="h-9 w-full rounded-md border bg-background px-2.5 text-sm uppercase outline-none focus:border-ring"
+              class="h-9 w-full rounded-md border bg-background px-2.5 text-sm outline-none focus:border-ring"
             >
+              <option v-for="code in salaryCurrencies" :key="code" :value="code">{{ code }}</option>
+            </select>
           </label>
         </div>
 

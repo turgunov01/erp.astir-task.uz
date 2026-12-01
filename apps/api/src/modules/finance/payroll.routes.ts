@@ -30,6 +30,8 @@ const periodSchema = z.string()
 const dateSchema = z.string()
   .refine(value => !Number.isNaN(Date.parse(value)), { error: () => t('common.validation.invalidDate') })
 const currencyCode = z.string().trim().length(3).toUpperCase()
+/** New salaries and entries: three Latin letters (ISO 4217), so «SÖM» cannot split a month in two. */
+const isoCurrency = currencyCode.regex(/^[A-Z]{3}$/)
 
 const listSchema = listQuerySchema.extend({
   employeeId: uuidSchema.optional(),
@@ -49,7 +51,7 @@ const createSchema = z.object({
   type: z.enum(ENTRY_TYPES),
   // Positive always: the type carries the sign.
   amount: z.coerce.number().positive().max(10_000_000_000),
-  currency: currencyCode.optional(),
+  currency: isoCurrency.optional(),
   date: dateSchema,
   // Left out, the period is the month of `date`.
   period: periodSchema.optional(),
@@ -68,7 +70,7 @@ const salaryParamSchema = z.object({ employeeId: uuidSchema })
 const salarySchema = z.object({
   // null removes the salary on file.
   amount: z.coerce.number().min(0).max(10_000_000_000).nullable(),
-  currency: currencyCode.optional()
+  currency: isoCurrency.optional()
 })
 
 /** The current month in the studio's zone is close enough: UTC month. */
