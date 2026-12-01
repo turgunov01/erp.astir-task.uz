@@ -548,3 +548,97 @@ export async function summary(period: string, scope: PayrollScope, employeeId?: 
     }))
   }
 }
+
+export interface YearMonth {
+  period: string
+  /** A month still ahead: nothing to count yet. */
+  future: boolean
+  currency: string
+  salary: number | null
+  /** Salary ÷ working days of the month by schedule. */
+  dayRate: number | null
+  workedMinutes: number
+  normMinutes: number
+  earned: number | null
+  bonuses: number
+  /** Fines, lateness and deductions together. */
+  fines: number
+  advances: number
+  net: number
+  paid: number
+  remaining: number
+}
+
+/**
+ * One employee's year, a calculation row per month («Сотрудник за год»).
+ * Each month is summary() for that person, so the figures match the month
+ * table; a person paid in two currencies gets the salary's row, the other
+ * currency's net folded into nothing — it is listed in the month table.
+ */
+export async function year(yearNumber: number, employeeId: string, currentMonth: string) {
+  const periods = Array.from({ length: 12 }, (_, index) => yearNumber + '-' + String(index + 1).padStart(2, '0'))
+  const scope: PayrollScope = { ownEmployeeId: null }
+  const months = await Promise.all(periods.map(async (period): Promise<YearMonth & { name?: string, position?: string }> => {
+    const empty: YearMonth = {
+      period, future: true, currency: '', salary: null, dayRate: null, workedMinutes: 0, normMinutes: 0,
+      earned: null, bonuses: 0, fines: 0, advances: 0, net: 0, paid: 0, remaining: 0
+    }
+    if (period > currentMonth) return empty
+    const month = await summary(period, scope, employeeId)
+    const mine = month.rows.filter(row => row.employee.id === employeeId)
+    const row = mine.find(item => item.salary !== null) ?? mine.find(item => item.workedMinutes > 0) ?? mine[0]
+    if (!row) return { ...empty, future: false, normMinutes: month.month.normMinutes }
+    const workingDays = month.month.workingDays
+    return {
+      period,
+      future: false,
+      currency: row.currency,
+      salary: row.salary,
+      dayRate: row.salary !== null && workingDays > 0 ? cents(row.salary / workingDays) : null,
+      workedMinutes: row.workedMinutes,
+      normMinutes: month.month.normMinutes,
+      earned: row.earned,
+      bonuses: cents(row.bonuses + row.otherAccruals),
+      fines: cents(row.penalties + row.lateness + row.deductions),
+      advances: row.advances,
+      net: row.net,
+      paid: row.paid,
+      remaining: row.remaining,
+      name: row.employee.name,
+      position: row.employee.position
+    }
+  }))
+
+  const named = months.find(month => month.name)
+  const employee = named
+    ? { id: employeeId, name: named.name!, position: named.position ?? '' }
+    : await prisma.employee.findUnique({
+      where: { id: employeeId },
+      select: { id: true, position: true, user: { select: { firstName: true, lastName: true } } }
+    }).then(found => (found
+      ? { id: found.id, name: found.user.firstName + ' ' + found.user.lastName, position: found.position }
+      : { id: employeeId, name: '—', position: '' }))
+
+  const counted = months.filter(month => !month.future && month.currency)
+  const currency = counted[0]?.currency ?? ''
+  const same = counted.filter(month => month.currency === currency)
+  const sum = (key: 'earned' | 'bonuses' | 'fines' | 'advances' | 'net' | 'paid' | 'remaining') =>
+    cents(same.reduce((total, month) => total + (month[key] ?? 0), 0))
+
+  return {
+    year: yearNumber,
+    employee,
+    months: months.map(({ name: _name, position: _position, ...month }) => month),
+    totals: {
+      currency,
+      workedMinutes: same.reduce((total, month) => total + month.workedMinutes, 0),
+      earned: sum('earned'),
+      bonuses: sum('bonuses'),
+      fines: sum('fines'),
+      advances: sum('advances'),
+      net: sum('net'),
+      paid: sum('paid'),
+      remaining: sum('remaining')
+    }
+  }
+}

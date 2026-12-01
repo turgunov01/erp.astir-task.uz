@@ -6,7 +6,15 @@ import { apiErrorMessage, apiRequest } from '~/composables/useApi'
  * was worked out from and, for whoever may manage payroll, a way to undo one
  * recorded by mistake (the entries it settled go back to approved).
  */
-const props = defineProps<{ period: string, canManage: boolean, ownOnly: boolean }>()
+const props = withDefaults(defineProps<{
+  period: string
+  canManage: boolean
+  ownOnly: boolean
+  /** One person's payouts only (their card, the pay form). */
+  employeeId?: string
+  /** Say so when there are none, instead of hiding the block. */
+  showEmpty?: boolean
+}>(), { employeeId: '', showEmpty: false })
 const emit = defineEmits<{ changed: [] }>()
 
 interface Payout {
@@ -25,7 +33,7 @@ interface Payout {
 
 const { t } = useI18n()
 
-const query = computed(() => ({ period: props.period }))
+const query = computed(() => ({ period: props.period, employeeId: props.employeeId || undefined }))
 const { data, refresh } = useFetch<{ data: Payout[] }>(
   '/api/finance/payroll/payouts',
   { query, credentials: 'include', watch: [query] }
@@ -60,13 +68,16 @@ const hours = (minutes: number) => String(Math.round(minutes / 60))
 </script>
 
 <template>
-  <section v-if="payouts.length > 0" class="mt-4 rounded-xl border bg-card">
+  <section v-if="payouts.length > 0 || props.showEmpty" class="mt-4 rounded-xl border bg-card">
     <header class="border-b px-5 py-3.5">
       <h2 class="text-sm font-medium">{{ t('finance.payroll.payouts.title') }}</h2>
       <p class="mt-1 text-xs text-muted-foreground">{{ t('finance.payroll.payouts.hint') }}</p>
     </header>
     <p v-if="error" role="alert" class="border-b px-5 py-2.5 text-sm text-destructive">{{ error }}</p>
-    <ul class="divide-y">
+    <p v-if="payouts.length === 0" class="px-5 py-8 text-center text-sm text-muted-foreground">
+      {{ t('finance.payroll.person.payoutsEmpty') }}
+    </p>
+    <ul v-else class="divide-y">
       <li v-for="payout in payouts" :key="payout.id" class="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3 text-sm">
         <div class="min-w-0 flex-1">
           <p v-if="!props.ownOnly" class="font-medium">{{ fullName(payout.employee.user) }}</p>

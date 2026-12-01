@@ -219,6 +219,79 @@
         "undoTitle": "Ödeme geri alınsın mı?",
         "undoMessage": "{name}: {amount} ödemesi silinecek ve tutar yeniden ödenecek olacak.",
         "undoFailed": "Ödeme geri alınamadı"
+      },
+      "sections": {
+        "month": "Ay",
+        "year": "Çalışan yıllık",
+        "pay": "Maaş öde",
+        "entries": "Kayıtlar"
+      },
+      "person": {
+        "back": "Tüm çalışanlar",
+        "open": "Maaşı aç: {name}",
+        "myTitle": "Maaşım",
+        "figures": "Ayın rakamları",
+        "salary": "Maaş",
+        "dayRate": "Günlük ücret",
+        "workingDays": "Ayda {n} iş günü",
+        "worked": "Çalışılan",
+        "earned": "Saatlere göre kazanılan",
+        "bonuses": "Primler ve ek ödemeler",
+        "fines": "Cezalar ve gecikmeler",
+        "deductions": "Kesintiler",
+        "advances": "Avanslar",
+        "net": "Toplam tahakkuk",
+        "paid": "Ödenen",
+        "remaining": "Alınacak kalan",
+        "overpaid": "Tahakkuktan {amount} fazla ödendi",
+        "otherCurrency": "Diğer para birimi: tahakkuk {net}, ödenen {paid}, kalan {remaining}",
+        "perDay": "günde {amount}",
+        "tabsAria": "Ay ayrıntıları",
+        "tabs": {
+          "days": "Günlük",
+          "pauses": "Molalar",
+          "fines": "Cezalar",
+          "bonuses": "Primler",
+          "advances": "Avanslar",
+          "payouts": "Ödemeler"
+        },
+        "pausesEmpty": "Bu ay mola yok.",
+        "pauseCount": "Mola",
+        "pausedTime": "Molada geçen süre",
+        "pausesHint": "Molada geçen süre çalışma sayılmaz ve ödenmez.",
+        "latenessLine": "Puantaja göre gecikmeler: {count} kez, {minutes} dk — −{amount}",
+        "entriesEmpty": "Bu ay için kayıt yok.",
+        "manageEntries": "Kayıt ekle veya değiştir",
+        "payoutsEmpty": "Bu ay için henüz ödeme yapılmadı."
+      },
+      "year": {
+        "previous": "Önceki yıl",
+        "next": "Sonraki yıl",
+        "year": "Yıl",
+        "hint": "Çalışanın o ayki maaşını açmak için aya tıklayın.",
+        "loadFailed": "Yıllık maaş yüklenemedi",
+        "future": "ay henüz başlamadı",
+        "total": "{year} toplamı",
+        "columns": {
+          "month": "Ay",
+          "dayRate": "Günlük ücret",
+          "worked": "Saat: fiili / norm"
+        }
+      },
+      "payForm": {
+        "title": "Maaş öde",
+        "hint": "Çalışana bir ay için ne kadar para verildiğini kaydedin. Bir kısmını veya tahakkuktan fazlasını ödeyebilirsiniz — kalan yeniden hesaplanır.",
+        "choose": "Çalışan seçin",
+        "month": "Hangi ay için",
+        "note": "Not",
+        "notePlaceholder": "Örneğin: nakit, karta",
+        "submit": "Öde",
+        "fillRemaining": "Kalanı yaz",
+        "invalid": "Sıfırdan büyük bir tutar girin",
+        "noEmployee": "Çalışan seçin",
+        "confirm": "{name}: {month} için {amount} öde.",
+        "done": "Kaydedildi: {name} {amount} aldı",
+        "moreThanLeft": "Bu, alınacak kalandan ({left}) fazla. Fark fazla ödeme olarak görünecek."
       }
     },
     "overview": {

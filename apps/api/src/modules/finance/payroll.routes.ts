@@ -133,6 +133,33 @@ payrollRouter.get(
   }
 )
 
+const yearSchema = z.object({
+  year: z.coerce.number().int().min(2000).max(2100),
+  employeeId: uuidSchema.optional()
+})
+
+/**
+ * One employee's year month by month («Сотрудник за год»): the month's
+ * calculation row for each of the twelve months, months still ahead left
+ * empty. Own-payroll callers get their own year whatever employeeId says.
+ */
+payrollRouter.get(
+  '/year',
+  requirePermission(PERMISSION.PAYROLL_VIEW_OWN),
+  validate(yearSchema, 'query'),
+  async (req, res, next) => {
+    try {
+      const query = validatedQuery<z.infer<typeof yearSchema>>(req)
+      const scope = await service.scopeFor(req.user)
+      const employeeId = scope.ownEmployeeId ?? query.employeeId
+      if (!employeeId || employeeId === service.NO_EMPLOYEE) return sendItem(res, { tracked: false })
+      return sendItem(res, { tracked: true, ...(await service.year(query.year, employeeId, currentPeriod())) })
+    } catch (err) {
+      next(err)
+    }
+  }
+)
+
 /**
  * One employee's month day by day («По дням»). Someone with only the
  * own-payroll right always gets their own month, whatever employeeId says;
@@ -258,18 +285,20 @@ const payoutSchema = z.object({
   period: periodSchema,
   employeeId: uuidSchema,
   currency: currencyCode,
-  note: z.string().trim().max(1000).optional().nullable()
+  note: z.string().trim().max(1000).optional().nullable(),
+  // «Выдать зарплату»: a sum of the payer's choosing; left out, whatever is left.
+  amount: z.coerce.number().positive().max(10_000_000_000).optional().nullable()
 })
 
 payrollRouter.get(
   '/payouts',
   requirePermission(PERMISSION.PAYROLL_VIEW_OWN),
-  validate(summarySchema.pick({ period: true }), 'query'),
+  validate(summarySchema, 'query'),
   async (req, res, next) => {
     try {
-      const query = validatedQuery<{ period?: string }>(req)
+      const query = validatedQuery<z.infer<typeof summarySchema>>(req)
       const scope = await service.scopeFor(req.user)
-      const items = await payouts.listPayouts(query.period ?? currentPeriod(), scope)
+      const items = await payouts.listPayouts(query.period ?? currentPeriod(), scope, query.employeeId)
       return sendList(res, items, { page: 1, limit: items.length, total: items.length, pages: 1 })
     } catch (err) {
       next(err)
@@ -284,7 +313,7 @@ payrollRouter.post(
   async (req, res, next) => {
     try {
       const body = req.body as z.infer<typeof payoutSchema>
-      const payout = await payouts.payOut(body.period, body.employeeId, body.currency, req.user?.id, body.note)
+      const payout = await payouts.payOut(body.period, body.employeeId, body.currency, req.user?.id, body.note, body.amount)
       await recordAudit({
         actorId: req.user?.id,
         action: 'finance.payroll_paid_out',

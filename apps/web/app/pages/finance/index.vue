@@ -97,16 +97,11 @@ const periodQuery = computed(() => (period.value.kind === 'custom'
 const auth = useAuthStore()
 
 /*
- * Each link carries the right its page needs: budgets and payroll are guarded
- * by narrower permissions than this overview, and a link into a 403 is a dead
- * link.
+ * The section's own pages are the tabs above; what is left here is the
+ * report, which lives under «Отчёты» and needs report:view as well — a link
+ * into a 403 is a dead link.
  */
 const sectionLinks = computed(() => [
-  { to: '/finance/budgets', label: t('finance.nav.budgets'), icon: 'lucide:calculator', permission: PERMISSION.BUDGET_VIEW },
-  { to: '/finance/expenses', label: t('finance.nav.expenses'), icon: 'lucide:receipt', permission: PERMISSION.FINANCE_VIEW },
-  { to: '/finance/payments', label: t('finance.nav.payments'), icon: 'lucide:credit-card', permission: PERMISSION.FINANCE_VIEW },
-  { to: '/finance/invoices', label: t('finance.nav.invoices'), icon: 'lucide:file-text', permission: PERMISSION.FINANCE_VIEW },
-  { to: '/finance/payroll', label: t('finance.nav.payroll'), icon: 'lucide:wallet', permission: PERMISSION.PAYROLL_VIEW_OWN },
   { to: '/reports/financial', label: t('finance.nav.financialReport'), icon: 'lucide:chart-column', permission: [PERMISSION.FINANCE_VIEW, PERMISSION.REPORT_VIEW] }
 ].filter(link => [link.permission].flat().every(permission => auth.can(permission))))
 
@@ -122,6 +117,7 @@ const LABEL = 'text-xs uppercase tracking-wider text-muted-foreground'
 
 <template>
   <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <FinanceTabs />
     <header class="mb-6">
       <p class="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">{{ t('finance.nav.overview') }}</p>
       <h1 class="mt-1.5 text-2xl font-semibold tracking-tight">{{ t('finance.overview.heading') }}</h1>
@@ -237,7 +233,7 @@ const LABEL = 'text-xs uppercase tracking-wider text-muted-foreground'
         </div>
       </section>
 
-      <nav class="mb-6 mt-5 flex flex-wrap gap-1.5" :aria-label="t('finance.overview.sectionsAria')">
+      <nav v-if="sectionLinks.length > 0" class="mb-6 mt-5 flex flex-wrap gap-1.5" :aria-label="t('finance.overview.sectionsAria')">
         <NuxtLink
           v-for="link in sectionLinks"
           :key="link.to"

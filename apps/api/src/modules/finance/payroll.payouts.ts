@@ -23,9 +23,10 @@ export const payoutInclude = {
   paidBy: { select: { id: true, firstName: true, lastName: true } }
 } satisfies Prisma.PayrollPayoutInclude
 
-export function listPayouts(period: string, scope: PayrollScope) {
+export function listPayouts(period: string, scope: PayrollScope, employeeId?: string) {
+  const who = scope.ownEmployeeId ?? employeeId
   return prisma.payrollPayout.findMany({
-    where: { period, ...(scope.ownEmployeeId ? { employeeId: scope.ownEmployeeId } : {}) },
+    where: { period, ...(who ? { employeeId: who } : {}) },
     include: payoutInclude,
     orderBy: { paidAt: 'desc' }
   })
@@ -38,22 +39,36 @@ function assertPeriodStarted(period: string) {
 }
 
 /**
- * Pay one employee's month in one currency: whatever the calculation says is
- * left. Refused while drafts are open (the sum is not settled yet) or when
- * nothing is owed.
+ * Pay one employee's month in one currency.
+ *
+ * Without `amount` it hands over whatever the calculation says is left, and is
+ * refused while drafts are open (the sum is not settled yet) or when nothing
+ * is owed. With `amount` («Выдать зарплату») it records that sum as handed
+ * out — part of the month, or more than is earned so far, as cash really goes
+ * mid-month; the month's entries are marked paid only once the payouts cover
+ * what is owed.
  */
 export async function payOut(
   period: string,
   employeeId: string,
   currency: string,
   actorId: string | undefined,
-  note?: string | null
+  note?: string | null,
+  requested?: number | null
 ) {
   assertPeriodStarted(period)
   const month = await summary(period, { ownEmployeeId: null }, employeeId)
   const row = month.rows.find(item => item.employee.id === employeeId && item.currency === currency)
-  if (!row) throw badRequest(t('finance.payroll.payout.nothingToPay'))
-  if (row.drafts > 0) throw badRequest(t('finance.payroll.payout.draftsOpen', { count: row.drafts }))
+  const custom = requested !== undefined && requested !== null
+  if (!row && !custom) throw badRequest(t('finance.payroll.payout.nothingToPay'))
+  if (!row) {
+    const exists = await prisma.employee.findFirst({ where: { id: employeeId, deletedAt: null }, select: { id: true } })
+    if (!exists) throw notFound('Employee')
+  }
+  if (row && !custom && row.drafts > 0) {
+    throw badRequest(t('finance.payroll.payout.draftsOpen', { count: row.drafts }))
+  }
+  const net = row?.net ?? 0
 
   return prisma.$transaction(async tx => {
     // One payout at a time per person and month: a double click pays once.
@@ -62,13 +77,18 @@ export async function payOut(
       where: { employeeId, period, currency },
       _sum: { amount: true }
     })
-    const amount = cents(row.net - Number(paid._sum.amount ?? 0))
+    const paidBefore = Number(paid._sum.amount ?? 0)
+    const amount = custom ? cents(requested as number) : cents(net - paidBefore)
     if (amount <= 0) throw badRequest(t('finance.payroll.payout.nothingToPay'))
 
-    const settled = await tx.payrollEntry.findMany({
-      where: { employeeId, period, currency, status: 'APPROVED' },
-      select: { id: true }
-    })
+    // Entries count as paid once the month is covered, not by a part of it.
+    const covered = cents(paidBefore + amount) >= cents(net)
+    const settled = covered
+      ? await tx.payrollEntry.findMany({
+        where: { employeeId, period, currency, status: 'APPROVED' },
+        select: { id: true }
+      })
+      : []
     const now = new Date()
     if (settled.length > 0) {
       await tx.payrollEntry.updateMany({
@@ -82,11 +102,11 @@ export async function payOut(
         period,
         currency,
         amount,
-        salary: row.salary,
-        earned: row.earned,
-        workedMinutes: row.workedMinutes,
+        salary: row?.salary ?? null,
+        earned: row?.earned ?? null,
+        workedMinutes: row?.workedMinutes ?? 0,
         normMinutes: month.month.normMinutes,
-        net: row.net,
+        net,
         entryIds: settled.map(entry => entry.id),
         note: note ?? null,
         paidById: actorId ?? null,

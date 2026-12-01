@@ -7,11 +7,13 @@
  * An employee sees only their own month (the API ignores employeeId for
  * them); whoever sees everyone's payroll picks the person here.
  */
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   period: string
   canViewAll: boolean
-  employeeOptions: Array<{ value: string, label: string }>
-}>()
+  employeeOptions?: Array<{ value: string, label: string }>
+  /** False inside an employee's card, where the person is already chosen. */
+  pickable?: boolean
+}>(), { employeeOptions: () => [], pickable: true })
 const employeeId = defineModel<string>('employeeId', { default: '' })
 
 const { t } = useI18n()
@@ -102,7 +104,7 @@ const TD = 'whitespace-nowrap px-3 py-2 tabular-nums'
         </p>
       </div>
       <select
-        v-if="canViewAll"
+        v-if="canViewAll && pickable"
         v-model="employeeId"
         class="h-9 rounded-md border bg-background px-2.5 text-sm outline-none focus:border-ring"
         :aria-label="t('finance.common.employee')"

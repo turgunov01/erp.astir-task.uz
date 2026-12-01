@@ -16,14 +16,22 @@ import { PERMISSION } from '@astir/types'
 import { useAuthStore } from '~/stores/auth'
 import MyMonthCard from '~/components/finance/MyMonthCard.vue'
 import PayrollPayouts from '~/components/finance/PayrollPayouts.vue'
+import PayrollPerson from '~/components/finance/PayrollPerson.vue'
+import PayrollYear from '~/components/finance/PayrollYear.vue'
+import PayrollPayForm from '~/components/finance/PayrollPayForm.vue'
 
 /**
- * Employee pay adjustments (client item 7): advances, penalties incl.
- * lateness, bonuses and deductions, with the month they settle into.
+ * «Зарплата» (client item 7), laid out in tabs the way the studio's old
+ * system had it:
  *
- * Two views of one month: the per-employee calculation, and the entries that
- * produce it. Somebody with only the own-entries right sees both, narrowed to
- * themselves by the API.
+ * - «Месяц» — everyone's calculation for a month (salary, day rate, hours,
+ *   earned, added, withheld, paid, left);
+ * - «Сотрудник за год» — one person, twelve months;
+ * - «Выдать зарплату» — record cash handed out, any sum;
+ * - «Записи» — advances, fines, bonuses and deductions themselves.
+ *
+ * A name (or a month of the year) opens that employee's card. Somebody with
+ * only the own-payroll right sees just their own card — «Моя зарплата».
  */
 const { t } = useI18n()
 
@@ -41,35 +49,57 @@ const thisMonth = new Date().toISOString().slice(0, 7)
 const isPeriod = (value: unknown) => typeof value === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(value)
 
 const period = ref(isPeriod(route.query.period) ? String(route.query.period) : thisMonth)
-const TABS = ['summary', 'days', 'entries'] as const
-const tab = ref<string>(TABS.includes(route.query.tab as never) ? String(route.query.tab) : 'summary')
+const ALL_TABS = ['month', 'year', 'pay', 'entries'] as const
+type Tab = typeof ALL_TABS[number]
+/** Paying out is for whoever manages payroll; the rest only read. */
+const tabs = computed<Tab[]>(() => ALL_TABS.filter(key => key !== 'pay' || canManage.value))
+const tab = ref<Tab>(tabs.value.includes(route.query.tab as Tab) ? route.query.tab as Tab : 'month')
+const TAB_ICON: Record<Tab, string> = {
+  month: 'lucide:table',
+  year: 'lucide:calendar-range',
+  pay: 'lucide:hand-coins',
+  entries: 'lucide:list'
+}
 const page = ref(Number(route.query.page ?? 1))
 const employeeId = ref(String(route.query.employeeId ?? ''))
-/** Whose month «По дням» shows; empty is the viewer themselves. */
-const person = ref(String(route.query.person ?? ''))
+/** Whose card is open; empty shows the tabs. */
+const person = ref(canViewAll.value ? String(route.query.person ?? '') : '')
 const type = ref(String(route.query.type ?? ''))
 const status = ref(String(route.query.status ?? ''))
+const yearEmployee = ref(String(route.query.yearEmployee ?? ''))
+const year = ref(/^\d{4}$/.test(String(route.query.year ?? '')) ? Number(route.query.year) : Number(thisMonth.slice(0, 4)))
 
-/** «Расчёт» → a name opens that person's month day by day. */
-function openDays(id: string) {
+/** A name in «Месяц» or a month in «Сотрудник за год» opens that person's card. */
+function openPerson(id: string, month?: string) {
+  if (!id) return
+  if (month) period.value = month
   person.value = id
-  tab.value = 'days'
+}
+
+function closePerson() {
+  person.value = ''
 }
 
 /* Filters live in the URL so a filtered month can be sent as a link. */
-watch([period, tab, employeeId, person, type, status, page], () => {
+watch([period, tab, employeeId, person, type, status, page, yearEmployee, year], () => {
   router.replace({
     query: {
       period: period.value,
-      tab: tab.value === 'summary' ? undefined : tab.value,
+      tab: tab.value === 'month' ? undefined : tab.value,
       employeeId: employeeId.value || undefined,
-      person: tab.value === 'days' && person.value ? person.value : undefined,
+      person: person.value || undefined,
+      // The card's own sub-tab survives only while the card stays open.
+      view: person.value ? route.query.view : undefined,
       type: type.value || undefined,
       status: status.value || undefined,
-      page: page.value > 1 ? String(page.value) : undefined
+      page: page.value > 1 ? String(page.value) : undefined,
+      yearEmployee: tab.value === 'year' && yearEmployee.value ? yearEmployee.value : undefined,
+      year: tab.value === 'year' ? String(year.value) : undefined
     }
   })
 })
+
+const personName = computed(() => employeeOptions.value.find(option => option.value === person.value)?.label ?? '')
 
 /** A cleared month input falls back to the current month, not to "all time". */
 watch(period, value => {
@@ -90,7 +120,7 @@ const monthTitle = computed(() => formatMonthTitle(period.value))
  */
 const employeeOptions = canViewAll.value
   ? useFilterOptions<{ id: string, name: string }>('/api/finance/payroll/employees', row => row.name)
-  : computed(() => [])
+  : computed<{ value: string, label: string }[]>(() => [])
 
 const filters = computed(() => ({
   page: page.value,
@@ -211,16 +241,60 @@ const SELECT = 'h-9 rounded-md border bg-background px-2.5 text-sm outline-none 
 </script>
 
 <template>
-  <div class="mx-auto max-w-7xl px-6 py-8">
-    <header class="mb-6">
-      <p class="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">{{ t('finance.nav.overview') }}</p>
-      <h1 class="mt-1.5 text-2xl font-semibold tracking-tight">{{ t('finance.nav.payroll') }}</h1>
-      <p class="mt-1 text-sm text-muted-foreground">
-        <template v-if="ownOnly">{{ t('finance.payroll.introOwn') }}</template>
-        <template v-else>{{ t('finance.payroll.intro') }}</template>
-      </p>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <FinanceTabs />
 
-      <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+    <header class="mb-6">
+      <template v-if="person">
+        <button
+          type="button"
+          class="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+          @click="closePerson()"
+        >
+          <Icon name="lucide:arrow-left" class="size-4" />
+          {{ t('finance.payroll.person.back') }}
+        </button>
+        <h1 class="mt-2 text-2xl font-semibold tracking-tight">{{ personName || t('finance.payroll.title') }}</h1>
+      </template>
+      <template v-else>
+        <h1 class="text-2xl font-semibold tracking-tight">
+          {{ ownOnly ? t('finance.payroll.person.myTitle') : t('finance.payroll.title') }}
+        </h1>
+        <p class="mt-1 text-sm text-muted-foreground">
+          <template v-if="ownOnly">{{ t('finance.payroll.introOwn') }}</template>
+          <template v-else>{{ t('finance.payroll.intro') }}</template>
+        </p>
+      </template>
+
+      <div
+        v-if="!ownOnly && !person"
+        class="mt-4 overflow-x-auto"
+        role="tablist"
+        :aria-label="t('finance.payroll.view')"
+      >
+        <div class="inline-flex min-w-max rounded-lg border bg-card p-1">
+          <button
+            v-for="key in tabs"
+            :key="key"
+            type="button"
+            role="tab"
+            class="inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-sm"
+            :class="tab === key
+              ? 'bg-primary font-medium text-primary-foreground'
+              : 'text-muted-foreground hover:bg-secondary hover:text-foreground'"
+            :aria-selected="tab === key"
+            @click="tab = key"
+          >
+            <Icon :name="TAB_ICON[key]" class="size-4" />
+            {{ t('finance.payroll.sections.' + key) }}
+          </button>
+        </div>
+      </div>
+
+      <div
+        v-if="ownOnly || person || tab === 'month' || tab === 'entries'"
+        class="mt-4 flex flex-wrap items-center justify-between gap-3"
+      >
         <div class="flex items-center gap-1.5">
           <button
             type="button"
@@ -247,33 +321,15 @@ const SELECT = 'h-9 rounded-md border bg-background px-2.5 text-sm outline-none 
           <span class="ml-2 text-sm text-muted-foreground">{{ monthTitle }}</span>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="flex rounded-md border p-0.5" role="tablist" :aria-label="t('finance.payroll.view')">
-            <button
-              v-for="option in TABS.map(key => ({ key, label: t('finance.payroll.tabs.' + key) }))"
-              :key="option.key"
-              type="button"
-              role="tab"
-              class="rounded px-2.5 py-1 text-sm"
-              :class="tab === option.key
-                ? 'bg-secondary font-medium text-secondary-foreground'
-                : 'text-muted-foreground hover:text-foreground'"
-              :aria-selected="tab === option.key"
-              @click="tab = option.key"
-            >
-              {{ option.label }}
-            </button>
-          </div>
-          <button
-            v-if="canManage"
-            type="button"
-            class="inline-flex h-9 items-center gap-1.5 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-            @click="crud.openCreate()"
-          >
-            <Icon name="lucide:plus" class="size-4" />
-            {{ t('finance.payroll.create') }}
-          </button>
-        </div>
+        <button
+          v-if="canManage && !person && tab === 'entries'"
+          type="button"
+          class="inline-flex h-9 items-center gap-1.5 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+          @click="crud.openCreate()"
+        >
+          <Icon name="lucide:plus" class="size-4" />
+          {{ t('finance.payroll.create') }}
+        </button>
       </div>
     </header>
 
@@ -285,33 +341,50 @@ const SELECT = 'h-9 rounded-md border bg-background px-2.5 text-sm outline-none 
       {{ actionError }}
     </p>
 
-    <MyMonthCard v-if="tab === 'summary'" :period="period" class="mb-4" />
-
-    <FinancePayrollSummary
-      v-if="tab === 'summary'"
-      ref="summaryRef"
+    <!-- «Моя зарплата», or the card an administrator opened from a name. -->
+    <PayrollPerson
+      v-if="ownOnly || person"
       :period="period"
-      :can-manage="canManage"
+      :employee-id="person"
       :own-only="ownOnly"
-      @open-days="openDays"
-      @paid="refreshPayouts"
+      :can-manage="canManage"
     />
 
-    <PayrollPayouts
-      v-if="tab === 'summary'"
-      ref="payoutsRef"
-      :period="period"
-      :can-manage="canManage"
-      :own-only="ownOnly"
-      @changed="refreshAll"
-    />
+    <template v-else-if="tab === 'month'">
+      <MyMonthCard :period="period" class="mb-4" />
 
-    <FinancePayrollDays
-      v-else-if="tab === 'days'"
-      v-model:employee-id="person"
-      :period="period"
-      :can-view-all="canViewAll"
+      <FinancePayrollSummary
+        ref="summaryRef"
+        :period="period"
+        :can-manage="canManage"
+        :own-only="ownOnly"
+        @open-days="openPerson"
+        @paid="refreshPayouts"
+      />
+
+      <PayrollPayouts
+        ref="payoutsRef"
+        :period="period"
+        :can-manage="canManage"
+        :own-only="ownOnly"
+        @changed="refreshAll"
+      />
+    </template>
+
+    <PayrollYear
+      v-else-if="tab === 'year'"
+      v-model:employee-id="yearEmployee"
+      v-model:year="year"
       :employee-options="employeeOptions"
+      @open="openPerson"
+    />
+
+    <PayrollPayForm
+      v-else-if="tab === 'pay'"
+      :employee-options="employeeOptions"
+      :initial-period="period"
+      :initial-employee-id="employeeId"
+      @paid="refresh()"
     />
 
     <template v-else>

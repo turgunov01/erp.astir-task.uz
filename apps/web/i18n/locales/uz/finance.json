@@ -219,6 +219,79 @@
         "undoTitle": "Toʻlov bekor qilinsinmi?",
         "undoMessage": "{name}: {amount} toʻlov oʻchiriladi va summa yana toʻlanishi kerak boʻladi.",
         "undoFailed": "Toʻlovni bekor qilib boʻlmadi"
+      },
+      "sections": {
+        "month": "Oy",
+        "year": "Xodim bo‘yicha yil",
+        "pay": "Oylik berish",
+        "entries": "Yozuvlar"
+      },
+      "person": {
+        "back": "Barcha xodimlar",
+        "open": "Ish haqini ochish: {name}",
+        "myTitle": "Mening oyligim",
+        "figures": "Oylik raqamlarda",
+        "salary": "Oylik maosh",
+        "dayRate": "Kunlik stavka",
+        "workingDays": "Oyda {n} ish kuni",
+        "worked": "Ishlangan",
+        "earned": "Soat bo‘yicha ishlab topilgan",
+        "bonuses": "Bonuslar va qo‘shimchalar",
+        "fines": "Jarimalar va kechikishlar",
+        "deductions": "Ushlab qolishlar",
+        "advances": "Avanslar",
+        "net": "Jami hisoblangan",
+        "paid": "Olingan",
+        "remaining": "Olishingiz kerak",
+        "overpaid": "Hisoblangandan {amount} ko‘p berilgan",
+        "otherCurrency": "Boshqa valyuta: hisoblangan {net}, olingan {paid}, qolgan {remaining}",
+        "perDay": "kuniga {amount}",
+        "tabsAria": "Oy tafsilotlari",
+        "tabs": {
+          "days": "Kunlik",
+          "pauses": "Pauza",
+          "fines": "Jarimalar",
+          "bonuses": "Bonus",
+          "advances": "Avanslar",
+          "payouts": "Olingan"
+        },
+        "pausesEmpty": "Bu oyda pauza bo‘lmagan.",
+        "pauseCount": "Pauzalar",
+        "pausedTime": "Pauzadagi vaqt",
+        "pausesHint": "Pauzadagi vaqt ishlangan vaqtga kirmaydi va to‘lanmaydi.",
+        "latenessLine": "Tabel bo‘yicha kechikishlar: {count} marta, {minutes} daq — −{amount}",
+        "entriesEmpty": "Bu oy uchun yozuvlar yo‘q.",
+        "manageEntries": "Yozuv qo‘shish yoki o‘zgartirish",
+        "payoutsEmpty": "Bu oy uchun hali to‘lov bo‘lmagan."
+      },
+      "year": {
+        "previous": "Oldingi yil",
+        "next": "Keyingi yil",
+        "year": "Yil",
+        "hint": "Xodimning shu oydagi ish haqini ochish uchun oyni bosing.",
+        "loadFailed": "Yillik ish haqini yuklab bo‘lmadi",
+        "future": "oy hali kelmagan",
+        "total": "{year} yil bo‘yicha jami",
+        "columns": {
+          "month": "Oy",
+          "dayRate": "Kunlik stavka",
+          "worked": "Soat: fakt / me’yor"
+        }
+      },
+      "payForm": {
+        "title": "Oylik berish",
+        "hint": "Xodimga oy uchun qancha pul berilganini yozing. Bir qismini yoki hisoblangandan ko‘proq berish mumkin — qoldiq o‘zi qayta hisoblanadi.",
+        "choose": "Xodimni tanlang",
+        "month": "Qaysi oy uchun",
+        "note": "Izoh",
+        "notePlaceholder": "Masalan: naqd, kartaga",
+        "submit": "Berish",
+        "fillRemaining": "Qoldiqni yozish",
+        "invalid": "Noldan katta summani kiriting",
+        "noEmployee": "Xodimni tanlang",
+        "confirm": "{name}: {month} uchun {amount} berish.",
+        "done": "Yozildi: {name} {amount} oldi",
+        "moreThanLeft": "Bu olinishi kerak bo‘lgan summadan ({left}) ko‘p. Farq ortiqcha to‘lov sifatida ko‘rinadi."
       }
     },
     "overview": {

@@ -219,6 +219,79 @@
         "undoTitle": "Undo this payout?",
         "undoMessage": "{name}: the {amount} payout will be removed and the sum will be owed again.",
         "undoFailed": "Could not undo the payout"
+      },
+      "sections": {
+        "month": "Month",
+        "year": "Employee by year",
+        "pay": "Pay out salary",
+        "entries": "Entries"
+      },
+      "person": {
+        "back": "All employees",
+        "open": "Open pay: {name}",
+        "myTitle": "My pay",
+        "figures": "The month in figures",
+        "salary": "Salary",
+        "dayRate": "Day rate",
+        "workingDays": "{n} working day in the month | {n} working days in the month",
+        "worked": "Worked",
+        "earned": "Earned by hours",
+        "bonuses": "Bonuses and accruals",
+        "fines": "Fines and lateness",
+        "deductions": "Deductions",
+        "advances": "Advances",
+        "net": "Total accrued",
+        "paid": "Paid out",
+        "remaining": "Left to receive",
+        "overpaid": "Paid {amount} more than accrued",
+        "otherCurrency": "Other currency: accrued {net}, paid {paid}, left {remaining}",
+        "perDay": "{amount} a day",
+        "tabsAria": "Month details",
+        "tabs": {
+          "days": "By day",
+          "pauses": "Pauses",
+          "fines": "Fines",
+          "bonuses": "Bonuses",
+          "advances": "Advances",
+          "payouts": "Payouts"
+        },
+        "pausesEmpty": "No pauses this month.",
+        "pauseCount": "Pauses",
+        "pausedTime": "Time paused",
+        "pausesHint": "Paused time is not counted as worked and is not paid.",
+        "latenessLine": "Lateness by timesheet: {count} times, {minutes} min — −{amount}",
+        "entriesEmpty": "No entries this month.",
+        "manageEntries": "Add or change entries",
+        "payoutsEmpty": "Nothing has been paid out for this month yet."
+      },
+      "year": {
+        "previous": "Previous year",
+        "next": "Next year",
+        "year": "Year",
+        "hint": "Click a month to open the employee’s pay for it.",
+        "loadFailed": "Could not load the year",
+        "future": "month not started yet",
+        "total": "Total for {year}",
+        "columns": {
+          "month": "Month",
+          "dayRate": "Day rate",
+          "worked": "Hours: worked / norm"
+        }
+      },
+      "payForm": {
+        "title": "Pay out salary",
+        "hint": "Record how much money an employee was given for a month. You can pay part of it or more than accrued — what is left is recounted.",
+        "choose": "Choose an employee",
+        "month": "For month",
+        "note": "Note",
+        "notePlaceholder": "For example: cash, card",
+        "submit": "Pay out",
+        "fillRemaining": "Fill in what is left",
+        "invalid": "Enter an amount above zero",
+        "noEmployee": "Choose an employee",
+        "confirm": "{name}: pay {amount} for {month}.",
+        "done": "Recorded: {name} received {amount}",
+        "moreThanLeft": "This is more than is left to receive ({left}). The difference will show as an overpayment."
       }
     },
     "overview": {

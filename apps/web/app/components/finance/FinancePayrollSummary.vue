@@ -20,7 +20,7 @@ const props = defineProps<{
   /** Caller only sees their own row; the copy speaks to them. */
   ownOnly: boolean
 }>()
-/** A name opens that person's month day by day («По дням»); `paid` after a payout. */
+/** A name opens that person's salary card; `paid` after a payout. */
 const emit = defineEmits<{ openDays: [employeeId: string], paid: [] }>()
 
 interface SummaryRow {
@@ -400,7 +400,7 @@ const TH = 'px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-muted-
               <button
                 type="button"
                 class="text-left font-medium underline-offset-2 hover:underline"
-                :title="t('finance.payroll.days.openFor', { name: row.employee.name })"
+                :title="t('finance.payroll.person.open', { name: row.employee.name })"
                 @click="emit('openDays', props.ownOnly ? '' : row.employee.id)"
               >
                 {{ row.employee.name }}
@@ -439,6 +439,9 @@ const TH = 'px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-muted-
                 <span v-if="row.salary !== null">{{ formatMoney(row.salary, row.currency, 0) }}</span>
                 <span v-else class="text-muted-foreground">—</span>
               </template>
+              <p v-if="!bulkSalaries && row.salary !== null && month && month.workingDays > 0" class="text-[11px] text-muted-foreground">
+                {{ t('finance.payroll.person.perDay', { amount: formatMoney(row.salary / month.workingDays, row.currency, 0) }) }}
+              </p>
             </td>
             <td class="px-4 py-3 text-right tabular-nums">
               <span :class="row.workedMinutes === 0 ? 'text-muted-foreground' : ''">{{ hours(row.workedMinutes) }}</span>
