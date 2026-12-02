@@ -64,7 +64,8 @@
         "hours": "Soatlar: fakt / norma",
         "earned": "Ishlab topildi",
         "paid": "Toʻlandi",
-        "remaining": "Qoldi"
+        "remaining": "Qoldi",
+        "pieceWork": "Ishbay"
       },
       "typeTotals": {
         "ADVANCE": "Bo‘naklar",
@@ -72,7 +73,8 @@
         "PENALTY": "Jarimalar",
         "LATENESS": "Kechikish uchun jarimalar",
         "DEDUCTION": "Ushlanmalar",
-        "OTHER_ACCRUAL": "Boshqa hisoblashmalar"
+        "OTHER_ACCRUAL": "Boshqa hisoblashmalar",
+        "PIECE_WORK": "Ishbay to‘lov"
       },
       "summary": {
         "ownTitle": "Mening oylik hisob-kitobim",
@@ -163,7 +165,8 @@
         "otherWithheld": "jarimalar, ushlanmalar va avanslar",
         "otherCurrency": "Yana to‘lanadi: {amount}",
         "loadFailed": "«Mening oyim»ni yuklab bo‘lmadi.",
-        "latenessNoFine": "Kechikishlar: {count} marta, {minutes} daq — jarimasiz (stavka belgilanmagan)"
+        "latenessNoFine": "Kechikishlar: {count} marta, {minutes} daq — jarimasiz (stavka belgilanmagan)",
+        "pieceWork": "vazifalar uchun ishbay"
       },
       "days": {
         "title": "Kunlik maosh",
@@ -225,7 +228,8 @@
         "month": "Oy",
         "year": "Xodim bo‘yicha yil",
         "pay": "Oylik berish",
-        "entries": "Yozuvlar"
+        "entries": "Yozuvlar",
+        "piecework": "Ishbay"
       },
       "person": {
         "back": "Barcha xodimlar",
@@ -263,7 +267,8 @@
         "latenessLine": "Tabel bo‘yicha kechikishlar: {count} marta, {minutes} daq — −{amount}",
         "entriesEmpty": "Bu oy uchun yozuvlar yo‘q.",
         "manageEntries": "Yozuv qo‘shish yoki o‘zgartirish",
-        "payoutsEmpty": "Bu oy uchun hali to‘lov bo‘lmagan."
+        "payoutsEmpty": "Bu oy uchun hali to‘lov bo‘lmagan.",
+        "pieceWorkPart": "shu jumladan ishbay {amount}"
       },
       "year": {
         "previous": "Oldingi yil",
@@ -293,6 +298,28 @@
         "confirm": "{name}: {month} uchun {amount} berish.",
         "done": "Yozildi: {name} {amount} oldi",
         "moreThanLeft": "Bu olinishi kerak bo‘lgan summadan ({left}) ko‘p. Farq ortiqcha to‘lov sifatida ko‘rinadi."
+      },
+      "pieceWork": {
+        "intro": "Narxi bor vazifalar. Vazifa qabul qilinganda uning narxi ijrochining shu oydagi oyligiga qo‘shiladi; oy to‘langanda u to‘langan deb belgilanadi.",
+        "allTime": "Butun davr uchun",
+        "project": "Proekt",
+        "allProjects": "Barcha proektlar",
+        "total": "Jami: {amount}",
+        "empty": "Narxi bor vazifalar yo‘q",
+        "emptyBody": "Vazifaga daraja yoki narxni vazifa kartochkasida bering. Darajalar bo‘yicha narxlar proektning «Pipeline» bo‘limida beriladi.",
+        "columns": {
+          "task": "Vazifa",
+          "grade": "Daraja",
+          "stage": "Jarayon",
+          "price": "Narxi",
+          "taskStatus": "Holati",
+          "pay": "To‘lov"
+        },
+        "state": {
+          "paid": "To‘langan",
+          "unpaid": "Qabul qilingan, to‘lanmagan",
+          "open": "Jarayonda"
+        }
       }
     },
     "overview": {

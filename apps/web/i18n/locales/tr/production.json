@@ -675,7 +675,15 @@
         "statusNotePlaceholder": "Ne yapıldı — durum değişikliği için zorunlu",
         "titleLabel": "Görev adı",
         "unarchive": "Arşivden çıkar",
-        "unsavedChanges": "Kaydedilmemiş değişiklikler var"
+        "unsavedChanges": "Kaydedilmemiş değişiklikler var",
+        "pieceWork": "Parça başı",
+        "grade": "Zorluk seviyesi",
+        "noGrade": "Seviyesiz",
+        "price": "Görev fiyatı",
+        "pricePlaceholder": "Fiyat",
+        "pieceHint": "Seviye, fiyatı aşamanın ücretlerinden doldurur. Görev kabul edilince fiyat sorumlunun maaşına eklenir.",
+        "pieceAccepted": "Kabul edildi — {month} maaşında, henüz ödenmedi.",
+        "piecePaid": "{month} maaşıyla ödendi."
       },
       "fields": {
         "assignee": "Sorumlu",

@@ -64,7 +64,8 @@
         "hours": "Hours: worked / norm",
         "earned": "Earned",
         "paid": "Paid",
-        "remaining": "Left to pay"
+        "remaining": "Left to pay",
+        "pieceWork": "Piece-rate"
       },
       "typeTotals": {
         "ADVANCE": "Advances",
@@ -72,7 +73,8 @@
         "PENALTY": "Penalties",
         "LATENESS": "Lateness penalties",
         "DEDUCTION": "Deductions",
-        "OTHER_ACCRUAL": "Other accruals"
+        "OTHER_ACCRUAL": "Other accruals",
+        "PIECE_WORK": "Piece-rate pay"
       },
       "summary": {
         "ownTitle": "My pay for the month",
@@ -163,7 +165,8 @@
         "otherWithheld": "penalties, deductions and advances",
         "otherCurrency": "Also to be paid: {amount}",
         "loadFailed": "Could not load “My month”.",
-        "latenessNoFine": "Late {count} times, {minutes} min — no fine (no rate set)"
+        "latenessNoFine": "Late {count} times, {minutes} min — no fine (no rate set)",
+        "pieceWork": "piece-rate for tasks"
       },
       "days": {
         "title": "Pay by day",
@@ -225,7 +228,8 @@
         "month": "Month",
         "year": "Employee by year",
         "pay": "Pay out salary",
-        "entries": "Entries"
+        "entries": "Entries",
+        "piecework": "Piece-rate pay"
       },
       "person": {
         "back": "All employees",
@@ -263,7 +267,8 @@
         "latenessLine": "Lateness by timesheet: {count} times, {minutes} min — −{amount}",
         "entriesEmpty": "No entries this month.",
         "manageEntries": "Add or change entries",
-        "payoutsEmpty": "Nothing has been paid out for this month yet."
+        "payoutsEmpty": "Nothing has been paid out for this month yet.",
+        "pieceWorkPart": "incl. piece-rate {amount}"
       },
       "year": {
         "previous": "Previous year",
@@ -293,6 +298,28 @@
         "confirm": "{name}: pay {amount} for {month}.",
         "done": "Recorded: {name} received {amount}",
         "moreThanLeft": "This is more than is left to receive ({left}). The difference will show as an overpayment."
+      },
+      "pieceWork": {
+        "intro": "Tasks with a price. When a task is accepted, its price goes onto the assignee's pay for that month; paying the month marks it paid.",
+        "allTime": "All time",
+        "project": "Project",
+        "allProjects": "All projects",
+        "total": "Total: {amount}",
+        "empty": "No priced tasks",
+        "emptyBody": "Give a task a grade or a price on the task card. Rates per grade are set on the project, in the Pipeline tab.",
+        "columns": {
+          "task": "Task",
+          "grade": "Grade",
+          "stage": "Stage",
+          "price": "Price",
+          "taskStatus": "Task status",
+          "pay": "Payment"
+        },
+        "state": {
+          "paid": "Paid",
+          "unpaid": "Accepted, not paid",
+          "open": "In progress"
+        }
       }
     },
     "overview": {

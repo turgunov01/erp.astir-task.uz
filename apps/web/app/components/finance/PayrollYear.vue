@@ -25,6 +25,7 @@ interface YearMonth {
   normMinutes: number
   earned: number | null
   bonuses: number
+  pieceWork: number
   fines: number
   advances: number
   net: number
@@ -42,6 +43,7 @@ interface Year {
     workedMinutes: number
     earned: number
     bonuses: number
+    pieceWork: number
     fines: number
     advances: number
     net: number
@@ -135,6 +137,7 @@ const TD = 'whitespace-nowrap px-3 py-2.5 text-right tabular-nums'
             <th :class="TH">{{ t('finance.payroll.columns.salary') }}</th>
             <th :class="TH">{{ t('finance.payroll.year.columns.worked') }}</th>
             <th :class="TH">{{ t('finance.payroll.columns.earned') }}</th>
+            <th :class="TH">{{ t('finance.payroll.columns.pieceWork') }}</th>
             <th :class="TH">{{ t('finance.payroll.columns.bonuses') }}</th>
             <th :class="TH">{{ t('finance.payroll.columns.penalties') }}</th>
             <th :class="TH">{{ t('finance.payroll.columns.advances') }}</th>
@@ -158,7 +161,7 @@ const TD = 'whitespace-nowrap px-3 py-2.5 text-right tabular-nums'
               </button>
             </td>
             <template v-if="month.future">
-              <td colspan="10" class="px-3 py-2.5 text-right text-xs">{{ t('finance.payroll.year.future') }}</td>
+              <td colspan="11" class="px-3 py-2.5 text-right text-xs">{{ t('finance.payroll.year.future') }}</td>
             </template>
             <template v-else>
               <td :class="TD">{{ money(month.dayRate, month.currency) }}</td>
@@ -168,6 +171,7 @@ const TD = 'whitespace-nowrap px-3 py-2.5 text-right tabular-nums'
                 <span class="text-muted-foreground">/ {{ hours(month.normMinutes) }}</span>
               </td>
               <td :class="TD">{{ money(month.earned, month.currency) }}</td>
+              <td :class="TD" class="text-emerald-700 dark:text-emerald-400">{{ money(month.pieceWork, month.currency) }}</td>
               <td :class="TD" class="text-emerald-700 dark:text-emerald-400">{{ money(month.bonuses, month.currency) }}</td>
               <td :class="TD" class="text-destructive">{{ money(month.fines, month.currency) }}</td>
               <td :class="TD">{{ money(month.advances, month.currency) }}</td>
@@ -184,6 +188,7 @@ const TD = 'whitespace-nowrap px-3 py-2.5 text-right tabular-nums'
             <td :class="TD" />
             <td :class="TD">{{ hours(result.totals.workedMinutes) }}</td>
             <td :class="TD">{{ money(result.totals.earned, result.totals.currency) }}</td>
+            <td :class="TD">{{ money(result.totals.pieceWork, result.totals.currency) }}</td>
             <td :class="TD">{{ money(result.totals.bonuses, result.totals.currency) }}</td>
             <td :class="TD">{{ money(result.totals.fines, result.totals.currency) }}</td>
             <td :class="TD">{{ money(result.totals.advances, result.totals.currency) }}</td>

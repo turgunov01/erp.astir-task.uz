@@ -4,13 +4,14 @@ import { idParamSchema, listQuerySchema, partialUpdate, uuidSchema } from '@asti
 import { PERMISSION } from '@astir/types'
 import { requirePermission } from '../../middleware/auth'
 import { validate, validatedQuery } from '../../middleware/validate'
-import { buildMeta, sendItem, sendList, sendNoContent, toSkipTake } from '../../lib/http'
+import { buildMeta, sendItem, sendList, sendListWithSummary, sendNoContent, toSkipTake } from '../../lib/http'
 import { prisma } from '../../lib/prisma'
 import { recordAudit } from '../../lib/activity'
 import { t } from '../../i18n'
 import * as service from './payroll.service'
 import { payrollDays } from './payroll.days'
 import * as payouts from './payroll.payouts'
+import * as pieceWork from './payroll.piecework'
 
 /**
  * /api/finance/payroll — advances, penalties, bonuses and deductions on
@@ -21,9 +22,12 @@ import * as payouts from './payroll.payouts'
  * read by most of the studio, and one person's fine is not its business.
  */
 
+/** Types typed in by hand; PIECE_WORK is written by accepted tasks only. */
 const ENTRY_TYPES = ['ADVANCE', 'BONUS', 'PENALTY', 'LATENESS', 'DEDUCTION', 'OTHER_ACCRUAL'] as const
+const LISTED_TYPES = [...ENTRY_TYPES, 'PIECE_WORK'] as const
 const ENTRY_STATUSES = ['DRAFT', 'APPROVED', 'PAID', 'CANCELLED'] as const
 const ENTRY_SOURCES = ['MANUAL', 'TIMESHEET', 'EXTERNAL'] as const
+const LISTED_SOURCES = [...ENTRY_SOURCES, 'TASK'] as const
 
 const periodSchema = z.string()
   .regex(/^\d{4}-(0[1-9]|1[0-2])$/, { error: () => t('common.validation.monthFormat') })
@@ -35,10 +39,17 @@ const isoCurrency = currencyCode.regex(/^[A-Z]{3}$/)
 
 const listSchema = listQuerySchema.extend({
   employeeId: uuidSchema.optional(),
-  type: z.enum(ENTRY_TYPES).optional(),
+  type: z.enum(LISTED_TYPES).optional(),
   status: z.enum(ENTRY_STATUSES).optional(),
-  source: z.enum(ENTRY_SOURCES).optional(),
+  source: z.enum(LISTED_SOURCES).optional(),
   period: periodSchema.optional()
+})
+
+const pieceWorkSchema = listQuerySchema.extend({
+  period: periodSchema.optional(),
+  employeeId: uuidSchema.optional(),
+  projectId: uuidSchema.optional(),
+  state: z.enum(['paid', 'unpaid', 'open']).optional()
 })
 
 const summarySchema = z.object({
@@ -89,6 +100,29 @@ payrollRouter.get(
       const { skip, take } = toSkipTake(query.page, query.limit)
       const [items, total] = await service.list(service.listWhere(query, scope), skip, take)
       return sendList(res, items, buildMeta(total, query.page, query.limit))
+    } catch (err) {
+      next(err)
+    }
+  }
+)
+
+/**
+ * Piece-rate pay («Ishbay»): priced tasks, their grade and price, whether they
+ * were accepted and paid. Own-payroll callers see their own tasks only.
+ */
+payrollRouter.get(
+  '/piecework',
+  requirePermission(PERMISSION.PAYROLL_VIEW_OWN),
+  validate(pieceWorkSchema, 'query'),
+  async (req, res, next) => {
+    try {
+      const query = validatedQuery<z.infer<typeof pieceWorkSchema>>(req)
+      const scope = await service.scopeFor(req.user)
+      const { skip, take } = toSkipTake(query.page, query.limit)
+      const result = await pieceWork.listPieceWork(query, scope, skip, take)
+      return sendListWithSummary(res, result.items, buildMeta(result.total, query.page, query.limit), {
+        totals: result.totals
+      })
     } catch (err) {
       next(err)
     }

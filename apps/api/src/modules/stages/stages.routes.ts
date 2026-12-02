@@ -1,6 +1,10 @@
 import { Router } from 'express'
 import { z } from 'zod'
-import { idParamSchema, updateStageSchema, uuidSchema } from '@astir/validation'
+import { TASK_GRADES, idParamSchema, updateStageSchema, uuidSchema } from '@astir/validation'
+import { prisma } from '../../lib/prisma'
+import { studioSettings } from '../../lib/settings'
+import { notFound } from '../../lib/errors'
+import { recordActivity } from '../../lib/activity'
 import { PERMISSION } from '@astir/types'
 import { authenticate, requirePermission } from '../../middleware/auth'
 import { validate } from '../../middleware/validate'
@@ -32,6 +36,77 @@ stagesRouter.get(
       return sendList(res, stages, {
         page: 1, limit: stages.length, total: stages.length, pages: 1
       })
+    } catch (err) {
+      next(err)
+    }
+  }
+)
+
+/**
+ * Rate card («Proekt darajalari»): the price of each grade on each stage of a
+ * project. A task given a grade takes its price from here.
+ */
+stagesRouter.get(
+  '/rates',
+  requirePermission(PERMISSION.PRODUCTION_VIEW),
+  validate(listQuerySchema, 'query'),
+  async (req, res, next) => {
+    try {
+      const { projectId } = validatedQuery<{ projectId: string }>(req)
+      const rates = await prisma.stageRate.findMany({
+        where: { stage: { projectId } },
+        select: { stageId: true, grade: true, amount: true, currency: true },
+        orderBy: [{ stage: { order: 'asc' } }, { grade: 'asc' }]
+      })
+      const items = rates.map(rate => ({ ...rate, amount: Number(rate.amount) }))
+      return sendList(res, items, { page: 1, limit: items.length, total: items.length, pages: 1 })
+    } catch (err) {
+      next(err)
+    }
+  }
+)
+
+const ratesSchema = z.object({
+  currency: z.string().trim().toUpperCase().regex(/^[A-Z]{3}$/).optional(),
+  // A null amount takes the grade off the card.
+  rates: z.array(z.object({
+    grade: z.enum(TASK_GRADES),
+    amount: z.coerce.number().min(0).max(10_000_000_000).nullable()
+  })).max(TASK_GRADES.length)
+})
+
+stagesRouter.put(
+  '/:id/rates',
+  requirePermission(PERMISSION.PIPELINE_MANAGE),
+  validate(idParamSchema, 'params'),
+  validate(ratesSchema),
+  async (req, res, next) => {
+    try {
+      const stageId = req.params.id as string
+      const body = req.body as z.infer<typeof ratesSchema>
+      const stage = await prisma.projectStage.findUnique({ where: { id: stageId }, select: { id: true } })
+      if (!stage) throw notFound('Stage')
+      const currency = body.currency ?? (await studioSettings()).currency
+      await prisma.$transaction(body.rates.map(rate => rate.amount === null
+        ? prisma.stageRate.deleteMany({ where: { stageId, grade: rate.grade } })
+        : prisma.stageRate.upsert({
+          where: { stageId_grade: { stageId, grade: rate.grade } },
+          create: { stageId, grade: rate.grade, amount: rate.amount, currency },
+          update: { amount: rate.amount, currency }
+        })))
+      await recordActivity({
+        actorId: req.user?.id,
+        entityType: 'ProjectStage',
+        entityId: stageId,
+        action: 'stage.rates_updated',
+        metadata: { rates: body.rates.map(rate => rate.grade + ':' + (rate.amount ?? '—')).join(', '), currency }
+      })
+      const saved = await prisma.stageRate.findMany({
+        where: { stageId },
+        select: { stageId: true, grade: true, amount: true, currency: true },
+        orderBy: { grade: 'asc' }
+      })
+      return sendItem(res, saved.map(rate => ({ ...rate, amount: Number(rate.amount) })))
     } catch (err) {
       next(err)
     }

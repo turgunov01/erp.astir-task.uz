@@ -88,6 +88,7 @@ export default {
     latenessMinutesRequired: 'Kechikish jarimasi uchun xodim necha daqiqa kechikkanini ko‘rsating',
     externalIdTaken: 'Bu tashqi identifikatorli yozuv allaqachon bor',
     onlyDraftEditable: 'Faqat qoralamani o‘zgartirish mumkin. «{status}» yozuvini avval qoralamaga qaytaring.',
+    pieceWorkFromTask: 'Ishbay to‘lov vazifadan olinadi: narx yoki darajani vazifaning o‘zida o‘zgartiring.',
     transitionNotAllowed: 'Yozuvni «{from}» holatidan «{to}» holatiga o‘tkazib bo‘lmaydi',
     deleteOnlyDraft: 'Faqat qoralama yoki bekor qilingan yozuvni o‘chirish mumkin. Tasdiqlanganini avval bekor qiling.',
     payout: {

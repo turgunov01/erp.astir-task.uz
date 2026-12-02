@@ -64,7 +64,8 @@
         "hours": "Saat: fiili / norm",
         "earned": "Kazanılan",
         "paid": "Ödendi",
-        "remaining": "Kalan"
+        "remaining": "Kalan",
+        "pieceWork": "Parça başı"
       },
       "typeTotals": {
         "ADVANCE": "Avanslar",
@@ -72,7 +73,8 @@
         "PENALTY": "Cezalar",
         "LATENESS": "Gecikme cezaları",
         "DEDUCTION": "Kesintiler",
-        "OTHER_ACCRUAL": "Diğer tahakkuklar"
+        "OTHER_ACCRUAL": "Diğer tahakkuklar",
+        "PIECE_WORK": "Parça başı ücret"
       },
       "summary": {
         "ownTitle": "Bu ayki bordrom",
@@ -163,7 +165,8 @@
         "otherWithheld": "cezalar, kesintiler ve avanslar",
         "otherCurrency": "Ayrıca ödenecek: {amount}",
         "loadFailed": "“Benim ayım” yüklenemedi.",
-        "latenessNoFine": "Gecikme: {count} kez, {minutes} dk — ceza yok (oran belirlenmemiş)"
+        "latenessNoFine": "Gecikme: {count} kez, {minutes} dk — ceza yok (oran belirlenmemiş)",
+        "pieceWork": "görevler için parça başı"
       },
       "days": {
         "title": "Günlük maaş",
@@ -225,7 +228,8 @@
         "month": "Ay",
         "year": "Çalışan yıllık",
         "pay": "Maaş öde",
-        "entries": "Kayıtlar"
+        "entries": "Kayıtlar",
+        "piecework": "Parça başı ücret"
       },
       "person": {
         "back": "Tüm çalışanlar",
@@ -263,7 +267,8 @@
         "latenessLine": "Puantaja göre gecikmeler: {count} kez, {minutes} dk — −{amount}",
         "entriesEmpty": "Bu ay için kayıt yok.",
         "manageEntries": "Kayıt ekle veya değiştir",
-        "payoutsEmpty": "Bu ay için henüz ödeme yapılmadı."
+        "payoutsEmpty": "Bu ay için henüz ödeme yapılmadı.",
+        "pieceWorkPart": "parça başı {amount} dahil"
       },
       "year": {
         "previous": "Önceki yıl",
@@ -293,6 +298,28 @@
         "confirm": "{name}: {month} için {amount} öde.",
         "done": "Kaydedildi: {name} {amount} aldı",
         "moreThanLeft": "Bu, alınacak kalandan ({left}) fazla. Fark fazla ödeme olarak görünecek."
+      },
+      "pieceWork": {
+        "intro": "Fiyatı olan görevler. Görev kabul edildiğinde fiyatı, sorumlunun o ayki maaşına eklenir; ay ödendiğinde ödendi olarak işaretlenir.",
+        "allTime": "Tüm zamanlar",
+        "project": "Proje",
+        "allProjects": "Tüm projeler",
+        "total": "Toplam: {amount}",
+        "empty": "Fiyatlı görev yok",
+        "emptyBody": "Göreve seviye veya fiyatı görev kartında verin. Seviyelere göre ücretler projenin «Pipeline» sekmesinde belirlenir.",
+        "columns": {
+          "task": "Görev",
+          "grade": "Seviye",
+          "stage": "Aşama",
+          "price": "Fiyat",
+          "taskStatus": "Görev durumu",
+          "pay": "Ödeme"
+        },
+        "state": {
+          "paid": "Ödendi",
+          "unpaid": "Kabul edildi, ödenmedi",
+          "open": "Devam ediyor"
+        }
       }
     },
     "overview": {

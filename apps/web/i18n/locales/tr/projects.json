@@ -471,6 +471,15 @@
       "timeout": "Sunucu zamanında yanıt vermedi",
       "empty": "“{name}” dosyası boş",
       "tooLarge": "“{name}” dosyası 1 GB’tan büyük"
+    },
+    "rates": {
+      "title": "Seviyelere göre ücretler",
+      "intro": "Her aşamada her seviyedeki görev için ne ödendiği. Seviyesi olan görev fiyatını buradan alır; görevin kendisinde düzeltilebilir.",
+      "noStages": "Projede henüz aşama yok.",
+      "stage": "Aşama",
+      "grade": "{grade} seviyesi",
+      "inputAria": "Fiyat: {stage}, {grade} seviyesi",
+      "currency": "Tutarlar {currency} cinsinden."
     }
   }
 }

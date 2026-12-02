@@ -16,6 +16,8 @@ import { sendItem, sendList, sendNoContent } from '../../lib/http'
 import * as service from './tasks.service'
 import { overdueSummary } from '../../lib/overdue'
 import { ownTaskAssignee, requireTaskAccess } from '../../lib/task-scope'
+import { hasPermission } from '../../lib/rbac'
+import { forbidden } from '../../lib/errors'
 
 const dependencyParamSchema = z.object({ id: uuidSchema, dependsOnTaskId: uuidSchema })
 
@@ -109,6 +111,11 @@ tasksRouter.patch(
   validate(updateTaskSchema),
   async (req, res, next) => {
     try {
+      // The price is money: an artist may move their own task, not re-price it.
+      const pricing = ['grade', 'price', 'priceCurrency'].some(field => field in req.body)
+      if (pricing && !(req.user && await hasPermission(req.user, PERMISSION.TASK_ASSIGN))) {
+        return next(forbidden())
+      }
       return sendItem(res, await service.update(req.params.id as string, req.body, req.user?.id))
     } catch (err) {
       next(err)

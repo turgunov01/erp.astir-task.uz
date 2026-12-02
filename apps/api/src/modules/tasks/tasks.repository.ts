@@ -66,7 +66,9 @@ const INCLUDE = {
       dependsOnTask: { select: { id: true, title: true, status: true } }
     }
   },
-  _count: { select: { versions: true } }
+  _count: { select: { versions: true } },
+  // Piece-rate pay: whether the price was accepted into a month and paid.
+  payrollEntry: { select: { status: true, period: true } }
 } satisfies Prisma.TaskInclude
 
 export function findMany(params: TaskListParams) {

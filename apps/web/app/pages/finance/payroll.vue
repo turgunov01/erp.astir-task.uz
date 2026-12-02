@@ -19,6 +19,7 @@ import PayrollPayouts from '~/components/finance/PayrollPayouts.vue'
 import PayrollPerson from '~/components/finance/PayrollPerson.vue'
 import PayrollYear from '~/components/finance/PayrollYear.vue'
 import PayrollPayForm from '~/components/finance/PayrollPayForm.vue'
+import PayrollPieceWork from '~/components/finance/PayrollPieceWork.vue'
 
 /**
  * «Зарплата» (client item 7), laid out in tabs the way the studio's old
@@ -49,7 +50,7 @@ const thisMonth = new Date().toISOString().slice(0, 7)
 const isPeriod = (value: unknown) => typeof value === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(value)
 
 const period = ref(isPeriod(route.query.period) ? String(route.query.period) : thisMonth)
-const ALL_TABS = ['month', 'year', 'pay', 'entries'] as const
+const ALL_TABS = ['month', 'year', 'piecework', 'pay', 'entries'] as const
 type Tab = typeof ALL_TABS[number]
 /** Paying out is for whoever manages payroll; the rest only read. */
 const tabs = computed<Tab[]>(() => ALL_TABS.filter(key => key !== 'pay' || canManage.value))
@@ -57,6 +58,7 @@ const tab = ref<Tab>(tabs.value.includes(route.query.tab as Tab) ? route.query.t
 const TAB_ICON: Record<Tab, string> = {
   month: 'lucide:table',
   year: 'lucide:calendar-range',
+  piecework: 'lucide:puzzle',
   pay: 'lucide:hand-coins',
   entries: 'lucide:list'
 }
@@ -179,7 +181,7 @@ const crud = useEntityCrud({
 })
 
 function describe(row: PayrollRow) {
-  return enumLabel(PAYROLL_TYPE_LABEL, row.type) + ' · ' +
+  return enumLabel(PAYROLL_LISTED_TYPE_LABEL, row.type) + ' · ' +
     fullName(row.employee.user) + ' · ' + formatMoney(Number(row.amount), row.currency)
 }
 
@@ -207,6 +209,15 @@ const TRANSITIONS: Record<string, Transition[]> = {
   ],
   PAID: [{ to: 'APPROVED', action: 'unmarkPaid', icon: 'lucide:undo-2' }],
   CANCELLED: [{ to: 'DRAFT', action: 'restoreDraft', icon: 'lucide:rotate-ccw' }]
+}
+
+/*
+ * An entry written by a task follows the task: here it can only be marked
+ * paid or unmarked. Taking it back is done on the task (its status or price).
+ */
+function movesFor(row: PayrollRow) {
+  const moves = TRANSITIONS[row.status] ?? []
+  return row.source === 'TASK' ? moves.filter(move => move.to === 'PAID' || move.action === 'unmarkPaid') : moves
 }
 
 const busyId = ref('')
@@ -292,7 +303,7 @@ const SELECT = 'h-9 rounded-md border bg-background px-2.5 text-sm outline-none 
       </div>
 
       <div
-        v-if="ownOnly || person || tab === 'month' || tab === 'entries'"
+        v-if="ownOnly || person || tab === 'month' || tab === 'entries' || tab === 'piecework'"
         class="mt-4 flex flex-wrap items-center justify-between gap-3"
       >
         <div class="flex items-center gap-1.5">
@@ -342,12 +353,25 @@ const SELECT = 'h-9 rounded-md border bg-background px-2.5 text-sm outline-none 
     </p>
 
     <!-- «Моя зарплата», or the card an administrator opened from a name. -->
-    <PayrollPerson
-      v-if="ownOnly || person"
+    <template v-if="ownOnly || person">
+      <PayrollPerson
+        :period="period"
+        :employee-id="person"
+        :own-only="ownOnly"
+        :can-manage="canManage"
+      />
+      <!-- One's own priced tasks: what was earned piece by piece and what is still to come. -->
+      <section v-if="ownOnly" class="mt-8">
+        <h2 class="mb-2 text-lg font-semibold tracking-tight">{{ t('finance.payroll.sections.piecework') }}</h2>
+        <PayrollPieceWork :period="period" own-only :employee-options="[]" />
+      </section>
+    </template>
+
+    <PayrollPieceWork
+      v-else-if="tab === 'piecework'"
       :period="period"
-      :employee-id="person"
-      :own-only="ownOnly"
-      :can-manage="canManage"
+      :own-only="false"
+      :employee-options="employeeOptions"
     />
 
     <template v-else-if="tab === 'month'">
@@ -397,7 +421,7 @@ const SELECT = 'h-9 rounded-md border bg-background px-2.5 text-sm outline-none 
         </select>
         <select v-model="type" :class="SELECT" :aria-label="t('finance.payroll.entryType')">
           <option value="">{{ t('finance.filters.allTypes') }}</option>
-          <option v-for="(label, value) in PAYROLL_TYPE_LABEL" :key="value" :value="value">{{ label }}</option>
+          <option v-for="(label, value) in PAYROLL_LISTED_TYPE_LABEL" :key="value" :value="value">{{ label }}</option>
         </select>
         <select v-model="status" :class="SELECT" :aria-label="t('finance.common.status')">
           <option value="">{{ t('finance.filters.allStatuses') }}</option>
@@ -426,7 +450,7 @@ const SELECT = 'h-9 rounded-md border bg-background px-2.5 text-sm outline-none 
           <p class="text-xs text-muted-foreground">{{ row.employee.position }}</p>
         </template>
         <template #cell-type="{ row }">
-          {{ enumLabel(PAYROLL_TYPE_LABEL, row.type) }}
+          {{ enumLabel(PAYROLL_LISTED_TYPE_LABEL, row.type) }}
           <p v-if="row.type === 'LATENESS' && row.lateMinutes" class="text-xs text-muted-foreground">
             {{ t('finance.payroll.lateMinutes', { minutes: row.lateMinutes }) }}
           </p>
@@ -472,7 +496,7 @@ const SELECT = 'h-9 rounded-md border bg-background px-2.5 text-sm outline-none 
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" class="w-56">
               <DropdownMenuItem
-                v-for="move in TRANSITIONS[row.status] ?? []"
+                v-for="move in movesFor(row)"
                 :key="move.to"
                 @select="moveTo(row, move.to)"
               >

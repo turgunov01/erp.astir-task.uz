@@ -306,7 +306,8 @@
         "PENALTY": "Штраф",
         "LATENESS": "Штраф за опоздание",
         "DEDUCTION": "Удержание",
-        "OTHER_ACCRUAL": "Прочее начисление"
+        "OTHER_ACCRUAL": "Прочее начисление",
+        "PIECE_WORK": "Сдельная оплата"
       },
       "payrollStatus": {
         "DRAFT": "Черновик",
@@ -317,7 +318,8 @@
       "payrollSource": {
         "MANUAL": "Вручную",
         "TIMESHEET": "Из табеля и посещаемости",
-        "EXTERNAL": "Из внешней системы"
+        "EXTERNAL": "Из внешней системы",
+        "TASK": "Из принятой задачи"
       },
       "risk": {
         "LOW": "Низкий",
@@ -341,7 +343,8 @@
         },
         "stage": {
           "created": "создал этап",
-          "status_changed": "сменил статус этапа"
+          "status_changed": "сменил статус этапа",
+          "rates_updated": "изменил расценки этапа"
         },
         "episode": {
           "created": "создал эпизод",

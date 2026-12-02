@@ -23,6 +23,7 @@ const emit = defineEmits<{ (event: 'changed'): void }>()
 const { t } = useI18n()
 const auth = useAuthStore()
 const canEdit = computed(() => auth.can(PERMISSION.PRODUCTION_MANAGE))
+const canSeeRates = computed(() => auth.can(PERMISSION.TASK_ASSIGN) || auth.can(PERMISSION.PIPELINE_MANAGE))
 
 const { data, pending, error, refresh } = await useFetch<{ data: Stage[] }>('/api/stages', {
   query: { projectId: props.projectId },
@@ -59,6 +60,7 @@ async function patchStage(stage: Stage, payload: Record<string, unknown>) {
 </script>
 
 <template>
+  <div>
   <section class="rounded-xl border bg-card">
     <header class="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-4">
       <div>
@@ -152,4 +154,8 @@ async function patchStage(stage: Stage, payload: Record<string, unknown>) {
       </li>
     </ol>
   </section>
+
+  <!-- Prices are for whoever assigns or plans work, not for everyone on the project. -->
+  <StageRates v-if="canSeeRates" :project-id="props.projectId" :stages="stages" />
+  </div>
 </template>

@@ -306,7 +306,8 @@
         "PENALTY": "Fine",
         "LATENESS": "Lateness fine",
         "DEDUCTION": "Deduction",
-        "OTHER_ACCRUAL": "Other accrual"
+        "OTHER_ACCRUAL": "Other accrual",
+        "PIECE_WORK": "Piece-rate pay"
       },
       "payrollStatus": {
         "DRAFT": "Draft",
@@ -317,7 +318,8 @@
       "payrollSource": {
         "MANUAL": "Manual",
         "TIMESHEET": "From timesheets and attendance",
-        "EXTERNAL": "From an external system"
+        "EXTERNAL": "From an external system",
+        "TASK": "From an accepted task"
       },
       "risk": {
         "LOW": "Low",
@@ -341,7 +343,8 @@
         },
         "stage": {
           "created": "created a stage",
-          "status_changed": "changed a stage status"
+          "status_changed": "changed a stage status",
+          "rates_updated": "changed the stage rates"
         },
         "episode": {
           "created": "created an episode",

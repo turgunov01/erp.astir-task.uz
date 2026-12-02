@@ -199,6 +199,8 @@ export type UpdateInput = Partial<Omit<CreateInput, 'source' | 'externalId'>>
  */
 export async function update(id: string, input: UpdateInput) {
   const existing = await getById(id)
+  // A task's price is changed on the task; the entry follows it.
+  if (existing.source === 'TASK') throw badRequest(t('finance.payroll.pieceWorkFromTask'))
   if (existing.status !== 'DRAFT') {
     throw badRequest(t('finance.payroll.onlyDraftEditable', { status: statusLabel(existing.status) }))
   }
@@ -318,6 +320,8 @@ export interface SummaryRow {
   salary: number | null
   bonuses: number
   otherAccruals: number
+  /** Piece-rate pay: prices of tasks accepted this month. */
+  pieceWork: number
   advances: number
   penalties: number
   lateness: number
@@ -347,7 +351,7 @@ type Totals = Omit<SummaryRow, 'employee' | 'salary' | 'earned' | 'drafts'> & {
 function emptyRow(employee: SummaryRow['employee'], currency: string): SummaryRow {
   return {
     employee, currency, salary: null,
-    bonuses: 0, otherAccruals: 0, advances: 0, penalties: 0, lateness: 0,
+    bonuses: 0, otherAccruals: 0, pieceWork: 0, advances: 0, penalties: 0, lateness: 0,
     lateMinutes: 0, latenessCount: 0, deductions: 0, workedMinutes: 0, earned: null,
     accrued: 0, withheld: 0, net: 0, paid: 0, remaining: 0, drafts: 0
   }
@@ -359,7 +363,8 @@ const AMOUNT_FIELD: Readonly<Record<PayrollEntryType, keyof SummaryRow>> = {
   PENALTY: 'penalties',
   LATENESS: 'lateness',
   DEDUCTION: 'deductions',
-  OTHER_ACCRUAL: 'otherAccruals'
+  OTHER_ACCRUAL: 'otherAccruals',
+  PIECE_WORK: 'pieceWork'
 }
 
 /** Two decimals, so float drift from the sums never reaches the screen. */
@@ -498,7 +503,7 @@ export async function summary(period: string, scope: PayrollScope, employeeId?: 
   const result = [...rows.values()].map(row => {
     // Pay follows the hours: the salary share earned by the time worked.
     const earned = earnedPay(row.salary, row.workedMinutes, attendance.norm.normMinutes)
-    const accrued = (earned ?? 0) + row.bonuses + row.otherAccruals
+    const accrued = (earned ?? 0) + row.bonuses + row.otherAccruals + row.pieceWork
     const withheld = row.penalties + row.lateness + row.deductions
     const net = cents(accrued - withheld - row.advances)
     return {
@@ -515,14 +520,14 @@ export async function summary(period: string, scope: PayrollScope, employeeId?: 
   const totals = new Map<string, Totals>()
   for (const row of result) {
     const total = totals.get(row.currency) ?? {
-      currency: row.currency, salary: 0, bonuses: 0, otherAccruals: 0, advances: 0,
+      currency: row.currency, salary: 0, bonuses: 0, otherAccruals: 0, pieceWork: 0, advances: 0,
       penalties: 0, lateness: 0, lateMinutes: 0, latenessCount: 0, deductions: 0,
       workedMinutes: 0, earned: 0, accrued: 0, withheld: 0, net: 0, paid: 0, remaining: 0, drafts: 0
     }
     total.salary += row.salary ?? 0
     total.earned += row.earned ?? 0
     for (const key of [
-      'bonuses', 'otherAccruals', 'advances', 'penalties', 'lateness', 'lateMinutes',
+      'bonuses', 'otherAccruals', 'pieceWork', 'advances', 'penalties', 'lateness', 'lateMinutes',
       'latenessCount', 'deductions', 'workedMinutes', 'accrued', 'withheld', 'net', 'paid',
       'remaining', 'drafts'
     ] as const) {
@@ -561,6 +566,8 @@ export interface YearMonth {
   normMinutes: number
   earned: number | null
   bonuses: number
+  /** Piece-rate pay for tasks accepted in the month. */
+  pieceWork: number
   /** Fines, lateness and deductions together. */
   fines: number
   advances: number
@@ -581,7 +588,7 @@ export async function year(yearNumber: number, employeeId: string, currentMonth:
   const months = await Promise.all(periods.map(async (period): Promise<YearMonth & { name?: string, position?: string }> => {
     const empty: YearMonth = {
       period, future: true, currency: '', salary: null, dayRate: null, workedMinutes: 0, normMinutes: 0,
-      earned: null, bonuses: 0, fines: 0, advances: 0, net: 0, paid: 0, remaining: 0
+      earned: null, bonuses: 0, pieceWork: 0, fines: 0, advances: 0, net: 0, paid: 0, remaining: 0
     }
     if (period > currentMonth) return empty
     const month = await summary(period, scope, employeeId)
@@ -599,6 +606,7 @@ export async function year(yearNumber: number, employeeId: string, currentMonth:
       normMinutes: month.month.normMinutes,
       earned: row.earned,
       bonuses: cents(row.bonuses + row.otherAccruals),
+      pieceWork: cents(row.pieceWork),
       fines: cents(row.penalties + row.lateness + row.deductions),
       advances: row.advances,
       net: row.net,
@@ -622,7 +630,7 @@ export async function year(yearNumber: number, employeeId: string, currentMonth:
   const counted = months.filter(month => !month.future && month.currency)
   const currency = counted[0]?.currency ?? ''
   const same = counted.filter(month => month.currency === currency)
-  const sum = (key: 'earned' | 'bonuses' | 'fines' | 'advances' | 'net' | 'paid' | 'remaining') =>
+  const sum = (key: 'earned' | 'bonuses' | 'pieceWork' | 'fines' | 'advances' | 'net' | 'paid' | 'remaining') =>
     cents(same.reduce((total, month) => total + (month[key] ?? 0), 0))
 
   return {
@@ -634,6 +642,7 @@ export async function year(yearNumber: number, employeeId: string, currentMonth:
       workedMinutes: same.reduce((total, month) => total + month.workedMinutes, 0),
       earned: sum('earned'),
       bonuses: sum('bonuses'),
+      pieceWork: sum('pieceWork'),
       fines: sum('fines'),
       advances: sum('advances'),
       net: sum('net'),

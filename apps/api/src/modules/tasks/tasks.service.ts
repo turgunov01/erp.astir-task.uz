@@ -9,7 +9,11 @@ import * as comments from '../comments/comments.service'
 import { recalcProject } from '../production/rollup'
 import { taskStatusChange } from '../../lib/labels'
 import { t, type LocalizedText, type MessageKey } from '../../i18n'
+import { rateFor, syncPieceWork } from '../finance/payroll.piecework'
 import * as repo from './tasks.repository'
+
+/** Fields that decide a task's piece-rate pay entry. */
+const PIECE_WORK_FIELDS = ['price', 'priceCurrency', 'assigneeId', 'grade', 'stageId'] as const
 
 /** Statuses that count as "this task is finished" for dependency purposes. */
 const TERMINAL_STATUSES = new Set(['DONE', 'APPROVED'])
@@ -46,6 +50,9 @@ export async function create(input: CreateTaskInput, actorId?: string) {
   })
   if (!project) throw notFound('Project')
 
+  // A grade with no price typed in takes the stage's rate.
+  const rate = input.price == null ? await rateFor(input.stageId, input.grade) : null
+
   const task = await prisma.$transaction(async tx => {
     const created = await tx.task.create({
       data: {
@@ -61,6 +68,9 @@ export async function create(input: CreateTaskInput, actorId?: string) {
         assigneeId: input.assigneeId ?? null,
         reviewerId: input.reviewerId ?? null,
         estimatedHours: input.estimatedHours ?? null,
+        grade: input.grade ?? null,
+        price: input.price ?? rate?.amount ?? null,
+        priceCurrency: input.priceCurrency ?? rate?.currency ?? null,
         startDate: toDate(input.startDate),
         deadline: toDate(input.deadline),
         createdById: actorId ?? null
@@ -104,6 +114,9 @@ export async function create(input: CreateTaskInput, actorId?: string) {
       )
     }
 
+    // Created already accepted (an import, a late record): pay it straight away.
+    await syncPieceWork(created.id, actorId, tx)
+
     return created
   })
 
@@ -145,10 +158,25 @@ export async function update(id: string, input: Record<string, unknown>, actorId
   if ('deadline' in input) data.deadline = toDate(input.deadline as string | null)
   if ('startDate' in input) data.startDate = toDate(input.startDate as string | null)
 
-  const updated = await prisma.task.update({
-    where: { id },
-    data,
-    select: { title: true, deadline: true }
+  // A new grade or stage re-prices the task from the rate card, unless a price came along.
+  if (('grade' in input || 'stageId' in input) && !('price' in input)) {
+    const stageId = 'stageId' in input ? input.stageId as string | null : existing.stageId
+    const grade = 'grade' in input ? input.grade as string | null : existing.grade
+    const rate = await rateFor(stageId, grade)
+    if (rate) {
+      data.price = rate.amount
+      data.priceCurrency = rate.currency
+    }
+  }
+
+  const updated = await prisma.$transaction(async tx => {
+    const saved = await tx.task.update({
+      where: { id },
+      data,
+      select: { title: true, deadline: true }
+    })
+    if (PIECE_WORK_FIELDS.some(field => field in data)) await syncPieceWork(id, actorId, tx)
+    return saved
   })
 
   // Reassignment only: the previous assignee is not told they were taken off.
@@ -237,6 +265,8 @@ export async function changeStatus(
     await tx.task.update({ where: { id }, data })
     // Overdue task counts feed project risk, so refresh it on every move.
     await recalcProject(task.projectId, tx)
+    // Accepted pays the price; moved back out of accepted takes it back.
+    await syncPieceWork(id, actorId, tx)
   })
 
   if (late && !closing) {
@@ -329,6 +359,8 @@ export async function remove(id: string, actorId?: string) {
   const task = await getById(id)
   await repo.softDelete(id)
   await recalcProject(task.projectId).catch(() => undefined)
+  // A deleted task pays nothing it has not paid already.
+  await syncPieceWork(id, actorId)
 
   await recordActivity({
     actorId,

@@ -20,7 +20,7 @@ import { latenessExternalId } from '../attendance/attendance.penalties'
  * Entries in another currency stay in the monthly calculation only.
  */
 
-const ACCRUALS: ReadonlySet<PayrollEntryType> = new Set(['BONUS', 'OTHER_ACCRUAL'])
+const ACCRUALS: ReadonlySet<PayrollEntryType> = new Set(['BONUS', 'OTHER_ACCRUAL', 'PIECE_WORK'])
 const FINES: ReadonlySet<PayrollEntryType> = new Set(['PENALTY', 'LATENESS'])
 
 export interface PayrollDay {

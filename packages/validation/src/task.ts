@@ -1,6 +1,9 @@
 import { z } from 'zod'
 import { listQuerySchema, uuidSchema, partialUpdate } from './common'
 
+/** Mirrors TASK_GRADES in @astir/types (this package does not depend on it). */
+export const TASK_GRADES = ['A', 'B', 'C', 'D'] as const
+
 const TASK_STATUS = [
   'BACKLOG', 'READY', 'IN_PROGRESS', 'REVIEW',
   'REVISION', 'APPROVED', 'DONE', 'BLOCKED'
@@ -31,6 +34,12 @@ export const createTaskSchema = z.object({
   reviewerId: uuidSchema.optional().nullable(),
 
   estimatedHours: z.coerce.number().min(0).max(10000).optional().nullable(),
+
+  /** Piece-rate pay: difficulty level and the price paid once accepted. */
+  grade: z.enum(TASK_GRADES).optional().nullable(),
+  price: z.coerce.number().min(0).max(10_000_000_000).optional().nullable(),
+  priceCurrency: z.string().trim().toUpperCase().regex(/^[A-Z]{3}$/).optional().nullable(),
+
   startDate: optionalDate,
   deadline: optionalDate,
 

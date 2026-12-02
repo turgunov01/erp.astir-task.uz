@@ -88,6 +88,7 @@ export default {
     latenessMinutesRequired: 'For a lateness penalty, give how many minutes late the employee was',
     externalIdTaken: 'An entry with this external ID already exists',
     onlyDraftEditable: 'Only a draft can be edited. Return the “{status}” entry to draft first.',
+    pieceWorkFromTask: 'Piece-rate pay comes from the task: change the price or grade on the task itself.',
     transitionNotAllowed: 'An entry cannot move from “{from}” to “{to}”',
     deleteOnlyDraft: 'Only a draft or a cancelled entry can be deleted. Cancel an approved one first.',
     payout: {

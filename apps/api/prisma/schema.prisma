@@ -207,6 +207,9 @@ enum PayrollEntryType {
   DEDUCTION
   /// Any other accrual on top of the base salary.
   OTHER_ACCRUAL
+  /// Piece-rate pay («Ishbay»): the price of an accepted task. Written by the
+  /// task itself, never typed in.
+  PIECE_WORK
 }
 
 enum PayrollEntryStatus {
@@ -222,6 +225,8 @@ enum PayrollEntrySource {
   MANUAL
   TIMESHEET
   EXTERNAL
+  /// An accepted priced task (piece-rate pay).
+  TASK
 }
 
 /// Where an attendance day's arrival and leave times came from.
@@ -614,6 +619,7 @@ model ProjectStage {
 
   tasks      Task[]
   shotStages ShotStage[]
+  rates      StageRate[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -623,6 +629,24 @@ model ProjectStage {
   @@index([status])
   @@index([deadline])
   @@map("project_stages")
+}
+
+/// Rate card («Proekt darajalari»): what a task of one grade pays on a stage.
+/// A task given a grade takes its price from here; the price stays editable.
+model StageRate {
+  id      String       @id @default(uuid()) @db.Uuid
+  stageId String       @db.Uuid
+  stage   ProjectStage @relation(fields: [stageId], references: [id], onDelete: Cascade)
+
+  grade    String  @db.VarChar(2)
+  amount   Decimal @db.Decimal(14, 2)
+  currency String  @db.VarChar(3)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([stageId, grade])
+  @@map("stage_rates")
 }
 
 model Milestone {
@@ -833,6 +857,15 @@ model Task {
 
   estimatedHours Decimal? @db.Decimal(8, 2)
   actualHours    Decimal? @db.Decimal(8, 2)
+
+  /// Difficulty level («Daraja»): A is the hardest. Picks the price from the
+  /// stage's rate card.
+  grade         String?  @db.VarChar(2)
+  /// Piece-rate price paid to the assignee once the task is accepted.
+  price         Decimal? @db.Decimal(14, 2)
+  priceCurrency String?  @db.VarChar(3)
+  /// The payroll entry the accepted task wrote (piece-rate pay).
+  payrollEntry  PayrollEntry?
 
   startDate DateTime?
   deadline  DateTime?
@@ -1259,6 +1292,10 @@ model PayrollEntry {
 
   source     PayrollEntrySource @default(MANUAL)
   externalId String?
+
+  /// Piece-rate pay: the accepted task this entry pays for, one entry per task.
+  taskId String? @unique @db.Uuid
+  task   Task?   @relation(fields: [taskId], references: [id], onDelete: SetNull)
 
   createdById  String?   @db.Uuid
   createdBy    User?     @relation("PayrollCreator", fields: [createdById], references: [id], onDelete: SetNull)

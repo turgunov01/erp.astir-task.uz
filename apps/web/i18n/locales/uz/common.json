@@ -306,7 +306,8 @@
         "PENALTY": "Jarima",
         "LATENESS": "Kechikish uchun jarima",
         "DEDUCTION": "Ushlab qolish",
-        "OTHER_ACCRUAL": "Boshqa hisoblash"
+        "OTHER_ACCRUAL": "Boshqa hisoblash",
+        "PIECE_WORK": "Ishbay to‘lov"
       },
       "payrollStatus": {
         "DRAFT": "Qoralama",
@@ -317,7 +318,8 @@
       "payrollSource": {
         "MANUAL": "Qo‘lda",
         "TIMESHEET": "Tabel va davomatdan",
-        "EXTERNAL": "Tashqi tizimdan"
+        "EXTERNAL": "Tashqi tizimdan",
+        "TASK": "Qabul qilingan vazifadan"
       },
       "risk": {
         "LOW": "Past",
@@ -341,7 +343,8 @@
         },
         "stage": {
           "created": "bosqich yaratdi",
-          "status_changed": "bosqich holatini o‘zgartirdi"
+          "status_changed": "bosqich holatini o‘zgartirdi",
+          "rates_updated": "bosqich narxlarini o‘zgartirdi"
         },
         "episode": {
           "created": "epizod yaratdi",

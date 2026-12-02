@@ -276,13 +276,18 @@ export const PAYMENT_STATUS_LABEL = enumLabels('paymentStatus', [
   'PENDING', 'PARTIALLY_PAID', 'PAID', 'OVERDUE', 'CANCELLED'
 ])
 
-/** Employee pay adjustments (client item 7). */
+/** Employee pay adjustments (client item 7), as typed in by hand. */
 export const PAYROLL_TYPE_LABEL = enumLabels('payrollType', [
   'ADVANCE', 'BONUS', 'PENALTY', 'LATENESS', 'DEDUCTION', 'OTHER_ACCRUAL'
 ])
 
+/** Every entry type a list can show: the manual ones plus piece-rate pay, written by accepted tasks. */
+export const PAYROLL_LISTED_TYPE_LABEL = enumLabels('payrollType', [
+  'ADVANCE', 'BONUS', 'PENALTY', 'LATENESS', 'DEDUCTION', 'OTHER_ACCRUAL', 'PIECE_WORK'
+])
+
 /** Types that add to pay; the rest are taken from it. */
-export const PAYROLL_ACCRUAL_TYPES: ReadonlySet<string> = new Set(['BONUS', 'OTHER_ACCRUAL'])
+export const PAYROLL_ACCRUAL_TYPES: ReadonlySet<string> = new Set(['BONUS', 'OTHER_ACCRUAL', 'PIECE_WORK'])
 
 export const PAYROLL_STATUS_LABEL = enumLabels('payrollStatus', ['DRAFT', 'APPROVED', 'PAID', 'CANCELLED'])
 
@@ -290,7 +295,9 @@ export const PAYROLL_SOURCE_LABEL = enumLabels('payrollSource', [
   'MANUAL',
   // Also lateness fines generated from employee activity (attendance).
   'TIMESHEET',
-  'EXTERNAL'
+  'EXTERNAL',
+  // Piece-rate pay written by an accepted task.
+  'TASK'
 ])
 
 export const RISK_LABEL = enumLabels('risk', ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'])

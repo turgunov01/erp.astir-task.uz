@@ -471,6 +471,15 @@
       "timeout": "The server did not respond in time",
       "empty": "The file “{name}” is empty",
       "tooLarge": "The file “{name}” is larger than 1 GB"
+    },
+    "rates": {
+      "title": "Rates by grade",
+      "intro": "What a task of each grade pays on each stage. A task with a grade takes its price from here; it can still be adjusted on the task.",
+      "noStages": "The project has no stages yet.",
+      "stage": "Stage",
+      "grade": "Grade {grade}",
+      "inputAria": "Price: {stage}, grade {grade}",
+      "currency": "Amounts in {currency}."
     }
   }
 }

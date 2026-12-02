@@ -30,6 +30,7 @@ interface Row {
   salary: number | null
   bonuses: number
   otherAccruals: number
+  pieceWork: number
   advances: number
   penalties: number
   lateness: number
@@ -109,9 +110,12 @@ const { data: entriesData } = useFetch<{ data: Entry[] }>(
 )
 const ENTRY_TYPES: Record<'fines' | 'bonuses' | 'advances', string[]> = {
   fines: ['PENALTY', 'LATENESS', 'DEDUCTION'],
-  bonuses: ['BONUS', 'OTHER_ACCRUAL'],
+  bonuses: ['BONUS', 'OTHER_ACCRUAL', 'PIECE_WORK'],
   advances: ['ADVANCE']
 }
+
+/** Everything added on top of the hours: bonuses, other accruals, piece-rate pay. */
+const added = computed(() => main.value ? main.value.bonuses + main.value.otherAccruals + main.value.pieceWork : 0)
 function entriesFor(kind: string) {
   const types = ENTRY_TYPES[kind as keyof typeof ENTRY_TYPES] ?? []
   return (entriesData.value?.data ?? []).filter(entry => types.includes(entry.type))
@@ -191,7 +195,10 @@ const TD = 'px-4 py-2.5'
           <div :class="TILE">
             <p :class="LABEL">{{ t('finance.payroll.person.bonuses') }}</p>
             <p :class="VALUE" class="text-emerald-700 dark:text-emerald-400">
-              {{ main.bonuses + main.otherAccruals > 0 ? '+ ' + money(main.bonuses + main.otherAccruals) : '—' }}
+              {{ added > 0 ? '+ ' + money(added) : '—' }}
+            </p>
+            <p v-if="main.pieceWork > 0" class="mt-0.5 text-xs text-muted-foreground">
+              {{ t('finance.payroll.person.pieceWorkPart', { amount: money(main.pieceWork) }) }}
             </p>
           </div>
           <div :class="TILE">

@@ -88,6 +88,7 @@ export default {
     latenessMinutesRequired: 'Gecikme cezası için çalışanın kaç dakika geciktiğini belirtin',
     externalIdTaken: 'Bu harici kimliğe sahip bir kayıt zaten var',
     onlyDraftEditable: 'Yalnızca taslak düzenlenebilir. “{status}” durumundaki kaydı önce taslağa geri alın.',
+    pieceWorkFromTask: 'Parça başı ücret görevden gelir: fiyatı veya seviyeyi görevin kendisinde değiştirin.',
     transitionNotAllowed: 'Kayıt “{from}” durumundan “{to}” durumuna geçirilemez',
     deleteOnlyDraft: 'Yalnızca taslak veya iptal edilmiş bir kayıt silinebilir. Onaylanmış kaydı önce iptal edin.',
     payout: {

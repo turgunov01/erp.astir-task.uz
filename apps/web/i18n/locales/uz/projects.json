@@ -471,6 +471,15 @@
       "timeout": "Server o‘z vaqtida javob bermadi",
       "empty": "«{name}» fayli bo‘sh",
       "tooLarge": "«{name}» fayli 1 GB dan katta"
+    },
+    "rates": {
+      "title": "Darajalar bo‘yicha narxlar",
+      "intro": "Har bir bosqichda har bir darajadagi vazifa uchun qancha to‘lanadi. Darajasi bor vazifa narxni shu yerdan oladi; vazifaning o‘zida uni o‘zgartirish mumkin.",
+      "noStages": "Proektda hali bosqichlar yo‘q.",
+      "stage": "Bosqich",
+      "grade": "{grade} daraja",
+      "inputAria": "Narx: {stage}, {grade} daraja",
+      "currency": "Summalar {currency} da."
     }
   }
 }

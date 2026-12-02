@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { PRIORITY_LABEL, TASK_STATUS_LABEL, labelOf } from '~/utils/labels'
-import { PERMISSION, PRIORITY, TASK_STATUS } from '@astir/types'
+import { PERMISSION, PRIORITY, TASK_GRADES, TASK_STATUS } from '@astir/types'
+import { monthInline } from '~/utils/finance-period'
 import { apiErrorMessage, apiRequest } from '~/composables/useApi'
 import { useAuthStore } from '~/stores/auth'
 
@@ -15,6 +16,10 @@ interface TaskDetail {
   startDate: string | null
   estimatedHours: string | null
   actualHours: string | null
+  grade: string | null
+  price: string | null
+  priceCurrency: string | null
+  payrollEntry: { status: string, period: string } | null
   projectId: string
   assigneeId: string | null
   stageId: string | null
@@ -125,6 +130,8 @@ interface TaskDraft {
   deadline: string
   estimatedHours: string
   description: string
+  grade: string
+  price: string
 }
 
 const draft = reactive<TaskDraft>({
@@ -133,7 +140,19 @@ const draft = reactive<TaskDraft>({
   priority: '',
   deadline: '',
   estimatedHours: '',
-  description: ''
+  description: '',
+  grade: '',
+  price: ''
+})
+
+/** Grades hardest first; picking one fills the price from the stage's rate card. */
+const GRADES = TASK_GRADES
+
+/** What became of the price: accepted into a month, paid out, or still to be earned. */
+const pieceState = computed(() => {
+  const entry = task.value?.payrollEntry
+  if (!entry || entry.status === 'CANCELLED' || entry.status === 'DRAFT') return null
+  return { paid: entry.status === 'PAID', month: monthInline(entry.period) }
 })
 
 function resetDraft() {
@@ -145,6 +164,8 @@ function resetDraft() {
   draft.deadline = toDateInput(value.deadline)
   draft.estimatedHours = value.estimatedHours == null ? '' : String(value.estimatedHours)
   draft.description = value.description ?? ''
+  draft.grade = value.grade ?? ''
+  draft.price = value.price == null ? '' : String(Number(value.price))
   seededFor.value = props.taskId
 }
 
@@ -164,6 +185,10 @@ const changes = computed(() => {
   if (draft.description !== (value.description ?? '')) {
     out.description = draft.description || null
   }
+  if (draft.grade !== (value.grade ?? '')) out.grade = draft.grade || null
+  const price = value.price == null ? '' : String(Number(value.price))
+  // Left untouched with a new grade, the price comes from the rate card.
+  if (draft.price !== price) out.price = draft.price === '' ? null : Number(draft.price)
   return out
 })
 
@@ -473,6 +498,46 @@ function toDateInput(value: string | null) {
                 :disabled="!canUpdate || saving === 'form'"
                 class="h-8 w-full rounded-md border bg-background px-2 text-sm outline-none focus:border-ring"
               >
+            </dd>
+          </div>
+
+          <!-- Piece-rate pay («Ishbay»): grade and price, set by whoever assigns work. -->
+          <div
+            v-if="canAssign || task.price != null"
+            class="grid grid-cols-[7.5rem_1fr] items-start gap-2 rounded-md px-2 py-1.5 hover:bg-secondary/40"
+          >
+            <dt class="flex h-8 items-center gap-2 text-sm text-muted-foreground">
+              <Icon name="lucide:puzzle" class="size-3.5" /> {{ t('production.task.drawer.pieceWork') }}
+            </dt>
+            <dd>
+              <div class="flex gap-2">
+                <select
+                  v-model="draft.grade"
+                  :disabled="!canAssign || saving === 'form'"
+                  class="h-8 w-24 rounded-md border bg-background px-2 text-sm outline-none focus:border-ring"
+                  :aria-label="t('production.task.drawer.grade')"
+                >
+                  <option value="">{{ t('production.task.drawer.noGrade') }}</option>
+                  <option v-for="g in GRADES" :key="g" :value="g">{{ g }}</option>
+                </select>
+                <input
+                  v-model="draft.price"
+                  type="number"
+                  min="0"
+                  step="1000"
+                  inputmode="decimal"
+                  :disabled="!canAssign || saving === 'form'"
+                  :placeholder="t('production.task.drawer.pricePlaceholder')"
+                  class="h-8 min-w-0 flex-1 rounded-md border bg-background px-2 text-right text-sm tabular-nums outline-none focus:border-ring"
+                  :aria-label="t('production.task.drawer.price')"
+                >
+                <span class="self-center text-xs text-muted-foreground">{{ task.priceCurrency ?? '' }}</span>
+              </div>
+              <p class="mt-1 px-0.5 text-xs text-muted-foreground">
+                <template v-if="pieceState?.paid">{{ t('production.task.drawer.piecePaid', { month: pieceState.month }) }}</template>
+                <template v-else-if="pieceState">{{ t('production.task.drawer.pieceAccepted', { month: pieceState.month }) }}</template>
+                <template v-else>{{ t('production.task.drawer.pieceHint') }}</template>
+              </p>
             </dd>
           </div>
 

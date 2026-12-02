@@ -29,6 +29,7 @@ interface SummaryRow {
   salary: number | null
   bonuses: number
   otherAccruals: number
+  pieceWork: number
   advances: number
   penalties: number
   lateness: number
@@ -400,6 +401,7 @@ const TH = 'px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-muted-
             <th :class="TH" class="text-right">{{ t('finance.payroll.columns.salary') }}</th>
             <th :class="TH" class="text-right">{{ t('finance.payroll.columns.hours') }}</th>
             <th :class="TH" class="text-right">{{ t('finance.payroll.columns.earned') }}</th>
+            <th :class="TH" class="text-right">{{ t('finance.payroll.columns.pieceWork') }}</th>
             <th :class="TH" class="text-right">{{ t('finance.payroll.columns.bonuses') }}</th>
             <th :class="TH" class="text-right">{{ t('finance.payroll.typeTotals.OTHER_ACCRUAL') }}</th>
             <th :class="TH" class="text-right">{{ t('finance.payroll.columns.penalties') }}</th>
@@ -476,6 +478,7 @@ const TH = 'px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-muted-
               <span v-if="row.earned !== null">{{ formatMoney(row.earned, row.currency, 0) }}</span>
               <span v-else class="text-xs text-muted-foreground">{{ t('finance.payroll.summary.noSalary') }}</span>
             </td>
+            <td class="px-4 py-3 text-right tabular-nums text-emerald-700 dark:text-emerald-400">{{ money(row.pieceWork, row.currency) }}</td>
             <td class="px-4 py-3 text-right tabular-nums text-emerald-700 dark:text-emerald-400">{{ money(row.bonuses, row.currency) }}</td>
             <td class="px-4 py-3 text-right tabular-nums">{{ money(row.otherAccruals, row.currency) }}</td>
             <td class="px-4 py-3 text-right tabular-nums text-destructive">{{ money(row.penalties, row.currency) }}</td>
@@ -518,6 +521,7 @@ const TH = 'px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-muted-
             <td class="px-4 py-3 text-right tabular-nums">{{ money(total.salary, total.currency) }}</td>
             <td class="px-4 py-3 text-right tabular-nums">{{ hours(total.workedMinutes) }}</td>
             <td class="px-4 py-3 text-right tabular-nums">{{ money(total.earned, total.currency) }}</td>
+            <td class="px-4 py-3 text-right tabular-nums">{{ money(total.pieceWork, total.currency) }}</td>
             <td class="px-4 py-3 text-right tabular-nums">{{ money(total.bonuses, total.currency) }}</td>
             <td class="px-4 py-3 text-right tabular-nums">{{ money(total.otherAccruals, total.currency) }}</td>
             <td class="px-4 py-3 text-right tabular-nums">{{ money(total.penalties, total.currency) }}</td>

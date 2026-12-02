@@ -675,7 +675,15 @@
         "statusNotePlaceholder": "What was done — required to change the status",
         "titleLabel": "Task title",
         "unarchive": "Restore from archive",
-        "unsavedChanges": "You have unsaved changes"
+        "unsavedChanges": "You have unsaved changes",
+        "pieceWork": "Piece-rate",
+        "grade": "Difficulty grade",
+        "noGrade": "No grade",
+        "price": "Task price",
+        "pricePlaceholder": "Price",
+        "pieceHint": "A grade fills in the price from the stage's rates. The price goes onto the assignee's pay once the task is accepted.",
+        "pieceAccepted": "Accepted — on the pay for {month}, not paid yet.",
+        "piecePaid": "Paid with the pay for {month}."
       },
       "fields": {
         "assignee": "Assignee",

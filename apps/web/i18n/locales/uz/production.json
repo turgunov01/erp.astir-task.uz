@@ -675,7 +675,15 @@
         "statusNotePlaceholder": "Nima qilindi — holatni o‘zgartirish uchun majburiy",
         "titleLabel": "Vazifa nomi",
         "unarchive": "Arxivdan qaytarish",
-        "unsavedChanges": "Saqlanmagan o‘zgarishlar bor"
+        "unsavedChanges": "Saqlanmagan o‘zgarishlar bor",
+        "pieceWork": "Ishbay",
+        "grade": "Murakkablik darajasi",
+        "noGrade": "Darajasiz",
+        "price": "Vazifa narxi",
+        "pricePlaceholder": "Narx",
+        "pieceHint": "Daraja bosqich narxlaridan narxni qo‘yadi. Vazifa qabul qilinganda narx ijrochining oyligiga qo‘shiladi.",
+        "pieceAccepted": "Qabul qilingan — {month} oyligida, hali to‘lanmagan.",
+        "piecePaid": "{month} oyligida to‘langan."
       },
       "fields": {
         "assignee": "Ijrochi",

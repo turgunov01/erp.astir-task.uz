@@ -94,6 +94,16 @@ export const TASK_BOARD_COLUMNS = [
   TASK_STATUS.DONE
 ] as const
 
+/**
+ * Task difficulty levels («Daraja»), hardest first. A grade picks the task's
+ * piece-rate price from its stage's rate card.
+ */
+export const TASK_GRADES = ['A', 'B', 'C', 'D'] as const
+export type TaskGrade = (typeof TASK_GRADES)[number]
+
+/** Statuses at which a task counts as accepted and its price is earned. */
+export const TASK_ACCEPTED_STATUSES: readonly TaskStatus[] = [TASK_STATUS.APPROVED, TASK_STATUS.DONE]
+
 /** Applies to Episode, Scene and Shot. */
 export const PRODUCTION_STATUS = {
   NOT_STARTED: 'NOT_STARTED',

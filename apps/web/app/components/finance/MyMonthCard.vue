@@ -20,6 +20,7 @@ interface OwnRow {
   earned: number | null
   bonuses: number
   otherAccruals: number
+  pieceWork: number
   lateness: number
   latenessCount: number
   lateMinutes: number
@@ -130,6 +131,9 @@ const money = (value: number, currency: string) => formatMoney(value, currency, 
           </p>
         </template>
         <p v-else class="mt-1 text-sm text-muted-foreground">{{ t('finance.payroll.myMonth.noSalary') }}</p>
+        <p v-if="main.pieceWork > 0" class="mt-2 text-xs text-emerald-700 dark:text-emerald-400">
+          + {{ money(main.pieceWork, main.currency) }} {{ t('finance.payroll.myMonth.pieceWork') }}
+        </p>
         <p v-if="main.bonuses + main.otherAccruals > 0" class="mt-2 text-xs text-emerald-700 dark:text-emerald-400">
           + {{ money(main.bonuses + main.otherAccruals, main.currency) }} {{ t('finance.payroll.myMonth.bonuses') }}
         </p>

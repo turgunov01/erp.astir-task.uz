@@ -306,7 +306,8 @@
         "PENALTY": "Ceza",
         "LATENESS": "Geç kalma cezası",
         "DEDUCTION": "Kesinti",
-        "OTHER_ACCRUAL": "Diğer tahakkuk"
+        "OTHER_ACCRUAL": "Diğer tahakkuk",
+        "PIECE_WORK": "Parça başı ücret"
       },
       "payrollStatus": {
         "DRAFT": "Taslak",
@@ -317,7 +318,8 @@
       "payrollSource": {
         "MANUAL": "Elle",
         "TIMESHEET": "Puantaj ve devamdan",
-        "EXTERNAL": "Harici sistemden"
+        "EXTERNAL": "Harici sistemden",
+        "TASK": "Kabul edilen görevden"
       },
       "risk": {
         "LOW": "Düşük",
@@ -341,7 +343,8 @@
         },
         "stage": {
           "created": "bir aşama oluşturdu",
-          "status_changed": "aşama durumunu değiştirdi"
+          "status_changed": "aşama durumunu değiştirdi",
+          "rates_updated": "aşama ücretlerini değiştirdi"
         },
         "episode": {
           "created": "bir bölüm oluşturdu",
