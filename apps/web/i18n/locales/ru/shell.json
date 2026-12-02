@@ -37,7 +37,8 @@
       "reportClients": "Клиенты",
       "documents": "Документы",
       "activity": "Лента событий",
-      "settings": "Настройки"
+      "settings": "Настройки",
+      "equipment": "Техника"
     },
     "phoneTab": {
       "dashboard": "Панель",

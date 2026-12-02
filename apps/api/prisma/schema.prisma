@@ -440,6 +440,18 @@ model Employee {
   status              EmployeeStatus @default(ACTIVE)
   hiredAt             DateTime?
 
+  /// End of the trial/apprenticeship period («Shogirdlik tugashi»).
+  probationEndsAt DateTime? @db.Date
+  /// Skill level as the studio names it: junior, middle, senior…
+  level           String?   @db.VarChar(40)
+  /// What the person can do, several at once (3D modeling, VFX, render…).
+  skills          String[]  @default([])
+  /// A second phone; the first lives on the login (User.phone).
+  phone2          String?   @db.VarChar(40)
+  address         String?   @db.VarChar(300)
+
+  equipment Equipment[]
+
   timesheetEntries TimesheetEntry[]
   payrollEntries   PayrollEntry[]
   salary           EmployeeSalary?
@@ -459,6 +471,77 @@ model Employee {
   @@index([status])
   @@index([archivedAt])
   @@map("employees")
+}
+
+// ---------------------------------------------------------------- equipment
+
+/// What a piece of studio equipment is («Texnika turi»).
+enum EquipmentKind {
+  WORKSTATION
+  LAPTOP
+  MOTHERBOARD
+  CPU
+  RAM
+  GPU
+  SSD
+  HDD
+  PSU
+  CASE
+  MONITOR
+  KEYBOARD
+  MOUSE
+  TABLET
+  HEADPHONES
+  SPEAKERS
+  WEBCAM
+  PRINTER
+  UPS
+  NETWORK
+  CABLE
+  OTHER
+}
+
+enum EquipmentStatus {
+  WORKING
+  REPAIR
+  RETIRED
+}
+
+/// One piece of studio equipment («Texnikalar»): a workstation, a part of
+/// one, a monitor. Given to an employee or free in the store; a part can sit
+/// inside a workstation (`parentId`), which is how the old system listed
+/// a PC with its CPU, GPU and disks.
+model Equipment {
+  id   String        @id @default(uuid()) @db.Uuid
+  name String
+  kind EquipmentKind @default(OTHER)
+
+  /// Studio inventory tag, unique when set.
+  inventoryNumber String?         @unique
+  serialNumber    String?
+  /// Free-form characteristics: model, memory, frequency…
+  specs           String?
+  status          EquipmentStatus @default(WORKING)
+
+  employeeId String?   @db.Uuid
+  employee   Employee? @relation(fields: [employeeId], references: [id], onDelete: SetNull)
+
+  parentId String?     @db.Uuid
+  parent   Equipment?  @relation("EquipmentParts", fields: [parentId], references: [id], onDelete: SetNull)
+  parts    Equipment[] @relation("EquipmentParts")
+
+  purchasedAt DateTime? @db.Date
+  cost        Decimal?  @db.Decimal(14, 2)
+  currency    String?   @db.VarChar(3)
+  notes       String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([employeeId])
+  @@index([parentId])
+  @@index([kind])
+  @@map("equipment")
 }
 
 // ---------------------------------------------------------------- clients

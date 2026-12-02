@@ -82,7 +82,8 @@ export async function create(input: CreateEmployeeInput, actor: AuthUser) {
         firstName: input.firstName,
         lastName: input.lastName,
         role: assignment.role ?? input.role,
-        customRoleId: assignment.customRoleId ?? null
+        customRoleId: assignment.customRoleId ?? null,
+        phone: input.phone ?? null
       }
     })
 
@@ -94,7 +95,12 @@ export async function create(input: CreateEmployeeInput, actor: AuthUser) {
         employmentType: input.employmentType,
         hourlyRate: input.hourlyRate ?? null,
         weeklyCapacityHours: input.weeklyCapacityHours,
-        status: input.status
+        status: input.status,
+        phone2: input.phone2 ?? null,
+        address: input.address ?? null,
+        level: input.level ?? null,
+        skills: input.skills ?? [],
+        probationEndsAt: input.probationEndsAt ? new Date(input.probationEndsAt) : null
       },
       include: repo.INCLUDE
     })
@@ -201,7 +207,7 @@ export async function update(id: string, input: Record<string, unknown>, actor: 
     customRoleId: input.customRoleId as string | null | undefined
   }, actor)
 
-  const userFields = ['firstName', 'lastName', 'isActive'] as const
+  const userFields = ['firstName', 'lastName', 'isActive', 'phone'] as const
   const userData: Record<string, unknown> = { ...login.data, ...assignment }
   for (const field of userFields) {
     if (field in input) userData[field] = input[field]
@@ -209,11 +215,15 @@ export async function update(id: string, input: Record<string, unknown>, actor: 
 
   const employeeFields = [
     'departmentId', 'position', 'employmentType',
-    'hourlyRate', 'weeklyCapacityHours', 'status'
+    'hourlyRate', 'weeklyCapacityHours', 'status',
+    'phone2', 'address', 'level', 'skills'
   ] as const
   const employeeData: Record<string, unknown> = {}
   for (const field of employeeFields) {
     if (field in input) employeeData[field] = input[field]
+  }
+  if ('probationEndsAt' in input) {
+    employeeData.probationEndsAt = input.probationEndsAt ? new Date(input.probationEndsAt as string) : null
   }
 
   const updated = await prisma.$transaction(async tx => {

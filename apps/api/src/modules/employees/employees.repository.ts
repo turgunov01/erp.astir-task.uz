@@ -41,10 +41,13 @@ export const INCLUDE = {
       customRole: { select: { id: true, name: true } },
       avatarUrl: true,
       isActive: true,
-      lastLoginAt: true
+      lastLoginAt: true,
+      phone: true
     }
   },
-  department: { select: { id: true, name: true } }
+  department: { select: { id: true, name: true } },
+  // «Texnika»: how many pieces of equipment the person holds.
+  _count: { select: { equipment: true } }
 } satisfies Prisma.EmployeeInclude
 
 export function findMany(params: EmployeeListParams) {

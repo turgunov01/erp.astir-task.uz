@@ -439,6 +439,12 @@
           "checked_out": "ended the shift",
           "paused": "paused the shift",
           "resumed": "resumed the shift"
+        },
+        "equipment": {
+          "created": "added equipment",
+          "updated": "changed equipment",
+          "handed_over": "handed over equipment",
+          "deleted": "deleted equipment"
         }
       },
       "activityFamily": {
@@ -494,7 +500,37 @@
         "Invoice": "Invoice",
         "Payment": "Payment",
         "StudioSettings": "Studio settings",
-        "PipelineTemplate": "Pipeline template"
+        "PipelineTemplate": "Pipeline template",
+        "Equipment": "equipment"
+      },
+      "equipmentStatus": {
+        "WORKING": "Working",
+        "REPAIR": "In repair",
+        "RETIRED": "Retired"
+      },
+      "equipmentKind": {
+        "WORKSTATION": "Workstation",
+        "LAPTOP": "Laptop",
+        "MOTHERBOARD": "Motherboard",
+        "CPU": "CPU",
+        "RAM": "Memory",
+        "GPU": "Graphics card",
+        "SSD": "SSD",
+        "HDD": "Hard drive",
+        "PSU": "Power supply",
+        "CASE": "Case",
+        "MONITOR": "Monitor",
+        "KEYBOARD": "Keyboard",
+        "MOUSE": "Mouse",
+        "TABLET": "Graphics tablet",
+        "HEADPHONES": "Headphones",
+        "SPEAKERS": "Speakers",
+        "WEBCAM": "Webcam",
+        "PRINTER": "Printer",
+        "UPS": "UPS",
+        "NETWORK": "Network gear",
+        "CABLE": "Cable, adapter",
+        "OTHER": "Other"
       }
     },
     "permission": {
@@ -517,7 +553,8 @@
         "reports": "Reports",
         "documents": "Documents",
         "activity": "Activity feed and audit",
-        "settings": "Settings"
+        "settings": "Settings",
+        "equipment": "Equipment"
       },
       "item": {
         "dashboard_view": "Open the dashboard",
@@ -572,7 +609,10 @@
         "settings_view": "Open settings",
         "settings_manage": "Change settings",
         "user_manage": "Manage users",
-        "permission_manage": "Edit role permissions"
+        "permission_manage": "Edit role permissions",
+        "equipment_view": "See the studio's equipment",
+        "equipment_manage": "Add, hand over and retire equipment",
+        "chat_use": "Use the chat"
       }
     },
     "monthShort": {

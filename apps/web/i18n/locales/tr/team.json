@@ -207,7 +207,9 @@
       "search": "Ad, e-posta veya pozisyona göre ara...",
       "emptyTitle": "Çalışan yok",
       "emptyBody": "Görevlere atamak için çalışan ekleyin.",
-      "deleteDetail": "Hesap ve erişim silinir, e-posta adresi serbest kalır. Görevler ve sürümler atanan kişisiz kalır; çalışanın puantajı veya yorumları varsa kaydı veritabanında erişimsiz olarak saklanır."
+      "deleteDetail": "Hesap ve erişim silinir, e-posta adresi serbest kalır. Görevler ve sürümler atanan kişisiz kalır; çalışanın puantajı veya yorumları varsa kaydı veritabanında erişimsiz olarak saklanır.",
+      "probationUntil": "{date} tarihine kadar deneme süresinde",
+      "equipmentCount": "{n} ekipman"
     },
     "departments": {
       "title": "Departmanlar",
@@ -543,6 +545,31 @@
       "deleteMessage": "\"{name}\" rolü silinecek.",
       "deleteDetail": "Bu roldeki kişiler: {n}. Erişimlerini \"{base}\" temel rolünün yetkileriyle korurlar.",
       "copyBases": "Seçilen rollerin izinlerini al"
+    },
+    "equipment": {
+      "eyebrow": "Ekip",
+      "title": "Ekipman",
+      "intro": "Bilgisayarlar ve parçaları, monitörler, tabletler: kimde ne var ve depoda ne boş. İş istasyonu satırı parçalarını gösterecek şekilde açılır.",
+      "create": "Ekipman ekle",
+      "entity": "ekipman",
+      "allKinds": "Tüm türler",
+      "freeOnly": "Yalnızca boşta",
+      "searchPlaceholder": "Ad, numara, özellikler, çalışan",
+      "emptyTitle": "Henüz ekipman yok",
+      "emptyBody": "Bir iş istasyonu ekleyin, ardından hangi istasyona ait olduklarını belirterek parçalarını ekleyin.",
+      "toggleParts": "{name} parçaları",
+      "partOf": "{name} parçası",
+      "partsCount": "{n} parça",
+      "inStore": "Depoda",
+      "columns": {
+        "name": "Ekipman",
+        "kind": "Tür",
+        "holder": "Kimde",
+        "inventory": "Numara",
+        "status": "Durum"
+      },
+      "mine": "Ekipmanım",
+      "mineHint": "Bir şey bozuksa ya da size ait değilse yöneticiye söyleyin."
     }
   }
 }

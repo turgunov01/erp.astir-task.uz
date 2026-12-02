@@ -90,5 +90,12 @@ export default {
     penaltyReason: 'Late by {minutes} min: arrived {arrival}, work starts at {start}',
     penaltyMarked: '(attendance)',
     penaltyUnmarked: '(no “Start shift” mark — by first activity)'
+  },
+  equipment: {
+    employeeMissing: 'No such employee',
+    parentMissing: 'No such workstation',
+    parentSelf: 'A piece of equipment cannot be part of itself',
+    parentNested: 'Parts go only into top-level equipment: a part cannot hold parts',
+    inventoryTaken: 'This inventory number is already taken'
   }
 } satisfies Messages<typeof ru>

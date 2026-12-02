@@ -302,6 +302,15 @@ export const PAYROLL_SOURCE_LABEL = enumLabels('payrollSource', [
 
 export const RISK_LABEL = enumLabels('risk', ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'])
 
+/** Studio equipment («Texnikalar»): what a piece is, and whether it works. */
+export const EQUIPMENT_KIND_LABEL = enumLabels('equipmentKind', [
+  'WORKSTATION', 'LAPTOP', 'MOTHERBOARD', 'CPU', 'RAM', 'GPU', 'SSD', 'HDD', 'PSU', 'CASE',
+  'MONITOR', 'KEYBOARD', 'MOUSE', 'TABLET', 'HEADPHONES', 'SPEAKERS', 'WEBCAM', 'PRINTER',
+  'UPS', 'NETWORK', 'CABLE', 'OTHER'
+])
+
+export const EQUIPMENT_STATUS_LABEL = enumLabels('equipmentStatus', ['WORKING', 'REPAIR', 'RETIRED'])
+
 /**
  * What each recorded action says in the interface.
  *
@@ -371,7 +380,7 @@ export const ENTITY_TYPE_LABEL = enumLabels('entityType', [
   'Project', 'ProjectStage', 'ProjectMember', 'Episode', 'Scene', 'Shot', 'ShotStage', 'Task',
   'Version', 'Review', 'Revision', 'RenderJob', 'Asset', 'Document', 'Client', 'Department',
   'Employee', 'User', 'ProjectBudget', 'Expense', 'Invoice', 'Payment', 'StudioSettings',
-  'PipelineTemplate'
+  'PipelineTemplate', 'Equipment'
 ])
 
 /**
@@ -424,6 +433,7 @@ export const PERMISSION_GROUPS: readonly PermissionGroup[] = [
   permissionGroup('assets', ['asset:view', 'asset:manage']),
   permissionGroup('render', ['render:view', 'render:manage']),
   permissionGroup('team', ['team:view', 'team:manage', 'workload:view']),
+  permissionGroup('equipment', ['equipment:view', 'equipment:manage']),
   permissionGroup('attendance', ['attendance:view', 'attendance:self', 'attendance:manage']),
   permissionGroup('time', ['timesheet:view:own', 'timesheet:view:all', 'timesheet:submit']),
   permissionGroup('clients', ['client:view', 'client:manage']),

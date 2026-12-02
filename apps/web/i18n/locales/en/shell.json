@@ -37,7 +37,8 @@
       "reportClients": "Clients",
       "documents": "Documents",
       "activity": "Activity feed",
-      "settings": "Settings"
+      "settings": "Settings",
+      "equipment": "Equipment"
     },
     "phoneTab": {
       "dashboard": "Dashboard",

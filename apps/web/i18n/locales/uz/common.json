@@ -439,6 +439,12 @@
           "checked_out": "smenani tugatdi",
           "paused": "smenani pauzaga qo‘ydi",
           "resumed": "smenani davom ettirdi"
+        },
+        "equipment": {
+          "created": "texnika qo‘shdi",
+          "updated": "texnikani o‘zgartirdi",
+          "handed_over": "texnikani topshirdi",
+          "deleted": "texnikani o‘chirdi"
         }
       },
       "activityFamily": {
@@ -494,7 +500,37 @@
         "Invoice": "Hisob-faktura",
         "Payment": "To‘lov",
         "StudioSettings": "Studiya sozlamalari",
-        "PipelineTemplate": "Pipeline shabloni"
+        "PipelineTemplate": "Pipeline shabloni",
+        "Equipment": "texnika"
+      },
+      "equipmentStatus": {
+        "WORKING": "Ishlaydi",
+        "REPAIR": "Ta’mirda",
+        "RETIRED": "Hisobdan chiqarilgan"
+      },
+      "equipmentKind": {
+        "WORKSTATION": "Ish stansiyasi",
+        "LAPTOP": "Noutbuk",
+        "MOTHERBOARD": "Ona plata",
+        "CPU": "Protsessor",
+        "RAM": "Operativ xotira",
+        "GPU": "Videokarta",
+        "SSD": "SSD",
+        "HDD": "Qattiq disk",
+        "PSU": "Quvvat bloki",
+        "CASE": "Korpus",
+        "MONITOR": "Monitor",
+        "KEYBOARD": "Klaviatura",
+        "MOUSE": "Sichqoncha",
+        "TABLET": "Grafik planshet",
+        "HEADPHONES": "Quloqchinlar",
+        "SPEAKERS": "Karnaylar",
+        "WEBCAM": "Veb-kamera",
+        "PRINTER": "Printer",
+        "UPS": "UPS",
+        "NETWORK": "Tarmoq uskunasi",
+        "CABLE": "Kabel, adapter",
+        "OTHER": "Boshqa"
       }
     },
     "permission": {
@@ -517,7 +553,8 @@
         "reports": "Hisobotlar",
         "documents": "Hujjatlar",
         "activity": "Voqealar lentasi va audit",
-        "settings": "Sozlamalar"
+        "settings": "Sozlamalar",
+        "equipment": "Texnika"
       },
       "item": {
         "dashboard_view": "Panelni ochish",
@@ -572,7 +609,10 @@
         "settings_view": "Sozlamalarni ochish",
         "settings_manage": "Sozlamalarni o‘zgartirish",
         "user_manage": "Foydalanuvchilarni boshqarish",
-        "permission_manage": "Rollar huquqlarini tahrirlash"
+        "permission_manage": "Rollar huquqlarini tahrirlash",
+        "equipment_view": "Studiya texnikasini ko‘rish",
+        "equipment_manage": "Texnikani qo‘shish, topshirish va hisobdan chiqarish",
+        "chat_use": "Chatdan foydalanish"
       }
     },
     "monthShort": {

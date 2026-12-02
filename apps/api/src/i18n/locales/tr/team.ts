@@ -90,5 +90,12 @@ export default {
     penaltyReason: '{minutes} dk gecikme: iş {start} saatinde başlarken geliş {arrival}',
     penaltyMarked: '(devam kaydı)',
     penaltyUnmarked: '(“Vardiyayı başlat” bildirimi yok — ilk etkinliğe göre)'
+  },
+  equipment: {
+    employeeMissing: 'Böyle bir çalışan yok',
+    parentMissing: 'Böyle bir iş istasyonu yok',
+    parentSelf: 'Bir ekipman kendisinin parçası olamaz',
+    parentNested: 'Parçalar yalnızca üst düzey ekipmana takılır: bir parça başka parça içeremez',
+    inventoryTaken: 'Bu envanter numarası zaten kullanılıyor'
   }
 } satisfies Messages<typeof ru>

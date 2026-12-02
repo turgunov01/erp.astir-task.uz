@@ -210,6 +210,8 @@ const initials = computed(() =>
 
     <ProfileNotificationSettings />
 
+    <ProfileMyEquipment />
+
     <section class="space-y-4 rounded-xl border bg-card p-5">
       <h2 class="text-sm font-medium">{{ t('team.profile.password.title') }}</h2>
       <p class="text-sm text-muted-foreground">

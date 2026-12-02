@@ -254,7 +254,20 @@
         "version": "Versiya",
         "weeklyHours": "Haftasiga soat",
         "newPassword": "Yangi parol",
-        "file": "Fayl"
+        "file": "Fayl",
+        "phone2": "Ikkinchi telefon",
+        "level": "Daraja",
+        "probationEndsAt": "Sinov muddati tugashi",
+        "skills": "Mutaxassisliklar",
+        "address": "Manzil",
+        "equipmentKind": "Turi",
+        "inventoryNumber": "Inventar raqami",
+        "serialNumber": "Seriya raqami",
+        "holder": "Kimda",
+        "insideOf": "Tarkibida",
+        "specs": "Xarakteristikalar",
+        "purchasedAt": "Sotib olingan",
+        "cost": "Narxi"
       },
       "hints": {
         "budgetProject": "Loyihaning bitta byudjeti bor: mavjudining ustidan saqlash uni yangilaydi.",
@@ -276,7 +289,11 @@
         "newPassword": "O‘zgartirmaslik uchun bo‘sh qoldiring. Parolni xodimga ayting — u kirishda uni o‘z paroliga almashtiradi",
         "employeeRole": "Rol nomi xodimning lavozimi bo‘ladi, huquqlar esa rol sozlamalaridan olinadi. Tahrirlashda bo‘sh qoldirilsa, joriy rol o‘zgarmaydi",
         "noRolesYet": "Hozircha rollar yo‘q — avval ularni yarating:",
-        "documentFile": "Hujjatga aylanadigan fayl. Nom berilmasa, hujjat fayl nomini oladi."
+        "documentFile": "Hujjatga aylanadigan fayl. Nom berilmasa, hujjat fayl nomini oladi.",
+        "probationEndsAt": "Shu sanagacha xodim ro‘yxatda sinov muddatida deb belgilanadi.",
+        "skills": "Vergul bilan: 3D modeller, VFX, render.",
+        "equipmentHolder": "Bo‘sh — texnika omborda. Butlovchilar o‘z ish stansiyasi bilan birga o‘tadi.",
+        "equipmentParent": "Butlovchilar uchun: qaysi ish stansiyasida turibdi."
       },
       "invoice": {
         "createTitle": "Yangi hisob-faktura",
@@ -306,7 +323,13 @@
         "studioNoProject": "Studiya — loyihasiz",
         "transactionRef": "To‘lov topshiriqnomasi, operatsiya ID",
         "yearMonth": "YYYY-OO",
-        "chooseRole": "Rolni tanlang"
+        "chooseRole": "Rolni tanlang",
+        "level": "Junior, Middle, Senior…",
+        "skills": "3D modeller, VFX",
+        "equipmentName": "Masalan: Abdulatifning PK, Dell U2723QE",
+        "inStore": "Omborda",
+        "standalone": "Alohida texnika",
+        "specs": "Ryzen 9 7950X, 64 GB, RTX 4090, 2 TB SSD"
       },
       "render": {
         "createTitle": "Yangi render vazifasi",
@@ -330,6 +353,10 @@
       },
       "links": {
         "rolesSettings": "Sozlamalar → Rollar va ruxsatlar"
+      },
+      "equipment": {
+        "createTitle": "Yangi texnika",
+        "editTitle": "Texnika"
       }
     },
     "myTasks": {

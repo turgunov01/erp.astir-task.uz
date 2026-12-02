@@ -90,5 +90,12 @@ export default {
     penaltyReason: 'Опоздание на {minutes} мин: приход {arrival} при начале в {start}',
     penaltyMarked: '(посещаемость)',
     penaltyUnmarked: '(без отметки «Начать смену» — по первой активности)'
+  },
+  equipment: {
+    employeeMissing: 'Такого сотрудника нет',
+    parentMissing: 'Такой рабочей станции нет',
+    parentSelf: 'Техника не может входить сама в себя',
+    parentNested: 'Комплектующие входят только в технику верхнего уровня: часть не может содержать части',
+    inventoryTaken: 'Инвентарный номер уже занят'
   }
 }

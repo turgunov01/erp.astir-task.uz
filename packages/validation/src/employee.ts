@@ -9,6 +9,30 @@ const ROLE = [
   'ART_DIRECTOR', 'ARTIST', 'CLIENT', 'FINANCE'
 ] as const
 
+const optionalText = (max: number) => z.string().trim().max(max).optional().nullable()
+  .transform(value => (value === '' ? null : value))
+
+/**
+ * Personal details the old system kept on staff: phones, address, level,
+ * skills and the end of the trial period. Skills come as a list, or as one
+ * comma-separated line from a plain text field.
+ */
+const employeeDetails = {
+  phone: optionalText(40),
+  phone2: optionalText(40),
+  address: optionalText(300),
+  level: optionalText(40),
+  skills: z.union([z.array(z.string()), z.string(), z.null()]).optional()
+    .transform(value => value === undefined
+      ? undefined
+      : [...new Set((Array.isArray(value) ? value : (value ?? '').split(','))
+        .map(skill => skill.trim()).filter(Boolean))].slice(0, 20)),
+  probationEndsAt: z.string()
+    .refine(value => value === '' || !Number.isNaN(Date.parse(value)), 'i18n:common.validation.invalidDate')
+    .optional().nullable()
+    .transform(value => (value === undefined ? undefined : value ? value : null))
+}
+
 /**
  * Creating an employee also provisions the login it belongs to.
  *
@@ -31,7 +55,8 @@ export const createEmployeeSchema = z.object({
   employmentType: z.enum(EMPLOYMENT_TYPE).default('FULL_TIME'),
   hourlyRate: z.coerce.number().min(0).max(100000).optional().nullable(),
   weeklyCapacityHours: z.coerce.number().int().min(1).max(80).default(40),
-  status: z.enum(EMPLOYEE_STATUS).default('ACTIVE')
+  status: z.enum(EMPLOYEE_STATUS).default('ACTIVE'),
+  ...employeeDetails
 }).superRefine((data, ctx) => {
   if (data.customRoleId) return
   if (!data.role) {
@@ -59,7 +84,8 @@ export const updateEmployeeSchema = z.object({
   hourlyRate: z.coerce.number().min(0).max(100000).optional().nullable(),
   weeklyCapacityHours: z.coerce.number().int().min(1).max(80).optional(),
   status: z.enum(EMPLOYEE_STATUS).optional(),
-  isActive: z.boolean().optional()
+  isActive: z.boolean().optional(),
+  ...employeeDetails
 })
 
 export const employeeListQuerySchema = listQuerySchema.extend({

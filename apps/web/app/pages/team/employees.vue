@@ -35,7 +35,13 @@ interface EmployeeRow {
   hourlyRate: string | null
   weeklyCapacityHours: number
   status: string
+  level: string | null
+  skills: string[]
+  probationEndsAt: string | null
+  phone2: string | null
+  _count?: { equipment: number }
   user: {
+    phone: string | null
     id: string
     email: string
     firstName: string
@@ -85,6 +91,11 @@ const columns = computed<Column[]>(() => [
 function roleLabel(row: EmployeeRow) {
   const custom = row.user.customRole?.name
   return custom && custom !== row.position ? custom : enumLabel(ROLE_LABEL, row.user.role)
+}
+
+/** The trial period, while it lasts: «на испытательном до 16 июля». */
+function onProbation(row: EmployeeRow) {
+  return row.probationEndsAt !== null && row.probationEndsAt.slice(0, 10) >= new Date().toISOString().slice(0, 10)
 }
 
 function initials(row: EmployeeRow) {
@@ -144,11 +155,30 @@ function initials(row: EmployeeRow) {
           <div class="min-w-0">
             <p class="truncate font-medium">{{ row.user.firstName }} {{ row.user.lastName }}</p>
             <p class="truncate text-xs text-muted-foreground">{{ row.user.email }}</p>
+            <p v-if="row.user.phone || row.phone2" class="truncate text-xs text-muted-foreground">
+              {{ [row.user.phone, row.phone2].filter(Boolean).join(', ') }}
+            </p>
           </div>
         </div>
       </template>
 
-      <template #cell-position="{ row }">{{ row.position }}</template>
+      <template #cell-position="{ row }">
+        {{ row.position }}<span v-if="row.level" class="text-muted-foreground"> · {{ row.level }}</span>
+        <p v-if="row.skills.length > 0" class="mt-1 flex flex-wrap gap-1">
+          <span v-for="skill in row.skills" :key="skill" class="rounded bg-secondary px-1.5 py-0.5 text-[11px]">{{ skill }}</span>
+        </p>
+        <p v-if="onProbation(row)" class="mt-1 text-xs text-amber-700 dark:text-amber-400">
+          {{ t('team.employees.probationUntil', { date: formatDay(row.probationEndsAt) }) }}
+        </p>
+        <NuxtLink
+          v-if="row._count?.equipment && auth.can(PERMISSION.EQUIPMENT_VIEW)"
+          :to="{ path: '/team/equipment', query: { employeeId: row.id } }"
+          class="mt-1 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground hover:underline"
+        >
+          <Icon name="lucide:pc-case" class="size-3.5" />
+          {{ t('team.employees.equipmentCount', row._count.equipment) }}
+        </NuxtLink>
+      </template>
       <template #cell-department="{ row }">
         {{ row.department?.name ?? '—' }}
       </template>

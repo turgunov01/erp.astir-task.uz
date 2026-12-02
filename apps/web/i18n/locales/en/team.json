@@ -207,7 +207,9 @@
       "search": "Search by name, email, position...",
       "emptyTitle": "No employees",
       "emptyBody": "Add employees to assign them to tasks.",
-      "deleteDetail": "The account and its access are deleted and the email address is freed. Tasks and versions are left without an assignee; if the employee has timesheets or comments, their record stays in the database without access."
+      "deleteDetail": "The account and its access are deleted and the email address is freed. Tasks and versions are left without an assignee; if the employee has timesheets or comments, their record stays in the database without access.",
+      "probationUntil": "on trial until {date}",
+      "equipmentCount": "{n} piece of equipment | {n} pieces of equipment"
     },
     "departments": {
       "title": "Departments",
@@ -543,6 +545,31 @@
       "deleteMessage": "Role \"{name}\" will be deleted.",
       "deleteDetail": "People with this role: {n}. They keep access with the permissions of the base role \"{base}\".",
       "copyBases": "Copy permissions from selected roles"
+    },
+    "equipment": {
+      "eyebrow": "Team",
+      "title": "Equipment",
+      "intro": "Computers and their parts, monitors, tablets: who has what and what is free in the store. A workstation row unfolds into its parts.",
+      "create": "Add equipment",
+      "entity": "equipment",
+      "allKinds": "All kinds",
+      "freeOnly": "Free only",
+      "searchPlaceholder": "Name, number, specs, employee",
+      "emptyTitle": "No equipment yet",
+      "emptyBody": "Add a workstation, then its parts, saying which workstation each goes into.",
+      "toggleParts": "Parts of {name}",
+      "partOf": "part of {name}",
+      "partsCount": "{n} part | {n} parts",
+      "inStore": "In store",
+      "columns": {
+        "name": "Equipment",
+        "kind": "Kind",
+        "holder": "Held by",
+        "inventory": "Number",
+        "status": "Condition"
+      },
+      "mine": "My equipment",
+      "mineHint": "Something broken or not yours? Tell the administrator."
     }
   }
 }

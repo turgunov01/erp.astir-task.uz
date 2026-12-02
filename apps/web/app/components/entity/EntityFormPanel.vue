@@ -40,6 +40,9 @@ function seed() {
     }
     if (field.type === 'date') {
       values[field.key] = String(raw).slice(0, 10)
+    } else if (Array.isArray(raw)) {
+      // A list edited as one line (skills): «3D, VFX», split again by the API.
+      values[field.key] = raw.join(', ')
     } else if (typeof raw === 'object' && 'id' in (raw as Record<string, unknown>)) {
       values[field.key] = (raw as { id: string }).id
     } else {

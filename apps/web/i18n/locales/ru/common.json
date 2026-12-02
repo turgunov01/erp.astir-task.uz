@@ -439,6 +439,12 @@
           "checked_out": "закончил смену",
           "paused": "поставил смену на паузу",
           "resumed": "продолжил смену"
+        },
+        "equipment": {
+          "created": "добавил технику",
+          "updated": "изменил технику",
+          "handed_over": "передал технику",
+          "deleted": "удалил технику"
         }
       },
       "activityFamily": {
@@ -494,7 +500,37 @@
         "Invoice": "Счёт",
         "Payment": "Платёж",
         "StudioSettings": "Настройки студии",
-        "PipelineTemplate": "Шаблон пайплайна"
+        "PipelineTemplate": "Шаблон пайплайна",
+        "Equipment": "техника"
+      },
+      "equipmentStatus": {
+        "WORKING": "Исправна",
+        "REPAIR": "В ремонте",
+        "RETIRED": "Списана"
+      },
+      "equipmentKind": {
+        "WORKSTATION": "Рабочая станция",
+        "LAPTOP": "Ноутбук",
+        "MOTHERBOARD": "Материнская плата",
+        "CPU": "Процессор",
+        "RAM": "Оперативная память",
+        "GPU": "Видеокарта",
+        "SSD": "SSD",
+        "HDD": "Жёсткий диск",
+        "PSU": "Блок питания",
+        "CASE": "Корпус",
+        "MONITOR": "Монитор",
+        "KEYBOARD": "Клавиатура",
+        "MOUSE": "Мышь",
+        "TABLET": "Графический планшет",
+        "HEADPHONES": "Наушники",
+        "SPEAKERS": "Колонки",
+        "WEBCAM": "Веб-камера",
+        "PRINTER": "Принтер",
+        "UPS": "ИБП",
+        "NETWORK": "Сетевое оборудование",
+        "CABLE": "Кабель, адаптер",
+        "OTHER": "Другое"
       }
     },
     "permission": {
@@ -517,7 +553,8 @@
         "reports": "Отчёты",
         "documents": "Документы",
         "activity": "Лента событий и аудит",
-        "settings": "Настройки"
+        "settings": "Настройки",
+        "equipment": "Техника"
       },
       "item": {
         "dashboard_view": "Открывать панель",
@@ -572,7 +609,10 @@
         "settings_view": "Открывать настройки",
         "settings_manage": "Менять настройки",
         "user_manage": "Управлять пользователями",
-        "permission_manage": "Редактировать права ролей"
+        "permission_manage": "Редактировать права ролей",
+        "equipment_view": "Видеть технику студии",
+        "equipment_manage": "Добавлять, передавать и списывать технику",
+        "chat_use": "Пользоваться чатом"
       }
     },
     "monthShort": {

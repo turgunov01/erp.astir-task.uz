@@ -439,6 +439,12 @@
           "checked_out": "vardiyayı bitirdi",
           "paused": "vardiyayı duraklattı",
           "resumed": "vardiyaya devam etti"
+        },
+        "equipment": {
+          "created": "ekipman ekledi",
+          "updated": "ekipmanı değiştirdi",
+          "handed_over": "ekipmanı teslim etti",
+          "deleted": "ekipmanı sildi"
         }
       },
       "activityFamily": {
@@ -494,7 +500,37 @@
         "Invoice": "Fatura",
         "Payment": "Ödeme",
         "StudioSettings": "Stüdyo ayarları",
-        "PipelineTemplate": "Süreç şablonu"
+        "PipelineTemplate": "Süreç şablonu",
+        "Equipment": "ekipman"
+      },
+      "equipmentStatus": {
+        "WORKING": "Çalışıyor",
+        "REPAIR": "Tamirde",
+        "RETIRED": "Hizmet dışı"
+      },
+      "equipmentKind": {
+        "WORKSTATION": "İş istasyonu",
+        "LAPTOP": "Dizüstü",
+        "MOTHERBOARD": "Anakart",
+        "CPU": "İşlemci",
+        "RAM": "Bellek",
+        "GPU": "Ekran kartı",
+        "SSD": "SSD",
+        "HDD": "Sabit disk",
+        "PSU": "Güç kaynağı",
+        "CASE": "Kasa",
+        "MONITOR": "Monitör",
+        "KEYBOARD": "Klavye",
+        "MOUSE": "Fare",
+        "TABLET": "Grafik tablet",
+        "HEADPHONES": "Kulaklık",
+        "SPEAKERS": "Hoparlör",
+        "WEBCAM": "Web kamerası",
+        "PRINTER": "Yazıcı",
+        "UPS": "UPS",
+        "NETWORK": "Ağ ekipmanı",
+        "CABLE": "Kablo, adaptör",
+        "OTHER": "Diğer"
       }
     },
     "permission": {
@@ -517,7 +553,8 @@
         "reports": "Raporlar",
         "documents": "Belgeler",
         "activity": "Etkinlik akışı ve denetim",
-        "settings": "Ayarlar"
+        "settings": "Ayarlar",
+        "equipment": "Ekipman"
       },
       "item": {
         "dashboard_view": "Paneli açma",
@@ -572,7 +609,10 @@
         "settings_view": "Ayarları açma",
         "settings_manage": "Ayarları değiştirme",
         "user_manage": "Kullanıcıları yönetme",
-        "permission_manage": "Rol yetkilerini düzenleme"
+        "permission_manage": "Rol yetkilerini düzenleme",
+        "equipment_view": "Stüdyo ekipmanını görme",
+        "equipment_manage": "Ekipman ekleme, teslim etme ve hizmet dışı bırakma",
+        "chat_use": "Sohbeti kullanma"
       }
     },
     "monthShort": {

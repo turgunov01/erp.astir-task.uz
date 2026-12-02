@@ -90,5 +90,12 @@ export default {
     penaltyReason: '{minutes} daqiqa kechikish: ish {start} da boshlanganda {arrival} da kelgan',
     penaltyMarked: '(davomat)',
     penaltyUnmarked: '(«Smenani boshlash» belgisiz — birinchi faollik bo‘yicha)'
+  },
+  equipment: {
+    employeeMissing: 'Bunday xodim yo‘q',
+    parentMissing: 'Bunday ish stansiyasi yo‘q',
+    parentSelf: 'Texnika o‘zining ichida bo‘lolmaydi',
+    parentNested: 'Butlovchi faqat yuqori darajadagi texnikaga kiradi: qism qismlarni o‘z ichiga ololmaydi',
+    inventoryTaken: 'Inventar raqami band'
   }
 } satisfies Messages<typeof ru>

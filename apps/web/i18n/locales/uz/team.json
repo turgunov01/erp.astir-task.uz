@@ -207,7 +207,9 @@
       "search": "Ism, pochta yoki lavozim bo‘yicha qidirish...",
       "emptyTitle": "Xodimlar yo‘q",
       "emptyBody": "Vazifalarga tayinlash uchun xodimlarni qo‘shing.",
-      "deleteDetail": "Hisob va kirish huquqi o‘chiriladi, pochta manzili bo‘shatiladi. Vazifalar va versiyalar ijrochisiz qoladi; agar xodimning tabellari yoki izohlari bo‘lsa, uning yozuvi bazada kirish huquqisiz saqlanadi."
+      "deleteDetail": "Hisob va kirish huquqi o‘chiriladi, pochta manzili bo‘shatiladi. Vazifalar va versiyalar ijrochisiz qoladi; agar xodimning tabellari yoki izohlari bo‘lsa, uning yozuvi bazada kirish huquqisiz saqlanadi.",
+      "probationUntil": "sinov muddati {date} gacha",
+      "equipmentCount": "{n} ta texnika"
     },
     "departments": {
       "title": "Bo‘limlar",
@@ -543,6 +545,31 @@
       "deleteMessage": "«{name}» roli o‘chiriladi.",
       "deleteDetail": "Bu roldagi odamlar: {n}. Ular «{base}» asosiy roli huquqlari bilan kirishni saqlab qoladi.",
       "copyBases": "Tanlangan rollar huquqlarini olish"
+    },
+    "equipment": {
+      "eyebrow": "Jamoa",
+      "title": "Texnika",
+      "intro": "Kompyuterlar va ularning butlovchilari, monitorlar, planshetlar: kimda nima bor va omborda nima bo‘sh. Ish stansiyasi qatori uning butlovchilariga ochiladi.",
+      "create": "Texnika qo‘shish",
+      "entity": "texnika",
+      "allKinds": "Barcha turlar",
+      "freeOnly": "Faqat bo‘sh",
+      "searchPlaceholder": "Nomi, raqami, xarakteristikasi, xodim",
+      "emptyTitle": "Hozircha texnika yo‘q",
+      "emptyBody": "Ish stansiyasini qo‘shing, so‘ng uning butlovchilarini — qaysi stansiyaga kirishini ko‘rsatib.",
+      "toggleParts": "Butlovchilar: {name}",
+      "partOf": "{name} tarkibida",
+      "partsCount": "{n} ta butlovchi",
+      "inStore": "Omborda",
+      "columns": {
+        "name": "Texnika",
+        "kind": "Turi",
+        "holder": "Kimda",
+        "inventory": "Raqami",
+        "status": "Holati"
+      },
+      "mine": "Mening texnikam",
+      "mineHint": "Biror narsa buzilgan yoki sizniki emas bo‘lsa — administratorga ayting."
     }
   }
 }

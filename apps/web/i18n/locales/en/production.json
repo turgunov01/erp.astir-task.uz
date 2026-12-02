@@ -254,7 +254,20 @@
         "version": "Version",
         "weeklyHours": "Hours per week",
         "newPassword": "New password",
-        "file": "File"
+        "file": "File",
+        "phone2": "Second phone",
+        "level": "Level",
+        "probationEndsAt": "Trial period ends",
+        "skills": "Skills",
+        "address": "Address",
+        "equipmentKind": "Kind",
+        "inventoryNumber": "Inventory number",
+        "serialNumber": "Serial number",
+        "holder": "Held by",
+        "insideOf": "Part of",
+        "specs": "Specs",
+        "purchasedAt": "Purchased",
+        "cost": "Cost"
       },
       "hints": {
         "budgetProject": "A project has one budget: saving over an existing one updates it.",
@@ -276,7 +289,11 @@
         "newPassword": "Leave blank to keep it. Tell the employee the password — they replace it with their own at sign-in",
         "employeeRole": "The role name becomes the employee’s position; the permissions come from the role’s settings. When editing, leaving it empty keeps the current role",
         "noRolesYet": "No roles yet — create them first:",
-        "documentFile": "The file that becomes the document. Without a name the document takes the file name."
+        "documentFile": "The file that becomes the document. Without a name the document takes the file name.",
+        "probationEndsAt": "Until this date the list marks the person as on trial.",
+        "skills": "Comma-separated: 3D modeler, VFX, render.",
+        "equipmentHolder": "Blank means it is in the store. Parts go along with their workstation.",
+        "equipmentParent": "For parts: which workstation it sits in."
       },
       "invoice": {
         "createTitle": "New invoice",
@@ -306,7 +323,13 @@
         "studioNoProject": "Studio — no project",
         "transactionRef": "Payment order, transaction ID",
         "yearMonth": "YYYY-MM",
-        "chooseRole": "Choose a role"
+        "chooseRole": "Choose a role",
+        "level": "Junior, Middle, Senior…",
+        "skills": "3D modeler, VFX",
+        "equipmentName": "For example: Abdulatif's PC, Dell U2723QE",
+        "inStore": "In store",
+        "standalone": "Standalone",
+        "specs": "Ryzen 9 7950X, 64 GB, RTX 4090, 2 TB SSD"
       },
       "render": {
         "createTitle": "New render job",
@@ -330,6 +353,10 @@
       },
       "links": {
         "rolesSettings": "Settings → Roles and access"
+      },
+      "equipment": {
+        "createTitle": "New equipment",
+        "editTitle": "Equipment"
       }
     },
     "myTasks": {

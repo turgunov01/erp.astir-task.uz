@@ -126,7 +126,12 @@ async function listedPermissions(subject: PermissionSubject): Promise<readonly P
  * studio's own roles, would otherwise leave some employees without the page.
  * Only client accounts have neither.
  */
-const STAFF_BASELINE: readonly Permission[] = [PERMISSION.ATTENDANCE_SELF, PERMISSION.PAYROLL_VIEW_OWN]
+const STAFF_BASELINE: readonly Permission[] = [
+  PERMISSION.ATTENDANCE_SELF,
+  PERMISSION.PAYROLL_VIEW_OWN,
+  // The studio chat is how staff reach each other; no role is cut off from it.
+  PERMISSION.CHAT_USE
+]
 
 function withShift(role: Role, permissions: readonly Permission[]): readonly Permission[] {
   if (role === ROLE.CLIENT) return permissions

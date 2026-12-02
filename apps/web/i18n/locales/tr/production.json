@@ -254,7 +254,20 @@
         "version": "Sürüm",
         "weeklyHours": "Haftalık saat",
         "newPassword": "Yeni şifre",
-        "file": "Dosya"
+        "file": "Dosya",
+        "phone2": "İkinci telefon",
+        "level": "Seviye",
+        "probationEndsAt": "Deneme süresi bitişi",
+        "skills": "Uzmanlıklar",
+        "address": "Adres",
+        "equipmentKind": "Tür",
+        "inventoryNumber": "Envanter numarası",
+        "serialNumber": "Seri numarası",
+        "holder": "Kimde",
+        "insideOf": "Parçası olduğu",
+        "specs": "Özellikler",
+        "purchasedAt": "Satın alındı",
+        "cost": "Maliyet"
       },
       "hints": {
         "budgetProject": "Bir projenin tek bütçesi vardır: mevcut bütçenin üzerine kaydetmek onu günceller.",
@@ -276,7 +289,11 @@
         "newPassword": "Değiştirmemek için boş bırakın. Şifreyi çalışana iletin — girişte kendi şifresiyle değiştirecek",
         "employeeRole": "Rolün adı çalışanın pozisyonu olur, yetkiler rolün ayarlarından gelir. Düzenlerken boş bırakılırsa mevcut rol korunur",
         "noRolesYet": "Henüz rol yok — önce rolleri oluşturun:",
-        "documentFile": "Belgeye dönüşecek dosya. Ad verilmezse belge dosya adını alır."
+        "documentFile": "Belgeye dönüşecek dosya. Ad verilmezse belge dosya adını alır.",
+        "probationEndsAt": "Bu tarihe kadar listede kişi deneme süresinde olarak işaretlenir.",
+        "skills": "Virgülle: 3D modelci, VFX, render.",
+        "equipmentHolder": "Boş bırakılırsa ekipman depodadır. Parçalar iş istasyonlarıyla birlikte gider.",
+        "equipmentParent": "Parçalar için: hangi iş istasyonunda takılı olduğu."
       },
       "invoice": {
         "createTitle": "Yeni fatura",
@@ -306,7 +323,13 @@
         "studioNoProject": "Stüdyo — projesiz",
         "transactionRef": "Ödeme emri, işlem kimliği",
         "yearMonth": "YYYY-AA",
-        "chooseRole": "Bir rol seçin"
+        "chooseRole": "Bir rol seçin",
+        "level": "Junior, Middle, Senior…",
+        "skills": "3D modelci, VFX",
+        "equipmentName": "Örneğin: Abdulatif'in PC'si, Dell U2723QE",
+        "inStore": "Depoda",
+        "standalone": "Bağımsız",
+        "specs": "Ryzen 9 7950X, 64 GB, RTX 4090, 2 TB SSD"
       },
       "render": {
         "createTitle": "Yeni render işi",
@@ -330,6 +353,10 @@
       },
       "links": {
         "rolesSettings": "Ayarlar → Roller ve erişim"
+      },
+      "equipment": {
+        "createTitle": "Yeni ekipman",
+        "editTitle": "Ekipman"
       }
     },
     "myTasks": {

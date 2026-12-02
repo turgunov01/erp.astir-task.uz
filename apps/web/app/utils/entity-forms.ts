@@ -4,6 +4,8 @@ import {
   DOCUMENT_TYPE_LABEL,
   EMPLOYEE_STATUS_LABEL,
   EMPLOYMENT_TYPE_LABEL,
+  EQUIPMENT_KIND_LABEL,
+  EQUIPMENT_STATUS_LABEL,
   EXPENSE_CATEGORY_LABEL,
   PAYMENT_METHOD_LABEL,
   PAYMENT_STATUS_LABEL,
@@ -318,7 +320,47 @@ const EMPLOYEE_FORM = form('/api/employees', 'employee', [
   { key: 'hourlyRate', label: 'hourlyRate', type: 'number' },
   { key: 'weeklyCapacityHours', label: 'weeklyHours', type: 'number', notNull: true },
   { key: 'status', label: 'status', type: 'select', options: EMPLOYEE_STATUS_LABEL, notNull: true },
+  // What the old system kept on every person.
+  { key: 'phone', path: 'user.phone', label: 'phone', type: 'text', example: '+998 90 000 00 00' },
+  { key: 'phone2', label: 'phone2', type: 'text' },
+  { key: 'level', label: 'level', type: 'text', placeholder: 'level' },
+  { key: 'probationEndsAt', label: 'probationEndsAt', type: 'date', hint: 'probationEndsAt' },
+  { key: 'skills', label: 'skills', type: 'text', placeholder: 'skills', hint: 'skills', wide: true },
+  { key: 'address', label: 'address', type: 'text', wide: true },
   files('employeeId')
+])
+
+/*
+ * Studio equipment («Texnikalar»). A part goes inside a workstation and is
+ * then held by whoever holds the workstation, so the holder is left blank.
+ */
+const EQUIPMENT_FORM = form('/api/equipment', 'equipment', [
+  { key: 'name', label: 'name', type: 'text', required: true, placeholder: 'equipmentName' },
+  { key: 'kind', label: 'equipmentKind', type: 'select', options: EQUIPMENT_KIND_LABEL, notNull: true },
+  { key: 'inventoryNumber', label: 'inventoryNumber', type: 'text' },
+  { key: 'serialNumber', label: 'serialNumber', type: 'text' },
+  {
+    key: 'employeeId',
+    label: 'holder',
+    type: 'select',
+    source: { url: '/api/employees', labelKeys: ['user.firstName', 'user.lastName'] },
+    placeholder: 'inStore',
+    hint: 'equipmentHolder'
+  },
+  {
+    key: 'parentId',
+    label: 'insideOf',
+    type: 'select',
+    source: { url: '/api/equipment', labelKeys: ['name', 'inventoryNumber'], query: { topLevel: 'true', kind: 'WORKSTATION' } },
+    placeholder: 'standalone',
+    hint: 'equipmentParent'
+  },
+  { key: 'specs', label: 'specs', type: 'textarea', placeholder: 'specs', wide: true },
+  { key: 'status', label: 'status', type: 'select', options: EQUIPMENT_STATUS_LABEL, notNull: true },
+  { key: 'purchasedAt', label: 'purchasedAt', type: 'date' },
+  { key: 'cost', label: 'cost', type: 'number' },
+  { key: 'currency', label: 'currency', type: 'text', placeholder: 'studioCurrency' },
+  { key: 'notes', label: 'notes', type: 'textarea', wide: true }
 ])
 
 /*
@@ -461,5 +503,6 @@ export {
   PAYROLL_FORM,
   PAYMENT_FORM,
   INVOICE_FORM,
-  BUDGET_FORM
+  BUDGET_FORM,
+  EQUIPMENT_FORM
 }
