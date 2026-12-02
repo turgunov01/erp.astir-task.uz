@@ -323,6 +323,7 @@
       },
       "online": "onlayn",
       "correctedTitle": "Qo‘lda tuzatilgan: {comment}",
+      "activityTitle": "Tizimdagi oxirgi faollik; bu ketish vaqti emas",
       "unmarkedTitle": "«Smenani boshlash» tugmasi bosilmagan — birinchi faollik vaqti",
       "unmarkedNote": "belgisiz",
       "byButton": "«Smenani boshlash» tugmasi orqali",
@@ -355,12 +356,14 @@
       "observed": "Tizim ko‘rgan: birinchi kirish {first}, oxirgi faollik {last}.",
       "previous": "Oldingi tuzatish: «{comment}»",
       "emptyHint": "Kelish bo‘sh bo‘lsa — xodim shu kuni ishda bo‘lmagan.",
+      "activityHint": "Tuzatilgan ketish vaqti «Ketdi» ustunida ko‘rsatiladi. Oxirgi faollik tizim qayd etgan asl vaqt bo‘lib qoladi va o‘zgarmaydi.",
       "reason": "Tuzatish sababi",
       "reasonPlaceholder": "Masalan: kirishni unutdi, 9:00 dan suratga olishda edi",
       "reset": "Avtomatikka qaytarish"
     },
     "period": {
       "loadFailed": "Davrni yuklab bo‘lmadi",
+      "correctionHint": "Oldingi kunlarni kiritish uchun xodim qatorini oching va kerakli sana yonidagi qalamni bosing. Xodim tizimga qo‘shilishidan oldingi kunlarni ham shu tarzda kiritish mumkin.",
       "presets": {
         "thisWeek": "Shu hafta",
         "lastWeek": "O‘tgan hafta",

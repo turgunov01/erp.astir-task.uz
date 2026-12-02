@@ -127,6 +127,9 @@ const inputClass = 'mt-1.5 h-9 w-full rounded-md border bg-background px-2.5 tex
         <p class="-mt-2 text-xs text-muted-foreground">
           {{ t('team.correct.emptyHint') }}
         </p>
+        <p class="-mt-2 text-xs text-muted-foreground">
+          {{ t('team.correct.activityHint') }}
+        </p>
 
         <label class="block">
           <span class="text-sm font-medium">{{ t('team.correct.reason') }}</span>

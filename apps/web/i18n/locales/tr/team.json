@@ -323,6 +323,7 @@
       },
       "online": "çevrimiçi",
       "correctedTitle": "Elle düzeltildi: {comment}",
+      "activityTitle": "Sistemdeki son etkinlik; bu çıkış saati değildir",
       "unmarkedTitle": "«Vardiyayı başlat» düğmesine basmadı — ilk etkinlik zamanı",
       "unmarkedNote": "girişsiz",
       "byButton": "«Vardiyayı başlat» düğmesiyle",
@@ -355,12 +356,14 @@
       "observed": "Sistemin gördüğü: ilk giriş {first}, son etkinlik {last}.",
       "previous": "Önceki düzeltme: «{comment}»",
       "emptyHint": "Geliş boşsa çalışan o gün işte değildi.",
+      "activityHint": "Düzeltilen çıkış “Çıktı” alanında gösterilir. Son etkinlik, sistemin gözlemlediği özgün saat olarak kalır ve değişmez.",
       "reason": "Düzeltme nedeni",
       "reasonPlaceholder": "Örneğin: giriş yapmayı unuttu, 9:00’dan itibaren çekimdeydi",
       "reset": "Otomatiğe döndür"
     },
     "period": {
       "loadFailed": "Dönem yüklenemedi",
+      "correctionHint": "Geçmiş günleri girmek için çalışanı genişletin ve tarihin yanındaki kaleme tıklayın. Çalışanın sisteme eklenmesinden önceki günler de bu şekilde girilebilir.",
       "presets": {
         "thisWeek": "Bu hafta",
         "lastWeek": "Geçen hafta",

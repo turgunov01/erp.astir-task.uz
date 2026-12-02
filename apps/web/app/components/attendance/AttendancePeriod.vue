@@ -200,6 +200,10 @@ const payrollLink = computed(() => ({
       </button>
     </div>
 
+    <p class="mb-4 text-sm text-muted-foreground">
+      {{ t('team.period.correctionHint') }}
+    </p>
+
     <p
       v-if="fineError"
       role="alert"

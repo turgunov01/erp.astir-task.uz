@@ -323,6 +323,7 @@
       },
       "online": "online",
       "correctedTitle": "Corrected by hand: {comment}",
+      "activityTitle": "Last activity in the system; this is not the departure time",
       "unmarkedTitle": "Did not press “Start shift” — time of first activity",
       "unmarkedNote": "no check-in",
       "byButton": "with the “Start shift” button",
@@ -355,12 +356,14 @@
       "observed": "The system saw: first sign-in {first}, last activity {last}.",
       "previous": "Previous correction: “{comment}”",
       "emptyHint": "An empty arrival means the employee was not at work that day.",
+      "activityHint": "The corrected departure is shown under “Left”. Last activity remains the original system-observed time and does not change.",
       "reason": "Reason for the correction",
       "reasonPlaceholder": "E.g. forgot to sign in, was on a shoot from 9:00",
       "reset": "Restore automatic"
     },
     "period": {
       "loadFailed": "Could not load the period",
+      "correctionHint": "To enter past days, expand an employee and click the pencil beside the date. This also works for days before the employee was added to the system.",
       "presets": {
         "thisWeek": "This week",
         "lastWeek": "Last week",

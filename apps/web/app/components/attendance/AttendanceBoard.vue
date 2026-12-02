@@ -366,7 +366,9 @@ function feedLink(row: BoardRow) {
             </div>
             <div>
               <dt class="text-[11px] text-muted-foreground lg:hidden">{{ t('team.board.columns.activity') }}</dt>
-              <dd class="tabular-nums">{{ studioClock(row.lastSeenAt, tz) }}</dd>
+              <dd class="tabular-nums" :title="t('team.board.activityTitle')">
+                {{ studioClock(row.lastSeenAt, tz) }}
+              </dd>
             </div>
             <div>
               <dt class="text-[11px] text-muted-foreground lg:hidden">{{ t('team.board.columns.worked') }}</dt>
