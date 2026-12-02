@@ -30,5 +30,8 @@ export default {
       review: 'Onay',
       delivery: 'Teslim'
     }
+  },
+  fileKinds: {
+    nameTaken: 'Bu adda bir dosya türü zaten var'
   }
 } satisfies Messages<typeof ru>

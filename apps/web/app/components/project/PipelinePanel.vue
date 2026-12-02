@@ -15,6 +15,7 @@ interface Stage {
   assignee: { id: string, firstName: string, lastName: string } | null
   department: { id: string, name: string } | null
   _count: { tasks: number, shotStages: number }
+  expectedFileKindIds: string[]
 }
 
 const props = defineProps<{ projectId: string }>()
@@ -156,6 +157,8 @@ async function patchStage(stage: Stage, payload: Record<string, unknown>) {
   </section>
 
   <!-- Prices are for whoever assigns or plans work, not for everyone on the project. -->
-  <StageRates v-if="canSeeRates" :project-id="props.projectId" :stages="stages" />
+  <ProjectStageRates v-if="canSeeRates" :project-id="props.projectId" :stages="stages" />
+
+  <ProjectStageFileKinds :stages="stages" @changed="refresh()" />
   </div>
 </template>

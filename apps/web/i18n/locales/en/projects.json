@@ -107,7 +107,8 @@
         "shots": "Shots",
         "tasks": "Tasks",
         "team": "Team",
-        "files": "Files"
+        "files": "Files",
+        "tree": "File tree"
       }
     },
     "documents": {
@@ -480,6 +481,32 @@
       "grade": "Grade {grade}",
       "inputAria": "Price: {stage}, grade {grade}",
       "currency": "Amounts in {currency}."
+    },
+    "fileKinds": {
+      "intro": "The studio's kinds of working file — Maya, Blender, Nuke, Photoshop — and their extensions. Project stages can expect certain kinds, and the file tree marks tasks that do not have them yet. Files with a listed extension are accepted for upload even when the browser does not know their type.",
+      "color": "Color",
+      "name": "Name",
+      "extensions": "Extensions",
+      "namePlaceholder": "For example: Cinema 4D",
+      "add": "Add",
+      "stageTitle": "What each stage hands in",
+      "stageIntro": "Mark the file kinds a task on the stage must upload. The file tree flags tasks that lack them."
+    },
+    "fileTree": {
+      "title": "File tree",
+      "intro": "Every project file by episode, scene, shot and task — versions sent for review and attached files alike.",
+      "expand": "Expand all",
+      "collapse": "Collapse",
+      "search": "File name",
+      "missingOnly": "Missing files ({n})",
+      "allKinds": "All",
+      "otherKind": "Other",
+      "episode": "Episode {n}",
+      "scene": "Scene {n}",
+      "missing": "missing: {kinds}",
+      "version": "version",
+      "download": "Download {name}",
+      "empty": "No files found."
     }
   }
 }

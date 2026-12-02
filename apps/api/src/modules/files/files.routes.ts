@@ -10,7 +10,8 @@ import { sendItem, sendList, sendNoContent, buildMeta, toSkipTake } from '../../
 import { badRequest, notFound } from '../../lib/errors'
 import { prisma } from '../../lib/prisma'
 import { recordActivity } from '../../lib/activity'
-import { bufferStream, isAllowedMimeType, MAX_SINGLE_REQUEST_BYTES, storage } from '../../lib/storage'
+import { bufferStream, MAX_SINGLE_REQUEST_BYTES, storage } from '../../lib/storage'
+import { isAllowedUpload } from '../../lib/file-kinds'
 import { mountArchiveRoutes } from '../../lib/archive-routes'
 import { createDocument, DOCUMENT_TYPES, OWNER_KEYS, type OwnerKey } from './files.service'
 import { t } from '../../i18n'
@@ -120,7 +121,7 @@ filesRouter.post(
     try {
       const file = req.file
       if (!file) throw badRequest(t('projects.files.notReceived'))
-      if (!isAllowedMimeType(file.mimetype)) {
+      if (!(await isAllowedUpload(file.mimetype, file.originalname))) {
         throw badRequest(t('projects.files.typeNotAllowed', { type: file.mimetype }))
       }
 

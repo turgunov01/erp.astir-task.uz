@@ -7,7 +7,8 @@ import { authenticate, requirePermission } from '../../middleware/auth'
 import { validate, validatedQuery } from '../../middleware/validate'
 import { sendItem, sendList, sendNoContent } from '../../lib/http'
 import { badRequest } from '../../lib/errors'
-import { isAllowedMimeType, MAX_SINGLE_REQUEST_BYTES } from '../../lib/storage'
+import { MAX_SINGLE_REQUEST_BYTES } from '../../lib/storage'
+import { isAllowedUpload } from '../../lib/file-kinds'
 import { t } from '../../i18n'
 import * as chat from './chat.service'
 
@@ -244,7 +245,7 @@ chatRouter.post(
   async (req, res, next) => {
     try {
       const file = req.file
-      if (file && !isAllowedMimeType(file.mimetype)) {
+      if (file && !(await isAllowedUpload(file.mimetype, file.originalname))) {
         throw badRequest(t('projects.files.typeNotAllowed', { type: file.mimetype }))
       }
       const message = await chat.sendMessage(

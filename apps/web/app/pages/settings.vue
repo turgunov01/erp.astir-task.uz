@@ -35,6 +35,7 @@ const TABS: SettingsTab[] = [
   { key: 'schedule' },
   { key: 'mail' },
   { key: 'templates' },
+  { key: 'fileKinds', permission: PERMISSION.PRODUCTION_VIEW },
   { key: 'users', permission: PERMISSION.USER_MANAGE },
   { key: 'roles', permission: PERMISSION.PERMISSION_MANAGE },
   { key: 'departments', permission: PERMISSION.TEAM_MANAGE }
@@ -430,6 +431,9 @@ function changeRole(row: Account, value: string) {
 
     <!-- --------------------------------------------------------- schedule -->
     <WorkSchedule v-else-if="tab === 'schedule'" :can-manage="canManage" />
+
+    <!-- ------------------------------------------------------- file kinds -->
+    <SettingsFileKinds v-else-if="tab === 'fileKinds'" />
 
     <!-- ------------------------------------------------------------- mail -->
     <section v-else-if="tab === 'mail'" class="space-y-4">

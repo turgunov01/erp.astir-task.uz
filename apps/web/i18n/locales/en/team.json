@@ -57,7 +57,8 @@
         "templates": "Pipeline templates",
         "users": "Users",
         "roles": "Roles and access",
-        "departments": "Departments"
+        "departments": "Departments",
+        "fileKinds": "File kinds"
       },
       "studio": {
         "name": "Studio name",

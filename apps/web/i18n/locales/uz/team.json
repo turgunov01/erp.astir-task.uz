@@ -57,7 +57,8 @@
         "templates": "Pipeline shablonlari",
         "users": "Foydalanuvchilar",
         "roles": "Rollar va ruxsatlar",
-        "departments": "Departamentlar"
+        "departments": "Departamentlar",
+        "fileKinds": "Fayl turlari"
       },
       "studio": {
         "name": "Studiya nomi",

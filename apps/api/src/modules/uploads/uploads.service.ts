@@ -11,7 +11,8 @@ import {
 import type { CreateUploadSessionInput } from '@astir/validation'
 import { badRequest, forbidden, notFound } from '../../lib/errors'
 import { hasPermission } from '../../lib/rbac'
-import { isAllowedMimeType, MAX_UPLOAD_BYTES } from '../../lib/storage'
+import { MAX_UPLOAD_BYTES } from '../../lib/storage'
+import { isAllowedUpload } from '../../lib/file-kinds'
 import { createDocument, resolveDocumentTarget, type DocumentFields } from '../files/files.service'
 import * as versions from '../versions/versions.service'
 import type { CreateVersionInput } from '../versions/versions.service'
@@ -81,7 +82,7 @@ export async function open(input: CreateUploadSessionInput, user: AuthUser) {
   await assertKindPermission(user, input.kind)
 
   if (input.size > MAX_UPLOAD_BYTES) throw badRequest(t('common.validation.fileOver1Gb'))
-  if (!isAllowedMimeType(input.mimeType)) {
+  if (!(await isAllowedUpload(input.mimeType, input.fileName))) {
     throw badRequest(t('production.uploads.typeUnsupported', { type: input.mimeType }))
   }
   await assertTarget(input)

@@ -56,7 +56,8 @@ const TABS = [
   { key: 'shots', icon: 'lucide:camera' },
   { key: 'tasks', icon: 'lucide:list-checks' },
   { key: 'team', icon: 'lucide:users' },
-  { key: 'files', icon: 'lucide:folder' }
+  { key: 'files', icon: 'lucide:folder' },
+  { key: 'tree', icon: 'lucide:folder-tree' }
 ] as const
 
 const activeTab = computed(() => {
@@ -176,7 +177,7 @@ function onPanelChanged() {
 
       <nav ref="tabStrip" class="scrollbar-none -mx-6 mt-8 flex gap-1 overflow-x-auto border-b px-6 sm:mx-0 sm:px-0" :aria-label="t('projects.detail.sections')">
         <button
-          v-for="tab in TABS"
+          v-for="tab in TABS.filter(entry => entry.key !== 'tree' || auth.can(PERMISSION.PRODUCTION_VIEW))"
           :key="tab.key"
           type="button"
           class="-mb-px inline-flex shrink-0 items-center gap-2 whitespace-nowrap border-b-2 px-3.5 py-2.5 text-sm"
@@ -271,6 +272,8 @@ function onPanelChanged() {
         <ProjectTeamPanel v-else-if="activeTab === 'team'" :project-id="project.id" />
 
         <ProjectFilesPanel v-else-if="activeTab === 'files'" :project-id="project.id" />
+
+    <ProjectFileTree v-else-if="activeTab === 'tree'" :project-id="project.id" />
       </div>
     </template>
   </div>

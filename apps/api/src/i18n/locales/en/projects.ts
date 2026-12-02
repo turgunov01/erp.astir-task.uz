@@ -30,5 +30,8 @@ export default {
       review: 'Review',
       delivery: 'Delivery'
     }
+  },
+  fileKinds: {
+    nameTaken: 'A file kind with this name already exists'
   }
 } satisfies Messages<typeof ru>

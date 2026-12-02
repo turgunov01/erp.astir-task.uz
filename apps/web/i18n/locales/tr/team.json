@@ -57,7 +57,8 @@
         "templates": "Süreç şablonları",
         "users": "Kullanıcılar",
         "roles": "Roller ve erişim",
-        "departments": "Departmanlar"
+        "departments": "Departmanlar",
+        "fileKinds": "Dosya türleri"
       },
       "studio": {
         "name": "Stüdyo adı",

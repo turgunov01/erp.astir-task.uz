@@ -815,6 +815,11 @@ model ProjectStage {
   shotStages ShotStage[]
   rates      StageRate[]
 
+  /// File types a task on this stage must deliver («Sistema» in the old
+  /// system): a modelling stage hands in a Maya and a Blender file. The file
+  /// tree marks tasks still missing one.
+  expectedFileKindIds String[] @default([]) @db.Uuid
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -859,6 +864,24 @@ model TaskExtension {
   @@index([taskId])
   @@index([period])
   @@map("task_extensions")
+}
+
+/// A kind of production file («Fayl turi»): «Maya file», «Nuke project»,
+/// «Photoshop» — recognised by extension. Studio-wide; stages say which
+/// kinds they expect, and the file tree sorts and checks files by them.
+model FileKind {
+  id         String   @id @default(uuid()) @db.Uuid
+  name       String   @unique
+  /// Lower-case, without the dot: ["ma", "mb"].
+  extensions String[]
+  /// #rrggbb for the badge, or null for neutral.
+  color      String?  @db.VarChar(7)
+  order      Int      @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("file_kinds")
 }
 
 /// Rate card («Proekt darajalari»): what a task of one grade pays on a stage.

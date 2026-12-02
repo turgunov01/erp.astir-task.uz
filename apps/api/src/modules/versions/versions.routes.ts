@@ -12,7 +12,8 @@ import { authenticate, requirePermission } from '../../middleware/auth'
 import { validate, validatedQuery } from '../../middleware/validate'
 import { sendItem, sendList, sendNoContent } from '../../lib/http'
 import { badRequest } from '../../lib/errors'
-import { bufferStream, isAllowedMimeType, MAX_SINGLE_REQUEST_BYTES } from '../../lib/storage'
+import { bufferStream, MAX_SINGLE_REQUEST_BYTES } from '../../lib/storage'
+import { isAllowedUpload } from '../../lib/file-kinds'
 import * as service from './versions.service'
 import { t } from '../../i18n'
 
@@ -82,7 +83,7 @@ versionsRouter.post(
   async (req, res, next) => {
     try {
       if (!req.body.projectId) throw badRequest(t('production.versions.projectIdRequired'))
-      if (req.file && !isAllowedMimeType(req.file.mimetype)) {
+      if (req.file && !(await isAllowedUpload(req.file.mimetype, req.file.originalname))) {
         throw badRequest(t('production.versions.fileTypeNotAllowed', { type: req.file.mimetype }))
       }
 

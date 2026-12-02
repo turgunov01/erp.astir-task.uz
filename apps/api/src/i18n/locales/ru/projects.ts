@@ -30,5 +30,8 @@ export default {
       review: 'Согласование',
       delivery: 'Поставка'
     }
+  },
+  fileKinds: {
+    nameTaken: 'Тип файлов с таким названием уже есть'
   }
 }

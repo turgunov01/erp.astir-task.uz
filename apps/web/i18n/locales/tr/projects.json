@@ -107,7 +107,8 @@
         "shots": "Çekimler",
         "tasks": "Görevler",
         "team": "Ekip",
-        "files": "Dosyalar"
+        "files": "Dosyalar",
+        "tree": "Dosya ağacı"
       }
     },
     "documents": {
@@ -480,6 +481,32 @@
       "grade": "{grade} seviyesi",
       "inputAria": "Fiyat: {stage}, {grade} seviyesi",
       "currency": "Tutarlar {currency} cinsinden."
+    },
+    "fileKinds": {
+      "intro": "Stüdyonun çalışma dosyası türleri — Maya, Blender, Nuke, Photoshop — ve uzantıları. Proje aşamaları belirli türleri bekleyebilir; dosya ağacı bunları henüz içermeyen görevleri işaretler. Listelenen uzantılı dosyalar, tarayıcı türlerini bilmese bile yüklemeye kabul edilir.",
+      "color": "Renk",
+      "name": "Ad",
+      "extensions": "Uzantılar",
+      "namePlaceholder": "Örneğin: Cinema 4D",
+      "add": "Ekle",
+      "stageTitle": "Her aşamanın teslim ettiği",
+      "stageIntro": "Aşamadaki bir görevin yüklemesi gereken dosya türlerini işaretleyin. Dosya ağacı bunları içermeyen görevleri işaretler."
+    },
+    "fileTree": {
+      "title": "Dosya ağacı",
+      "intro": "Tüm proje dosyaları bölüm, sahne, çekim ve göreve göre — incelemeye gönderilen sürümler ve ekli dosyalar birlikte.",
+      "expand": "Tümünü aç",
+      "collapse": "Daralt",
+      "search": "Dosya adı",
+      "missingOnly": "Eksik dosyalar ({n})",
+      "allKinds": "Tümü",
+      "otherKind": "Diğer",
+      "episode": "Bölüm {n}",
+      "scene": "Sahne {n}",
+      "missing": "eksik: {kinds}",
+      "version": "sürüm",
+      "download": "{name} indir",
+      "empty": "Dosya bulunamadı."
     }
   }
 }

@@ -30,5 +30,8 @@ export default {
       review: 'Kelishuv',
       delivery: 'Topshirish'
     }
+  },
+  fileKinds: {
+    nameTaken: 'Bunday nomli fayl turi allaqachon bor'
   }
 } satisfies Messages<typeof ru>

@@ -107,7 +107,8 @@
         "shots": "Shotlar",
         "tasks": "Vazifalar",
         "team": "Jamoa",
-        "files": "Fayllar"
+        "files": "Fayllar",
+        "tree": "Fayllar daraxti"
       }
     },
     "documents": {
@@ -480,6 +481,32 @@
       "grade": "{grade} daraja",
       "inputAria": "Narx: {stage}, {grade} daraja",
       "currency": "Summalar {currency} da."
+    },
+    "fileKinds": {
+      "intro": "Studiyaning ishchi fayl turlari — Maya, Blender, Nuke, Photoshop — va ularning kengaytmalari. Proekt bosqichlari kerakli turlarni kutishi mumkin, fayllar daraxti esa ular hali yo‘q vazifalarni belgilaydi. Ro‘yxatdagi kengaytmali fayllar brauzer ularning turini bilmasa ham yuklashga qabul qilinadi.",
+      "color": "Rang",
+      "name": "Nomi",
+      "extensions": "Kengaytmalar",
+      "namePlaceholder": "Masalan: Cinema 4D",
+      "add": "Qo‘shish",
+      "stageTitle": "Bosqich nimani topshiradi",
+      "stageIntro": "Bosqich vazifasi yuklashi kerak bo‘lgan fayl turlarini belgilang. Fayllar daraxtida ularsiz vazifalar belgilanadi."
+    },
+    "fileTree": {
+      "title": "Fayllar daraxti",
+      "intro": "Proektning barcha fayllari epizodlar, sahnalar, shotlar va vazifalar bo‘yicha — tekshiruvga versiyalar ham, biriktirilgan fayllar ham.",
+      "expand": "Hammasini ochish",
+      "collapse": "Yig‘ish",
+      "search": "Fayl nomi",
+      "missingOnly": "Fayllar yetishmaydi ({n})",
+      "allKinds": "Barchasi",
+      "otherKind": "Boshqalar",
+      "episode": "{n}-epizod",
+      "scene": "{n}-sahna",
+      "missing": "yo‘q: {kinds}",
+      "version": "versiya",
+      "download": "{name} ni yuklab olish",
+      "empty": "Fayllar topilmadi."
     }
   }
 }
