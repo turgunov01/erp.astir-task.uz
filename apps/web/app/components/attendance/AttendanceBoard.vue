@@ -287,11 +287,12 @@ function feedLink(row: BoardRow) {
     </p>
 
     <div v-else class="overflow-hidden rounded-xl border bg-card">
-      <div class="hidden grid-cols-[minmax(0,2.2fr)_minmax(0,1.1fr)_repeat(5,minmax(0,0.9fr))_6.5rem] gap-3 border-b px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-muted-foreground lg:grid">
+      <div class="hidden grid-cols-[minmax(0,2.2fr)_minmax(0,1.1fr)_repeat(6,minmax(0,0.9fr))_6.5rem] gap-3 border-b px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-muted-foreground lg:grid">
         <span>{{ t('team.board.columns.employee') }}</span>
         <span>{{ t('team.board.columns.status') }}</span>
         <span>{{ t('team.board.columns.arrived') }}</span>
         <span>{{ t('team.board.columns.late') }}</span>
+        <span>{{ t('team.board.columns.left') }}</span>
         <span>{{ t('team.board.columns.activity') }}</span>
         <span>{{ t('team.board.columns.worked') }}</span>
         <span>{{ t('team.board.columns.actions') }}</span>
@@ -307,7 +308,7 @@ function feedLink(row: BoardRow) {
         <li
           v-for="row in group.rows"
           :key="row.employee.id"
-          class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 border-b px-4 py-3 last:border-0 lg:grid-cols-[minmax(0,2.2fr)_minmax(0,1.1fr)_repeat(5,minmax(0,0.9fr))_6.5rem]"
+          class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 border-b px-4 py-3 last:border-0 lg:grid-cols-[minmax(0,2.2fr)_minmax(0,1.1fr)_repeat(6,minmax(0,0.9fr))_6.5rem]"
         >
           <AttendancePersonCell :person="row.employee" :online="row.online" />
 
@@ -334,7 +335,7 @@ function feedLink(row: BoardRow) {
             />
           </span>
 
-          <dl class="col-span-2 grid grid-cols-3 gap-2 text-sm sm:grid-cols-5 lg:contents">
+          <dl class="col-span-2 grid grid-cols-3 gap-2 text-sm sm:grid-cols-6 lg:contents">
             <div>
               <dt class="text-[11px] text-muted-foreground lg:hidden">{{ t('team.board.columns.arrived') }}</dt>
               <dd v-if="row.status === 'UNMARKED'" class="text-muted-foreground" :title="t('team.board.unmarkedTitle')">
@@ -358,6 +359,10 @@ function feedLink(row: BoardRow) {
               <dd class="tabular-nums" :class="row.lateMinutes > 0 ? 'font-medium text-amber-700 dark:text-amber-300' : 'text-muted-foreground'">
                 {{ row.lateMinutes > 0 ? '+' + formatMinutes(row.lateMinutes) : '—' }}
               </dd>
+            </div>
+            <div>
+              <dt class="text-[11px] text-muted-foreground lg:hidden">{{ t('team.board.columns.left') }}</dt>
+              <dd class="tabular-nums">{{ studioClock(row.checkOutAt, tz) }}</dd>
             </div>
             <div>
               <dt class="text-[11px] text-muted-foreground lg:hidden">{{ t('team.board.columns.activity') }}</dt>

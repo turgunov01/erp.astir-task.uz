@@ -313,6 +313,7 @@
         "status": "Durum",
         "arrived": "Geliş",
         "late": "Gecikme",
+        "left": "Çıkış",
         "activity": "Etkinlik",
         "worked": "Çalışılan",
         "actions": "İşlem"

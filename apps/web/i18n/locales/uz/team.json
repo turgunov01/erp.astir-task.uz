@@ -313,6 +313,7 @@
         "status": "Holat",
         "arrived": "Keldi",
         "late": "Kechikish",
+        "left": "Ketdi",
         "activity": "Faollik",
         "worked": "Ishlangan",
         "actions": "Amallar"

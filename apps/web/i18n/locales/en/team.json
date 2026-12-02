@@ -313,6 +313,7 @@
         "status": "Status",
         "arrived": "Arrived",
         "late": "Late by",
+        "left": "Left",
         "activity": "Activity",
         "worked": "Worked",
         "actions": "Actions"
