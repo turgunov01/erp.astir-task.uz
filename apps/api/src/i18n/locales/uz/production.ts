@@ -76,5 +76,11 @@ export default {
     chunkTooBig: 'Fayl qismi e’lon qilingan hajmdan katta',
     chunkIncomplete: '{index}-qism to‘liq emas: {expected} baytdan {received} bayt olindi',
     completing: 'Yuklash allaqachon yakunlanmoqda'
+  },
+  extensions: {
+    noDeadline: 'Vazifaning muddati yo‘q — surish uchun hech narsa yo‘q',
+    finished: 'Vazifa allaqachon yopilgan yoki arxivda — muddat surilmaydi',
+    disabled: 'Studiyada qo‘shimcha kunlar o‘chirilgan',
+    overAllowance: 'Qo‘shimcha kunlar yetmaydi: shu oyda {limit} dan {remaining} ta qoldi'
   }
 } satisfies Messages<typeof ru>

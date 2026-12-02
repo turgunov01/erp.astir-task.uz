@@ -14,6 +14,7 @@ import { authenticate, requirePermission } from '../../middleware/auth'
 import { validate, validatedQuery } from '../../middleware/validate'
 import { sendItem, sendList, sendNoContent } from '../../lib/http'
 import * as service from './tasks.service'
+import * as extensions from './tasks.extensions'
 import { overdueSummary } from '../../lib/overdue'
 import { ownTaskAssignee, requireTaskAccess } from '../../lib/task-scope'
 import { hasPermission } from '../../lib/rbac'
@@ -70,6 +71,93 @@ tasksRouter.get(
       return sendList(res, tasks, {
         page: 1, limit: tasks.length, total: tasks.length, pages: 1
       })
+    } catch (err) {
+      next(err)
+    }
+  }
+)
+
+/* ---- extra days on deadlines («Bonus kun») ---- */
+
+const periodSchema = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/)
+
+/** The caller's own allowance this month: «Доп. дни 1 / 4». */
+tasksRouter.get(
+  '/extensions/allowance',
+  requirePermission(PERMISSION.TASK_VIEW_OWN),
+  async (req, res, next) => {
+    try {
+      return sendItem(res, await extensions.allowanceFor(req.user!.id))
+    } catch (err) {
+      next(err)
+    }
+  }
+)
+
+/** Everyone's month: how many of their days each person used. */
+tasksRouter.get(
+  '/extensions/board',
+  requirePermission(PERMISSION.TASK_ASSIGN),
+  validate(z.object({ period: periodSchema.optional() }), 'query'),
+  async (req, res, next) => {
+    try {
+      const { period } = validatedQuery<{ period?: string }>(req)
+      return sendItem(res, await extensions.monthBoard(period ?? await extensions.currentPeriod()))
+    } catch (err) {
+      next(err)
+    }
+  }
+)
+
+const extensionListSchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(100).default(25),
+  period: periodSchema.optional(),
+  userId: uuidSchema.optional()
+})
+
+/** The log; without task:view the caller sees only their own rows. */
+tasksRouter.get(
+  '/extensions',
+  requirePermission(PERMISSION.TASK_VIEW_OWN),
+  validate(extensionListSchema, 'query'),
+  async (req, res, next) => {
+    try {
+      const query = validatedQuery<z.infer<typeof extensionListSchema>>(req)
+      const own = await ownTaskAssignee(req.user!)
+      const where = {
+        ...(query.period ? { period: query.period } : {}),
+        ...(own ? { userId: own } : query.userId ? { userId: query.userId } : {})
+      }
+      const skip = (query.page - 1) * query.limit
+      const [items, total] = await extensions.listExtensions(where, skip, query.limit)
+      return sendList(res, items, {
+        page: query.page, limit: query.limit, total, pages: Math.ceil(total / query.limit)
+      })
+    } catch (err) {
+      next(err)
+    }
+  }
+)
+
+const extendSchema = z.object({
+  days: z.coerce.number().int().min(1).max(30),
+  shiftFollowing: z.boolean().default(false),
+  reason: z.string().trim().max(1000).optional().nullable()
+})
+
+/** Take extra working days on this task's deadline. */
+tasksRouter.post(
+  '/:id/extend',
+  requirePermission(PERMISSION.TASK_UPDATE),
+  validate(idParamSchema, 'params'),
+  requireTaskAccess,
+  validate(extendSchema),
+  async (req, res, next) => {
+    try {
+      const canAssign = await hasPermission(req.user!, PERMISSION.TASK_ASSIGN)
+      const result = await extensions.extend(req.params.id as string, req.body, { id: req.user!.id, canAssign })
+      return sendItem(res, { ...result, task: await service.getById(req.params.id as string) })
     } catch (err) {
       next(err)
     }

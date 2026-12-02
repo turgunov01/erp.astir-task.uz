@@ -800,6 +800,39 @@
         "review": "Kelishuvda"
       },
       "viewsLabel": "Tezkor tanlovlar"
+    },
+    "extensions": {
+      "title": "Qo‘shimcha kunlar",
+      "failed": "Muddatni surib bo‘lmadi",
+      "allowance": "shu oyda {limit} dan {used} tasi ishlatilgan",
+      "take": "Qo‘shimcha kun olish",
+      "grant": "Muddatni surish",
+      "off": "Studiyada qo‘shimcha kunlar o‘chirilgan.",
+      "spent": "Shu oyning qo‘shimcha kunlari tugadi — muddatni rahbar surishi mumkin.",
+      "days": "Qo‘shish",
+      "workingDays": "ish kuni",
+      "shiftFollowing": "Keyingi vazifalarni ham surish",
+      "shiftFollowingHint": "Shu ijrochining muddati keyinroq bo‘lgan yopilmagan vazifalari — shuncha kunga.",
+      "reasonPlaceholder": "Sabab (ixtiyoriy)",
+      "submit": "{n} kunga surish",
+      "granted": "rahbar qarori",
+      "shifted": "yana {n} ta vazifa surildi",
+      "pageTitle": "Qo‘shimcha kunlar",
+      "pageIntro": "Har bir xodim oyiga o‘z vazifalari muddatiga {limit} tagacha ish kunini o‘zi qo‘sha oladi. Bu yerda kim qancha va qaysi vazifalarga olgani ko‘rinadi.",
+      "log": "Muddat surishlari",
+      "empty": "Shu oyda muddatlar surilmagan",
+      "emptyBody": "Qo‘shimcha kunlar vazifa kartochkasida, tavsif ostida olinadi.",
+      "columns": {
+        "date": "Qachon",
+        "person": "Xodim",
+        "task": "Vazifa",
+        "days": "Kun",
+        "move": "Muddat",
+        "by": "Kim surdi",
+        "allowance": "{limit} dan ishlatilgan",
+        "remaining": "Qoldi",
+        "grantedDays": "Rahbar bergan"
+      }
     }
   }
 }

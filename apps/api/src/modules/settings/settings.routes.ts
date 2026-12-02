@@ -96,6 +96,8 @@ const updateSettingsSchema = z.object({
     .optional(),
   latePenaltyPerDay: z.coerce.number().min(0).max(1_000_000_000).optional(),
   latePenaltyPerMinute: z.coerce.number().min(0).max(1_000_000_000).optional(),
+  /** Extra working days a person may add to their own deadlines per month. */
+  extensionDaysPerMonth: z.coerce.number().int().min(0).max(31).optional(),
 
   smtpHost: optionalText(200),
   smtpPort: z.coerce.number().int().min(1).max(65535).optional().nullable(),

@@ -367,7 +367,8 @@
           "status_changed": "changed a task status",
           "archived": "archived a task",
           "unarchived": "restored a task from the archive",
-          "deleted": "deleted a task"
+          "deleted": "deleted a task",
+          "extended": "moved the task deadline"
         },
         "version": {
           "created": "uploaded a version",

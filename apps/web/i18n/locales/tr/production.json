@@ -800,6 +800,39 @@
         "review": "Onayda"
       },
       "viewsLabel": "Hızlı görünümler"
+    },
+    "extensions": {
+      "title": "Ek günler",
+      "failed": "Bitiş tarihi ertelenemedi",
+      "allowance": "bu ay {limit} günden {used} gün kullanıldı",
+      "take": "Ek gün al",
+      "grant": "Bitiş tarihini ertele",
+      "off": "Bu stüdyoda ek günler kapalı.",
+      "spent": "Bu ayın ek günleri bitti; bitiş tarihini bir yönetici erteleyebilir.",
+      "days": "Ekle",
+      "workingDays": "iş günü",
+      "shiftFollowing": "Sonraki görevleri de ertele",
+      "shiftFollowingHint": "Aynı kişinin daha geç bitiş tarihli açık görevleri aynı gün sayısı kadar ertelenir.",
+      "reasonPlaceholder": "Neden (isteğe bağlı)",
+      "submit": "{n} gün ertele",
+      "granted": "yönetici kararı",
+      "shifted": "{n} görev daha ertelendi",
+      "pageTitle": "Ek günler",
+      "pageIntro": "Herkes kendi görev bitiş tarihlerine ayda en fazla {limit} iş günü ekleyebilir. Burada kimin kaç gün ve hangi görevler için aldığı görünür.",
+      "log": "Bitiş tarihi ertelemeleri",
+      "empty": "Bu ay hiçbir bitiş tarihi ertelenmedi",
+      "emptyBody": "Ek günler görev kartında, açıklamanın altında alınır.",
+      "columns": {
+        "date": "Ne zaman",
+        "person": "Çalışan",
+        "task": "Görev",
+        "days": "Gün",
+        "move": "Bitiş tarihi",
+        "by": "Erteleyen",
+        "allowance": "{limit} günden kullanılan",
+        "remaining": "Kalan",
+        "grantedDays": "Yöneticinin verdiği"
+      }
     }
   }
 }

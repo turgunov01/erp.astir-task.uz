@@ -86,10 +86,24 @@ export function count(params: Partial<TaskListParams>) {
   return prisma.task.count({ where: buildWhere(params) })
 }
 
+/** The task card also shows how its deadline was moved («Доп. дни»). */
+const DETAIL_INCLUDE = {
+  ...INCLUDE,
+  extensions: {
+    select: {
+      id: true, days: true, oldDeadline: true, newDeadline: true, granted: true, reason: true, createdAt: true,
+      shiftedTaskIds: true,
+      createdBy: { select: { id: true, firstName: true, lastName: true } }
+    },
+    orderBy: { createdAt: 'desc' as const },
+    take: 10
+  }
+} satisfies Prisma.TaskInclude
+
 /** Single-task lookup ignores the archive filter: an archived task must
  *  still be openable so it can be restored. */
 export function findById(id: string) {
-  return prisma.task.findFirst({ where: { id, deletedAt: null }, include: INCLUDE })
+  return prisma.task.findFirst({ where: { id, deletedAt: null }, include: DETAIL_INCLUDE })
 }
 
 export function softDelete(id: string) {

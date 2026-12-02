@@ -20,6 +20,17 @@ interface TaskDetail {
   price: string | null
   priceCurrency: string | null
   payrollEntry: { status: string, period: string } | null
+  extensions?: Array<{
+    id: string
+    days: number
+    oldDeadline: string
+    newDeadline: string
+    granted: boolean
+    reason: string | null
+    createdAt: string
+    shiftedTaskIds: string[]
+    createdBy: { firstName: string, lastName: string } | null
+  }>
   projectId: string
   assigneeId: string | null
   stageId: string | null
@@ -561,6 +572,15 @@ function toDateInput(value: string | null) {
             class="mt-2 w-full rounded-md border border-transparent bg-transparent px-2 py-2 text-sm leading-relaxed outline-none hover:border-border focus:border-ring"
           />
         </section>
+
+        <TaskExtend
+          :task-id="task.id"
+          :assignee-id="task.assigneeId"
+          :deadline="task.deadline"
+          :closed="['DONE', 'APPROVED'].includes(task.status) || Boolean(task.archivedAt)"
+          :extensions="task.extensions ?? []"
+          @changed="refresh().then(() => emit('changed'))"
+        />
 
         <MediaAttachments
           v-if="task"

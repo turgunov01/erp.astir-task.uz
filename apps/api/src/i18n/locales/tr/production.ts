@@ -76,5 +76,11 @@ export default {
     chunkTooBig: 'Dosya parçası bildirilen boyuttan büyük',
     chunkIncomplete: '{index}. parça eksik: {expected} bayttan {received} bayt alındı',
     completing: 'Yükleme zaten tamamlanıyor'
+  },
+  extensions: {
+    noDeadline: 'Görevin bitiş tarihi yok, ertelenecek bir şey yok',
+    finished: 'Görev zaten kapalı veya arşivde; bitiş tarihi ertelenmez',
+    disabled: 'Bu stüdyoda ek günler kapalı',
+    overAllowance: 'Yeterli ek gün yok: bu ay {limit} günden {remaining} gün kaldı'
   }
 } satisfies Messages<typeof ru>

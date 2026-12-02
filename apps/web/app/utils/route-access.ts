@@ -22,6 +22,7 @@ const ROUTE_PERMISSIONS: ReadonlyArray<[string, Permission]> = [
   ['/team/workload', PERMISSION.WORKLOAD_VIEW],
   ['/team/attendance', PERMISSION.ATTENDANCE_VIEW],
   ['/team/equipment', PERMISSION.EQUIPMENT_VIEW],
+  ['/team/extensions', PERMISSION.TASK_ASSIGN],
   ['/timeline', PERMISSION.PRODUCTION_VIEW],
   ['/timesheets', PERMISSION.TIMESHEET_VIEW_OWN],
   ['/clients', PERMISSION.CLIENT_VIEW],

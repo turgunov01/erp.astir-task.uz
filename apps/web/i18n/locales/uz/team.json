@@ -489,7 +489,9 @@
       "penaltyPerDay": "Kechikilgan kun uchun jarima, {currency}",
       "penaltyPerMinute": "Kechikishning har daqiqasi uchun jarima, {currency}",
       "penaltyHint": "Stavkalar qo‘shiladi: 25 daqiqa kechikish {amount} {currency} turadi. Ikkalasi ham nol bo‘lsa — jarima hisoblanmaydi. Hisoblash «Davomat» sahifasida qo‘lda ishga tushiriladi va «Ish haqi» bo‘limida qoralamalar yaratadi.",
-      "save": "Jadvalni saqlash"
+      "save": "Jadvalni saqlash",
+      "extensionDays": "Oyiga muddatlar uchun qo‘shimcha kunlar",
+      "extensionDaysHint": "Xodim bir oyda o‘z vazifalari muddatiga o‘zi shuncha ish kunini qo‘sha oladi. 0 — o‘chirilgan."
     },
     "roles": {
       "ownerAll": "Egasi doim hamma narsani qila oladi",

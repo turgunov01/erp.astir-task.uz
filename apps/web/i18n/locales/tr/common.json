@@ -367,7 +367,8 @@
           "status_changed": "görev durumunu değiştirdi",
           "archived": "görevi arşivledi",
           "unarchived": "görevi arşivden geri aldı",
-          "deleted": "görevi sildi"
+          "deleted": "görevi sildi",
+          "extended": "görevin bitiş tarihini erteledi"
         },
         "version": {
           "created": "bir sürüm yükledi",

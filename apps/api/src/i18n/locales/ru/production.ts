@@ -82,5 +82,11 @@ export default {
     chunkTooBig: 'Часть файла больше заявленного размера',
     chunkIncomplete: 'Часть {index} неполная: получено {received} из {expected} байт',
     completing: 'Загрузка уже завершается'
+  },
+  extensions: {
+    noDeadline: 'У задачи нет срока — переносить нечего',
+    finished: 'Задача уже закрыта или в архиве — срок не переносится',
+    disabled: 'Дополнительные дни в студии выключены',
+    overAllowance: 'Не хватает дополнительных дней: осталось {remaining} из {limit} в этом месяце'
   }
 }

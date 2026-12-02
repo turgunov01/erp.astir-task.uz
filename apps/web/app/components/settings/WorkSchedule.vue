@@ -21,6 +21,7 @@ interface ScheduleSettings {
   /** Decimals arrive as strings. */
   latePenaltyPerDay: string | number
   latePenaltyPerMinute: string | number
+  extensionDaysPerMonth: number
 }
 
 /** ISO weekdays, Monday first; names come from common.weekdayShort. */
@@ -36,7 +37,8 @@ const form = reactive({
   lateGraceMinutes: 10,
   workWeekdays: [1, 2, 3, 4, 5] as number[],
   latePenaltyPerDay: 0,
-  latePenaltyPerMinute: 0
+  latePenaltyPerMinute: 0,
+  extensionDaysPerMonth: 4
 })
 
 watchEffect(() => {
@@ -50,6 +52,7 @@ watchEffect(() => {
   form.workWeekdays = [...loaded.workWeekdays]
   form.latePenaltyPerDay = Number(loaded.latePenaltyPerDay)
   form.latePenaltyPerMinute = Number(loaded.latePenaltyPerMinute)
+  form.extensionDaysPerMonth = loaded.extensionDaysPerMonth ?? 4
 })
 
 const currency = computed(() => data.value?.data.currency ?? '')
@@ -172,6 +175,14 @@ const inputClass = 'mt-1.5 h-9 w-full rounded-md border bg-background px-2.5 tex
       <p class="text-xs text-muted-foreground sm:col-span-2">
         {{ t('team.schedule.penaltyHint', { amount: example, currency }) }}
       </p>
+    </div>
+
+    <div class="grid gap-4 rounded-xl border bg-card p-5 sm:grid-cols-2">
+      <label class="block">
+        <span class="text-sm font-medium">{{ t('team.schedule.extensionDays') }}</span>
+        <input v-model.number="form.extensionDaysPerMonth" type="number" min="0" max="31" :disabled="!props.canManage" :class="inputClass">
+      </label>
+      <p class="self-end text-xs text-muted-foreground">{{ t('team.schedule.extensionDaysHint') }}</p>
     </div>
 
     <button

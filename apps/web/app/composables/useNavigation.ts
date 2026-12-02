@@ -51,6 +51,7 @@ export const NAVIGATION: NavItem[] = [
       { key: 'departments', to: '/team/departments', icon: 'lucide:building-2', permission: PERMISSION.TEAM_VIEW },
       { key: 'workload', to: '/team/workload', icon: 'lucide:gauge', permission: PERMISSION.WORKLOAD_VIEW },
       { key: 'equipment', to: '/team/equipment', icon: 'lucide:pc-case', permission: PERMISSION.EQUIPMENT_VIEW },
+      { key: 'extensions', to: '/team/extensions', icon: 'lucide:calendar-plus', permission: PERMISSION.TASK_ASSIGN },
       { key: 'timesheets', to: '/timesheets', icon: 'lucide:clock', permission: PERMISSION.TIMESHEET_VIEW_OWN },
       { key: 'timeline', to: '/timeline', icon: 'lucide:chart-gantt', permission: PERMISSION.PRODUCTION_VIEW }
     ]

@@ -38,7 +38,8 @@
       "documents": "Документы",
       "activity": "Лента событий",
       "settings": "Настройки",
-      "equipment": "Техника"
+      "equipment": "Техника",
+      "extensions": "Доп. дни"
     },
     "phoneTab": {
       "dashboard": "Панель",

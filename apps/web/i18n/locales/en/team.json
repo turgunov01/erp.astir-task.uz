@@ -489,7 +489,9 @@
       "penaltyPerDay": "Fine per late day, {currency}",
       "penaltyPerMinute": "Fine per minute late, {currency}",
       "penaltyHint": "The rates add up: being 25 minutes late costs {amount} {currency}. Both at zero means no fines. Fines are created by hand on the Attendance page and become drafts in Payroll.",
-      "save": "Save schedule"
+      "save": "Save schedule",
+      "extensionDays": "Extra deadline days per month",
+      "extensionDaysHint": "How many working days a person may add to their own task deadlines in a month. 0 turns it off."
     },
     "roles": {
       "ownerAll": "The owner can always do everything",

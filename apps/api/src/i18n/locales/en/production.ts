@@ -76,5 +76,11 @@ export default {
     chunkTooBig: 'A file chunk is larger than its declared size',
     chunkIncomplete: 'Chunk {index} is incomplete: received {received} of {expected} bytes',
     completing: 'The upload is already being completed'
+  },
+  extensions: {
+    noDeadline: 'The task has no deadline, so there is nothing to move',
+    finished: 'The task is already closed or archived; its deadline does not move',
+    disabled: 'Extra days are turned off in this studio',
+    overAllowance: 'Not enough extra days: {remaining} of {limit} left this month'
   }
 } satisfies Messages<typeof ru>

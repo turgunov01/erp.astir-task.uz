@@ -367,7 +367,8 @@
           "status_changed": "vazifa holatini o‘zgartirdi",
           "archived": "vazifani arxivladi",
           "unarchived": "vazifani arxivdan qaytardi",
-          "deleted": "vazifani o‘chirdi"
+          "deleted": "vazifani o‘chirdi",
+          "extended": "vazifa muddatini surdi"
         },
         "version": {
           "created": "versiya yukladi",

@@ -800,6 +800,39 @@
         "review": "In review"
       },
       "viewsLabel": "Quick views"
+    },
+    "extensions": {
+      "title": "Extra days",
+      "failed": "Could not move the deadline",
+      "allowance": "{used} of {limit} used this month",
+      "take": "Take extra days",
+      "grant": "Move the deadline",
+      "off": "Extra days are turned off in this studio.",
+      "spent": "This month's extra days are used up; a manager can still move the deadline.",
+      "days": "Add",
+      "workingDays": "working days",
+      "shiftFollowing": "Move my later tasks too",
+      "shiftFollowingHint": "The same person's open tasks due later move by the same number of days.",
+      "reasonPlaceholder": "Reason (optional)",
+      "submit": "Move by {n} day | Move by {n} days",
+      "granted": "manager's decision",
+      "shifted": "{n} more task moved | {n} more tasks moved",
+      "pageTitle": "Extra days",
+      "pageIntro": "Everyone may add up to {limit} working days a month to their own task deadlines. Here you see who took how many, and on which tasks.",
+      "log": "Deadline moves",
+      "empty": "No deadlines moved this month",
+      "emptyBody": "Extra days are taken on the task card, below the description.",
+      "columns": {
+        "date": "When",
+        "person": "Employee",
+        "task": "Task",
+        "days": "Days",
+        "move": "Deadline",
+        "by": "Moved by",
+        "allowance": "Used of {limit}",
+        "remaining": "Left",
+        "grantedDays": "Granted by managers"
+      }
     }
   }
 }

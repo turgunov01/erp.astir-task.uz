@@ -38,7 +38,8 @@
       "documents": "Documents",
       "activity": "Activity feed",
       "settings": "Settings",
-      "equipment": "Equipment"
+      "equipment": "Equipment",
+      "extensions": "Extra days"
     },
     "phoneTab": {
       "dashboard": "Dashboard",

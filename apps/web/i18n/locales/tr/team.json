@@ -489,7 +489,9 @@
       "penaltyPerDay": "Geç kalınan gün başına ceza, {currency}",
       "penaltyPerMinute": "Gecikmenin dakikası başına ceza, {currency}",
       "penaltyHint": "Oranlar toplanır: 25 dakika geç kalmak {amount} {currency} tutar. İkisi de sıfırsa ceza uygulanmaz. Cezalar «Devam» sayfasında elle başlatılır ve «Bordro» bölümünde taslak oluşturur.",
-      "save": "Programı kaydet"
+      "save": "Programı kaydet",
+      "extensionDays": "Aylık ek bitiş günü",
+      "extensionDaysHint": "Bir kişinin bir ayda kendi görev bitiş tarihlerine ekleyebileceği iş günü sayısı. 0 kapatır."
     },
     "roles": {
       "ownerAll": "Sahip her zaman her şeyi yapabilir",

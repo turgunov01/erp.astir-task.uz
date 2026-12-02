@@ -377,6 +377,9 @@ model User {
   deletedAt      DateTime?
   payrollPayouts PayrollPayout[]
 
+  taskExtensions        TaskExtension[] @relation("TaskExtensionFor")
+  taskExtensionsGranted TaskExtension[] @relation("TaskExtensionBy")
+
   @@index([role])
   @@index([customRoleId])
   @@index([clientId])
@@ -714,6 +717,42 @@ model ProjectStage {
   @@map("project_stages")
 }
 
+/// Extra days taken on a task («Bonus kun» / «Qo‘shimcha kun olish»): the
+/// deadline moved by working days, by the assignee from a monthly allowance
+/// or by a manager. Kept as history: who moved what, from when to when, and
+/// which of the person's later tasks moved along with it.
+model TaskExtension {
+  id     String @id @default(uuid()) @db.Uuid
+  taskId String @db.Uuid
+  task   Task   @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  /// Whose allowance it counts against: the task's assignee at the time.
+  userId String? @db.Uuid
+  user   User?   @relation("TaskExtensionFor", fields: [userId], references: [id], onDelete: SetNull)
+
+  /// Working days added.
+  days        Int
+  oldDeadline DateTime
+  newDeadline DateTime
+  /// Allowance month, YYYY-MM (studio time).
+  period      String   @db.VarChar(7)
+  /// Granted by a manager beyond the allowance; does not use it up.
+  granted     Boolean  @default(false)
+  reason      String?
+
+  /// The person's later open tasks moved along by the same span.
+  shiftedTaskIds String[] @db.Uuid
+
+  createdById String?  @db.Uuid
+  createdBy   User?    @relation("TaskExtensionBy", fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt   DateTime @default(now())
+
+  @@index([userId, period])
+  @@index([taskId])
+  @@index([period])
+  @@map("task_extensions")
+}
+
 /// Rate card («Proekt darajalari»): what a task of one grade pays on a stage.
 /// A task given a grade takes its price from here; the price stays editable.
 model StageRate {
@@ -949,6 +988,8 @@ model Task {
   priceCurrency String?  @db.VarChar(3)
   /// The payroll entry the accepted task wrote (piece-rate pay).
   payrollEntry  PayrollEntry?
+  /// Extra days taken on the deadline.
+  extensions    TaskExtension[]
 
   startDate DateTime?
   deadline  DateTime?
@@ -1825,6 +1866,9 @@ model StudioSettings {
   /// Both zero means fines are not calculated.
   latePenaltyPerDay    Decimal @default(0) @db.Decimal(14, 2)
   latePenaltyPerMinute Decimal @default(0) @db.Decimal(14, 2)
+  /// Extra working days («Bonus kun») an employee may add to their own task
+  /// deadlines in a month. Zero turns the feature off for staff.
+  extensionDaysPerMonth Int    @default(4)
 
   /// SMTP. Empty values fall back to the environment, so a deployment that
   /// configures mail through env keeps working with no row here at all.
