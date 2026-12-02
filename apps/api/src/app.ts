@@ -42,6 +42,7 @@ import { LOCALE_COOKIE, isLocale, localeFromAcceptLanguage, t } from './i18n'
 import { timesheetsRouter } from './modules/timesheets/timesheets.routes'
 import { attendanceRouter } from './modules/attendance/attendance.routes'
 import { equipmentRouter } from './modules/equipment/equipment.routes'
+import { chatRouter } from './modules/chat/chat.routes'
 
 export function createApp() {
   const app = express()
@@ -150,6 +151,7 @@ export function createApp() {
   app.use('/api/settings', settingsRouter)
   app.use('/api/users', usersRouter)
   app.use('/api/equipment', equipmentRouter)
+  app.use('/api/chat', chatRouter)
 
   app.use(notFoundHandler)
   app.use(errorHandler)

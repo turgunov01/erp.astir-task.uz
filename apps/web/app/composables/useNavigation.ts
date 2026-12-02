@@ -24,9 +24,12 @@ export const NAVIGATION: NavItem[] = [
   // the owner looks for it every morning and could not find it in the group.
   // Also where the owner and the administrator start (auth store homePath).
   { key: 'attendance', to: '/team/attendance', icon: 'lucide:user-check', permission: PERMISSION.ATTENDANCE_VIEW },
+  // The old system's «Kunlik statistika»: the day at a glance, next to attendance.
+  { key: 'daily', to: '/team/daily', icon: 'lucide:calendar-check', permission: PERMISSION.ATTENDANCE_VIEW },
   // Everyone with tasks of their own gets them one click away; for the people
   // doing the work this is also where a session starts (auth store homePath).
   { key: 'myTasks', to: '/tasks/my', icon: 'lucide:list-todo', permission: PERMISSION.TASK_VIEW_OWN },
+  { key: 'chat', to: '/chat', icon: 'lucide:message-circle', permission: PERMISSION.CHAT_USE },
   { key: 'projects', to: '/projects', icon: 'lucide:folder-kanban', permission: PERMISSION.PROJECT_VIEW },
   {
     key: 'production',
@@ -80,7 +83,8 @@ export const NAVIGATION: NavItem[] = [
       // without the other must not be offered a link into a 403.
       { key: 'reportFinance', to: '/reports/financial', icon: 'lucide:trending-up', permission: [PERMISSION.REPORT_VIEW, PERMISSION.FINANCE_VIEW] },
       { key: 'reportTime', to: '/reports/time', icon: 'lucide:clock', permission: PERMISSION.REPORT_VIEW },
-      { key: 'reportClients', to: '/reports/clients', icon: 'lucide:handshake', permission: PERMISSION.REPORT_VIEW }
+      { key: 'reportClients', to: '/reports/clients', icon: 'lucide:handshake', permission: PERMISSION.REPORT_VIEW },
+      { key: 'reportRating', to: '/reports/rating', icon: 'lucide:medal', permission: PERMISSION.REPORT_VIEW }
     ]
   },
   { key: 'documents', to: '/documents', icon: 'lucide:folder', permission: PERMISSION.DOCUMENT_VIEW },

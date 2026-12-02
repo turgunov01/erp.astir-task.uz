@@ -8,6 +8,7 @@ import { PERMISSION, type Permission } from '@astir/types'
  */
 const ROUTE_PERMISSIONS: ReadonlyArray<[string, Permission]> = [
   ['/dashboard', PERMISSION.DASHBOARD_VIEW],
+  ['/chat', PERMISSION.CHAT_USE],
   ['/projects', PERMISSION.PROJECT_VIEW],
   ['/episodes', PERMISSION.PRODUCTION_VIEW],
   ['/scenes', PERMISSION.PRODUCTION_VIEW],
@@ -21,6 +22,7 @@ const ROUTE_PERMISSIONS: ReadonlyArray<[string, Permission]> = [
   ['/team', PERMISSION.TEAM_VIEW],
   ['/team/workload', PERMISSION.WORKLOAD_VIEW],
   ['/team/attendance', PERMISSION.ATTENDANCE_VIEW],
+  ['/team/daily', PERMISSION.ATTENDANCE_VIEW],
   ['/team/equipment', PERMISSION.EQUIPMENT_VIEW],
   ['/team/extensions', PERMISSION.TASK_ASSIGN],
   ['/timeline', PERMISSION.PRODUCTION_VIEW],

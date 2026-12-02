@@ -231,6 +231,7 @@ watch(() => route.path, () => { moreOpen.value = false })
         <div class="ml-auto flex shrink-0 items-center gap-1">
           <!-- «Я приехал» sits right by the bell, where staff look first. -->
           <CheckInButton class="mr-1" />
+          <ChatHeaderButton />
           <NotificationBell />
 
           <DropdownMenu>

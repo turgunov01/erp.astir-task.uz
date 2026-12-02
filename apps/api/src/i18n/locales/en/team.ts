@@ -97,5 +97,29 @@ export default {
     parentSelf: 'A piece of equipment cannot be part of itself',
     parentNested: 'Parts go only into top-level equipment: a part cannot hold parts',
     inventoryTaken: 'This inventory number is already taken'
+  },
+  rating: {
+    csv: {
+      rank: 'Rank',
+      name: 'Employee',
+      position: 'Position',
+      score: 'Score',
+      accepted: 'Tasks accepted',
+      onTime: 'On time',
+      uploads: 'Uploads',
+      daysPresent: 'Days present',
+      lateCount: 'Late arrivals',
+      workedHours: 'Hours'
+    }
+  },
+  chat: {
+    formerColleague: 'Former colleague',
+    unknownPeople: 'Some of the people chosen cannot be written to',
+    notYourself: 'You cannot start a chat with yourself; use Saved for notes',
+    directLeave: 'A direct chat cannot be left; archive it instead',
+    ownerStays: 'The chat owner cannot be removed or demoted',
+    channelReadOnly: 'Only the channel\'s admins can post in it',
+    empty: 'The message is empty',
+    replyMissing: 'The message you are replying to is not in this chat'
   }
 } satisfies Messages<typeof ru>

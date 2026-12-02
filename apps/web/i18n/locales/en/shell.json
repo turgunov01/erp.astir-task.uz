@@ -39,7 +39,10 @@
       "activity": "Activity feed",
       "settings": "Settings",
       "equipment": "Equipment",
-      "extensions": "Extra days"
+      "extensions": "Extra days",
+      "daily": "Day summary",
+      "reportRating": "Rating",
+      "chat": "Chat"
     },
     "phoneTab": {
       "dashboard": "Dashboard",

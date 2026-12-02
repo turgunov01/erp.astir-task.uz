@@ -39,7 +39,10 @@
       "activity": "Etkinlik akışı",
       "settings": "Ayarlar",
       "equipment": "Ekipman",
-      "extensions": "Ek günler"
+      "extensions": "Ek günler",
+      "daily": "Günün özeti",
+      "reportRating": "Sıralama",
+      "chat": "Sohbet"
     },
     "phoneTab": {
       "dashboard": "Panel",

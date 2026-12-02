@@ -11,6 +11,7 @@ import {
 } from '../../lib/labels'
 import { t } from '../../i18n'
 import * as service from './reports.service'
+import * as staffStats from './staff.stats'
 
 export const reportsRouter = Router()
 
@@ -39,6 +40,56 @@ function toPeriod(query: ReportQuery): service.Period {
     to: query.to ? new Date(new Date(query.to).setHours(23, 59, 59, 999)) : null
   }
 }
+
+/* --------------------------------------------------- the day and the rating */
+
+const dayString = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, { error: () => t('common.validation.dateFormat') })
+
+/** «Итоги дня»: who came, left, uploaded work — one studio day. */
+reportsRouter.get(
+  '/day',
+  requirePermission(PERMISSION.ATTENDANCE_VIEW),
+  validate(z.object({ date: dayString }), 'query'),
+  async (req, res, next) => {
+    try {
+      const { date } = validatedQuery<{ date: string }>(req)
+      return sendItem(res, await staffStats.daySummary(date))
+    } catch (err) {
+      next(err)
+    }
+  }
+)
+
+/** «Рейтинг»: tasks, uploads and attendance over a period, ranked. */
+reportsRouter.get(
+  '/rating',
+  requirePermission(PERMISSION.REPORT_VIEW),
+  validate(z.object({ from: dayString, to: dayString, format: z.enum(['json', 'csv']).default('json') })
+    .refine(value => value.from <= value.to, { error: () => t('common.validation.invalidDate'), path: ['to'] }), 'query'),
+  async (req, res, next) => {
+    try {
+      const query = validatedQuery<{ from: string, to: string, format: 'json' | 'csv' }>(req)
+      const result = await staffStats.rating(query.from, query.to)
+      if (query.format === 'csv') {
+        return sendCsv(res, 'rating', [
+          { header: t('team.rating.csv.rank'), value: row => row.rank },
+          { header: t('team.rating.csv.name'), value: row => row.name },
+          { header: t('team.rating.csv.position'), value: row => row.position },
+          { header: t('team.rating.csv.score'), value: row => row.score },
+          { header: t('team.rating.csv.accepted'), value: row => row.accepted },
+          { header: t('team.rating.csv.onTime'), value: row => row.onTime },
+          { header: t('team.rating.csv.uploads'), value: row => row.uploads },
+          { header: t('team.rating.csv.daysPresent'), value: row => row.daysPresent },
+          { header: t('team.rating.csv.lateCount'), value: row => row.lateCount },
+          { header: t('team.rating.csv.workedHours'), value: row => Math.round(row.workedMinutes / 6) / 10 }
+        ], result.rows)
+      }
+      return sendItem(res, result)
+    } catch (err) {
+      next(err)
+    }
+  }
+)
 
 /* ------------------------------------------------------------- production */
 

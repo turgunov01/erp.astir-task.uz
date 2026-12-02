@@ -97,5 +97,29 @@ export default {
     parentSelf: 'Bir ekipman kendisinin parçası olamaz',
     parentNested: 'Parçalar yalnızca üst düzey ekipmana takılır: bir parça başka parça içeremez',
     inventoryTaken: 'Bu envanter numarası zaten kullanılıyor'
+  },
+  rating: {
+    csv: {
+      rank: 'Sıra',
+      name: 'Çalışan',
+      position: 'Pozisyon',
+      score: 'Puan',
+      accepted: 'Kabul edilen görevler',
+      onTime: 'Zamanında',
+      uploads: 'Yüklemeler',
+      daysPresent: 'İşte geçen günler',
+      lateCount: 'Gecikmeler',
+      workedHours: 'Saat'
+    }
+  },
+  chat: {
+    formerColleague: 'Eski çalışan',
+    unknownPeople: 'Seçilenler arasında yazılamayan kişiler var',
+    notYourself: 'Kendinizle sohbet başlatamazsınız; notlar için «Kaydedilenler» var',
+    directLeave: 'Özel sohbetten çıkılmaz; arşive taşıyabilirsiniz',
+    ownerStays: 'Sohbet sahibi çıkarılamaz veya yetkisi düşürülemez',
+    channelReadOnly: 'Kanala yalnızca yöneticileri yazabilir',
+    empty: 'Mesaj boş',
+    replyMissing: 'Yanıtladığınız mesaj bu sohbette yok'
   }
 } satisfies Messages<typeof ru>

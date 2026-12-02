@@ -97,5 +97,29 @@ export default {
     parentSelf: 'Texnika o‘zining ichida bo‘lolmaydi',
     parentNested: 'Butlovchi faqat yuqori darajadagi texnikaga kiradi: qism qismlarni o‘z ichiga ololmaydi',
     inventoryTaken: 'Inventar raqami band'
+  },
+  rating: {
+    csv: {
+      rank: 'O‘rin',
+      name: 'Xodim',
+      position: 'Lavozim',
+      score: 'Ball',
+      accepted: 'Qabul qilingan vazifalar',
+      onTime: 'Muddatida',
+      uploads: 'Yuklashlar',
+      daysPresent: 'Ishdagi kunlar',
+      lateCount: 'Kechikishlar',
+      workedHours: 'Soat'
+    }
+  },
+  chat: {
+    formerColleague: 'Sobiq xodim',
+    unknownPeople: 'Tanlanganlar orasida yozib bo‘lmaydigan odamlar bor',
+    notYourself: 'O‘zingiz bilan chat ochib bo‘lmaydi — eslatmalar uchun «Saqlanganlar» bor',
+    directLeave: 'Shaxsiy chatdan chiqilmaydi — uni arxivga olish mumkin',
+    ownerStays: 'Chat egasini chiqarib yoki pasaytirib bo‘lmaydi',
+    channelReadOnly: 'Kanalda faqat uning administratorlari yozadi',
+    empty: 'Xabar bo‘sh',
+    replyMissing: 'Siz javob berayotgan xabar bu chatda yo‘q'
   }
 } satisfies Messages<typeof ru>

@@ -39,7 +39,10 @@
       "activity": "Voqealar lentasi",
       "settings": "Sozlamalar",
       "equipment": "Texnika",
-      "extensions": "Qo‘shimcha kunlar"
+      "extensions": "Qo‘shimcha kunlar",
+      "daily": "Kunlik statistika",
+      "reportRating": "Reyting",
+      "chat": "Chat"
     },
     "phoneTab": {
       "dashboard": "Panel",

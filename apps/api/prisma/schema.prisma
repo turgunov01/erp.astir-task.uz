@@ -380,6 +380,11 @@ model User {
   taskExtensions        TaskExtension[] @relation("TaskExtensionFor")
   taskExtensionsGranted TaskExtension[] @relation("TaskExtensionBy")
 
+  chatRoomsCreated ChatRoom[]    @relation("ChatRoomCreator")
+  chatMemberships  ChatMember[]
+  chatMessages     ChatMessage[] @relation("ChatMessageAuthor")
+  chatSaved        ChatSaved[]
+
   @@index([role])
   @@index([customRoleId])
   @@index([clientId])
@@ -545,6 +550,109 @@ model Equipment {
   @@index([parentId])
   @@index([kind])
   @@map("equipment")
+}
+
+// ---------------------------------------------------------------- chat
+
+/// The studio chat («Chat rooms» in the old system).
+enum ChatKind {
+  /// Two people; one room per pair.
+  DIRECT
+  /// Everyone in it writes.
+  GROUP
+  /// Only its admins write; the rest read.
+  CHANNEL
+}
+
+enum ChatMemberRole {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
+model ChatRoom {
+  id          String   @id @default(uuid()) @db.Uuid
+  kind        ChatKind
+  /// Null for a direct chat: each side sees the other person's name.
+  name        String?
+  description String?
+  /// "<smaller user id>:<larger user id>" for a direct chat, so a pair has one room.
+  directKey   String?  @unique
+
+  createdById String? @db.Uuid
+  createdBy   User?   @relation("ChatRoomCreator", fields: [createdById], references: [id], onDelete: SetNull)
+
+  /// Bumped by every message, for ordering the room list.
+  lastMessageAt DateTime @default(now())
+
+  members  ChatMember[]
+  messages ChatMessage[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([lastMessageAt])
+  @@map("chat_rooms")
+}
+
+model ChatMember {
+  roomId String   @db.Uuid
+  room   ChatRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  userId String   @db.Uuid
+  user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  role       ChatMemberRole @default(MEMBER)
+  /// Everything after this is unread for the member.
+  lastReadAt DateTime       @default(now())
+  /// Moved to «Архив» by this member; a new message brings it back.
+  archivedAt DateTime?
+  joinedAt   DateTime       @default(now())
+
+  @@id([roomId, userId])
+  @@index([userId])
+  @@map("chat_members")
+}
+
+model ChatMessage {
+  id       String   @id @default(uuid()) @db.Uuid
+  roomId   String   @db.Uuid
+  room     ChatRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  authorId String?  @db.Uuid
+  author   User?    @relation("ChatMessageAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+
+  body String
+
+  replyToId String?       @db.Uuid
+  replyTo   ChatMessage?  @relation("ChatReplies", fields: [replyToId], references: [id], onDelete: SetNull)
+  replies   ChatMessage[] @relation("ChatReplies")
+
+  /// One attached file, kept with the message rather than in the document
+  /// library: a chat file is not a studio document.
+  fileUrl  String?
+  fileName String?
+  fileSize BigInt?
+  mimeType String?
+
+  editedAt  DateTime?
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  savedBy ChatSaved[]
+
+  @@index([roomId, createdAt])
+  @@map("chat_messages")
+}
+
+/// «Сохранённые»: a message a person kept for later.
+model ChatSaved {
+  userId    String      @db.Uuid
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messageId String      @db.Uuid
+  message   ChatMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  createdAt DateTime    @default(now())
+
+  @@id([userId, messageId])
+  @@map("chat_saved")
 }
 
 // ---------------------------------------------------------------- clients

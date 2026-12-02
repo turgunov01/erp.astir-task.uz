@@ -39,7 +39,10 @@
       "activity": "Лента событий",
       "settings": "Настройки",
       "equipment": "Техника",
-      "extensions": "Доп. дни"
+      "extensions": "Доп. дни",
+      "daily": "Итоги дня",
+      "reportRating": "Рейтинг",
+      "chat": "Чат"
     },
     "phoneTab": {
       "dashboard": "Панель",
